@@ -19,14 +19,18 @@
 @property --c2{syntax:'<color>';inherits:true;initial-value:#c8502a}
 @property --c3{syntax:'<color>';inherits:true;initial-value:#f0b35a}
 @property --c4{syntax:'<color>';inherits:true;initial-value:#5a1630}
-:root{color-scheme:dark;--ink:#f4f1ec;--mute:rgba(244,241,236,.58);--faint:rgba(244,241,236,.26);--hair:rgba(244,241,236,.1);--glass:rgba(255,255,255,.12);--cw:min(65vw,299px,35dvh);--st:env(safe-area-inset-top,0px);transition:--c1 1.4s,--c2 1.4s,--c3 1.4s,--c4 1.4s}
+:root{color-scheme:dark;--ink:#f4f1ec;--mute:rgba(244,241,236,.58);--faint:rgba(244,241,236,.26);--hair:rgba(244,241,236,.1);--glass:rgba(255,255,255,.12);--cw:min(65vw,299px,35dvh);--st:env(safe-area-inset-top,0px);--ih:212px;transition:--c1 1.4s,--c2 1.4s,--c3 1.4s,--c4 1.4s}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#050505;color:var(--ink);font:16px/1.5 'Inter Tight',-apple-system,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
 .bg{position:fixed;inset:0;overflow:hidden;background:#040404;z-index:0}
-.bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity 1s}
+.cvl{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.cvl.on{opacity:1}
+.cvl img{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;object-fit:cover;filter:blur(48px) saturate(1.1);opacity:.8;will-change:transform;animation:var(--a) ease-in-out infinite alternate}
+.cvl img:nth-child(1){--a:m1 17s}.cvl img:nth-child(2){--a:m2 14s;opacity:.6}.cvl img:nth-child(3){--a:m4 19s;opacity:.5}
 .bg.webgl i{display:none}
 .bg i{position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;will-change:transform;mix-blend-mode:screen;animation:var(--a) ease-in-out infinite alternate}
 .b1{--z:95vmax;--a:m1 13s;background:radial-gradient(circle,var(--c1) 0,color-mix(in srgb,var(--c1) 45%,transparent) 30%,transparent 62%)}
@@ -65,16 +69,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 @keyframes d{0%{content:'.'}50%{content:'..'}}
 .track{flex:none;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px calc(50% - var(--cw)/2) 66px;margin-bottom:-46px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.card{flex:none;width:var(--cw);aspect-ratio:2/3;scroll-snap-align:center;border-radius:3px;overflow:hidden;box-shadow:0 28px 46px -20px rgba(0,0,0,.55);transform-origin:50% 60%;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;position:relative}
+.card{flex:none;width:var(--cw);aspect-ratio:2/3;scroll-snap-align:center;border-radius:3px;overflow:hidden;box-shadow:0 28px 46px -20px rgba(0,0,0,.55);transform-origin:50% 60%;cursor:pointer;position:relative}
 .card img,.gen{width:100%;height:100%;object-fit:cover;display:block}
 .card img{position:absolute;inset:0}
 .gen{display:flex;flex-direction:column;justify-content:space-between;padding:14% 12% 12%;font-family:Newsreader,Georgia,serif}
 .gen i{display:block;width:32%;height:1px;background:currentColor;opacity:.6}
 .gen b{font-weight:600;font-size:calc(var(--cw)*.12);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance}
 .gen span{font:400 calc(var(--cw)*.06)/1.25 'Inter Tight',sans-serif;opacity:.85}
-.info{flex:1;padding:4px 28px 0 34px;display:flex;flex-direction:column;justify-content:flex-end}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+.info{flex:none;height:var(--ih);overflow:hidden;padding:2px 28px 0 34px;display:flex;flex-direction:column;justify-content:flex-start}
 .au{font-size:16px;color:var(--mute);margin:0 0 6px}
-.ti{font:300 clamp(30px,8.6vw,42px)/1.08 'Inter Tight',sans-serif;letter-spacing:-.025em;margin:0}
+.ti{font:300 clamp(30px,8.6vw,42px)/1.08 'Inter Tight',sans-serif;letter-spacing:-.025em;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
 .ti b{font-weight:600}
 .pill{display:inline-flex;align-items:center;vertical-align:.3em;height:26px;min-width:1.15em;padding:0 .42em;margin:0 .12em;border:1.5px solid var(--faint);border-radius:99px;font:400 13px/1 'Inter Tight',sans-serif;letter-spacing:0;color:var(--mute);white-space:nowrap}
 .sum{font-size:15.5px;line-height:1.5;color:var(--mute);margin:14px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -114,15 +119,17 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .danger{min-height:44px;text-align:left;color:#ff7a6b;font-size:15px;padding:0}
 .pri{min-height:52px;border-radius:99px;background:#fff;color:#111;font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:calc(100% - 44px);background:rgba(24,22,21,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:99px;padding:12px 20px;font-size:14px;animation:dn .2s ease-out}
-@media (max-height:720px){:root{--cw:min(57vw,260px,31dvh)}.sum{-webkit-line-clamp:2}}
-@media (prefers-reduced-motion:reduce){.bg i,.dd,.sb,.caret{animation:none}}
+@media (max-height:720px){:root{--cw:min(57vw,260px,31dvh);--ih:170px}.sum{-webkit-line-clamp:2}}
+@media (prefers-reduced-motion:reduce){.bg i,.cvl img,.dd,.sb,.caret{animation:none}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><canvas id="fx"></canvas><i class="b4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b5"></i></div>
+<div class="bg" aria-hidden="true"><canvas id="fx"></canvas><div class="cvl" id="cvl"><img alt=""><img alt=""><img alt=""></div><i class="b4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b5"></i></div>
 <div class="app">
-  <div class="track" id="track" aria-label="Books" tabindex="0"></div>
-  <section class="info" id="info" aria-live="polite"></section>
+  <main class="stage" id="stage">
+    <div class="track" id="track" aria-label="Books" tabindex="0"></div>
+    <section class="info" id="info" aria-live="polite"></section>
+  </main>
   <div class="empty" id="empty" hidden>
     <p>Your shelf is empty. Search for a book below.</p>
     <div class="lnks"><span class="lab">Moving from the old shelf?</span><button class="lnk rsF">Restore from file</button><button class="lnk rsP">Paste backup</button></div>
@@ -145,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     <div class="seg" role="radiogroup" aria-label="Status"><button role="radio" data-s="want">Want to read</button><button role="radio" data-s="reading">Reading</button><button role="radio" data-s="done">Finished</button></div>
     <div id="pw" style="display:grid;gap:12px"><div class="pp"><label>Last page<input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span>of</span><label>Total pages<input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span>Progress</span><output id="pv">0%</output></div><div class="bar"><i id="pb"></i></div></div>
     <p class="dates" id="dt"></p>
-    <div class="lnks"><button class="lnk" id="pic">Use a photo as cover</button><button class="lnk" id="rmPic" hidden>Remove cover</button></div>
+    <div class="lnks"><button class="lnk" id="pic">Use a photo as cover</button><button class="lnk" id="rmPic" hidden>Remove cover</button><button class="lnk" id="refind" hidden>Find details again</button></div>
     <button class="danger" id="del">Delete book</button>
     <div class="lnks"><span class="lab">Shelf</span><button class="lnk" id="bkup">Back up</button><button class="lnk rsF">Restore from file</button><button class="lnk rsP">Paste backup</button></div>
     <button class="pri" id="done">Done</button>
@@ -177,7 +184,7 @@ function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el
 /* ---------- storage (on this phone) ---------- */
 const ts=v=>Number.isFinite(+v)&&+v>0?+v:null;
 function clean(x){x=x||{};const st=['want','reading','done'].includes(x.status)?x.status:'want';
-  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried)}}
+  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried}}
 const sortB=()=>books.sort((a,b)=>b.added-a.added);
 function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');books=(Array.isArray(a)?a:[]).map(clean).filter(b=>b.title);sortB()}catch(e){books=[]}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(books));return true}catch(e){toast('Phone storage is full. Remove a photo cover and try again.');return false}}
@@ -192,7 +199,7 @@ const statusText=b=>b.status==='reading'?(b.page?(b.pages?`Page ${b.page} of ${b
 
 /* ---------- shelf ---------- */
 function render(focus){
-  const empty=!books.length;$('#empty').hidden=!empty;track.hidden=empty;info.hidden=empty;$('#edit').style.visibility=$('#next').style.visibility=empty?'hidden':'visible';
+  const empty=!books.length;$('#empty').hidden=!empty;$('#stage').hidden=empty;$('#edit').style.visibility=$('#next').style.visibility=empty?'hidden':'visible';
   if(empty){active=-1;shape='';tint(null);return}
   const key=books.map(b=>b.id+b.cover+b.color+b.title+b.author).join('|');
   if(key!==shape){shape=key;track.innerHTML=books.map((b,i)=>`<div class="card" data-i="${i}">${coverHTML(b)}</div>`).join('')}
@@ -215,8 +222,14 @@ function hsl(hex){const n=parseInt(hex.slice(1),16);let r=(n>>16)/255,g=((n>>8)&
   if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s*100,l*100]}
 const H=(h,s,l)=>`hsl(${((h%360)+360)%360} ${Math.max(0,Math.min(100,s))}% ${Math.max(0,Math.min(100,l))}%)`;
 function hsl2rgb(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0),f(8),f(4)]}
-let glTarget=null;
-function tint(b){const c=b?(okCol(b.color)?b.color:hue(b.title)):'#c8502a';let[h,s,l]=hsl(c);if(s<12){s=18}const R=document.documentElement.style;
+let glTarget=null,cvSrc='';
+const rgb01=hex=>{const n=parseInt(hex.slice(1),16);return[(n>>16)/255,((n>>8)&255)/255,(n&255)/255]};
+function cvMode(src){const L=$('#cvl');if(src){if(src!==cvSrc){cvSrc=src;L.querySelectorAll('img').forEach(i=>i.src=src)}L.classList.add('on');$('#fx').style.opacity=0}else{L.classList.remove('on');$('#fx').style.opacity=1}}
+function tint(b){const R=document.documentElement.style;
+  if(b&&b.pal&&b.pal.length){const P=b.pal,n=P.length;cvMode(null);
+    ['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i%n]));glTarget=[0,1,2,3,0].map(i=>rgb01(P[i%n]));return}
+  cvMode(b&&okCover(b.cover)&&b.palTried?b.cover:null);
+  const c=b?(okCol(b.color)?b.color:hue(b.title)):'#c8502a';let[h,s,l]=hsl(c);if(s<12){s=18}
   R.setProperty('--c1',H(h,s*.9+10,Math.min(l,40)*.75+6));R.setProperty('--c2',H(h+18,s+20,Math.max(l,42)+6));R.setProperty('--c3',H(h+38,s+25,Math.max(l,58)+14));R.setProperty('--c4',H(h-30,s+10,Math.max(l,30)*.8));
   const S=Math.max(s,45);glTarget=[hsl2rgb(h,S+10,48),hsl2rgb(h+32,S+15,60),hsl2rgb(h-38,S+20,30),hsl2rgb(h+12,S,74),hsl2rgb(h-70,S,52)]}
 /* ---------- wavy mesh-gradient background (WebGL) ---------- */
@@ -289,11 +302,17 @@ async function gbSearch(t,signal){const j=await getJSON(`${GB}?q=${encodeURIComp
 function oneLine(d){d=String(d||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();if(!d)return'';
   const m=d.match(/^.{25,}?[.!?](?=\s+[A-Z"“]|$)/);let s=m?m[0]:d;if(s.length>200)s=s.slice(0,197).replace(/\s+\S*$/,'')+'…';return s}
 function genreOf(cats){for(const c of cats||[]){const parts=String(c).split('/').map(s=>s.trim()).filter(p=>p&&!/^general$/i.test(p));const g=parts[parts.length-1];if(g)return g.split(/\s+/).slice(0,3).join(' ')}return''}
-function coverColor(src){return new Promise(done=>{if(!src)return done(null);const im=new Image();let ok=false;if(!src.startsWith('data:'))im.crossOrigin='anonymous';
-  im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,w=0;
-    for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),s=mx?(mx-mn)/mx:0,k=.12+s*s*3;r+=R*k;g+=G*k;b+=B*k;w+=k}
-    ok=true;done('#'+[r,g,b].map(v=>Math.round(v/w).toString(16).padStart(2,'0')).join(''))}catch(e){done(null)}};
+function coverInfo(src){return new Promise(done=>{if(!src)return done(null);const im=new Image();let ok=false;if(!src.startsWith('data:'))im.crossOrigin='anonymous';
+  im.onload=()=>{try{const W=32,Hh=48,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,Hh);const d=x.getImageData(0,0,W,Hh).data;
+    let r=0,g=0,b=0,w=0;const bins=new Map();
+    for(let i=0;i<d.length;i+=4){const R=d[i],G=d[i+1],B=d[i+2],mx=Math.max(R,G,B),mn=Math.min(R,G,B),s=mx?(mx-mn)/mx:0,k=.12+s*s*3;r+=R*k;g+=G*k;b+=B*k;w+=k;
+      const key=(R>>5)<<6|(G>>5)<<3|(B>>5),e=bins.get(key)||[0,0,0,0];e[0]+=R;e[1]+=G;e[2]+=B;e[3]++;bins.set(key,e)}
+    const hx=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+    const cols=[...bins.values()].sort((a,b)=>b[3]-a[3]).map(e=>[e[0]/e[3],e[1]/e[3],e[2]/e[3]]),pal=[];
+    for(const c of cols){if(pal.every(p=>Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])>56))pal.push(c);if(pal.length===4)break}
+    ok=true;done({color:hx([r/w,g/w,b/w]),pal:pal.map(hx)})}catch(e){done(null)}};
   im.onerror=()=>done(null);setTimeout(()=>{if(!ok)done(null)},7000);im.src=src})}
+async function paletteFor(id){const b=books.find(x=>x.id===id);if(!b||!okCover(b.cover))return;const ci=await coverInfo(b.cover);save(id,ci?{color:ci.color,pal:ci.pal,palTried:true}:{palTried:true})}
 
 /* ---------- search with live dropdown ---------- */
 let qTimer=0,qCtl=null,qSeq=0,hits=[];
@@ -367,7 +386,7 @@ async function enrich(id,x){
   const g=genreOf(cats);if(g&&!b0.genre)patch.genre=g;
   if(!b0.pages&&pages)patch.pages=pages;
   if(!b0.cover&&gbCover)patch.cover=gbCover;
-  const col=await coverColor(patch.cover||b0.cover);if(col)patch.color=col;
+  const ci=await coverInfo(patch.cover||b0.cover);if(ci){patch.color=ci.color;patch.pal=ci.pal}if(patch.cover||b0.cover)patch.palTried=true;
   save(id,patch);
 }
 function save(id,patch){
@@ -386,7 +405,7 @@ function paintSheet(){
   sheet.querySelectorAll('.seg button').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.s===b.status)));
   if(document.activeElement!==$('#pg'))$('#pg').value=b.page||'';if(document.activeElement!==$('#pt'))$('#pt').value=b.pages||'';$('#pv').textContent=(b.progress||0)+'%';$('#pb').style.width=(b.progress||0)+'%';
   $('#dt').textContent=[b.started&&'Started '+fmt(b.started),b.finished&&'Finished '+fmt(b.finished)].filter(Boolean).join(' · ');
-  $('#rmPic').hidden=!okCover(b.cover);
+  $('#rmPic').hidden=!okCover(b.cover);$('#refind').hidden=!!b.summary;
 }
 sheet.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{
   const b=books.find(x=>x.id===eid);const s=el.dataset.s;if(!b||b.status===s)return;const now=Date.now();
@@ -412,12 +431,13 @@ $('#del').onclick=()=>{
   const id=eid;sheet.hidden=true;eid=null;books=books.filter(x=>x.id!==id);persist();shape='';render();
 };
 $('#pic').onclick=()=>$('#file').click();
-$('#rmPic').onclick=()=>{const b=books.find(x=>x.id===eid);save(eid,{cover:'',color:b?hue(b.title):''});paintSheet()};
+$('#rmPic').onclick=()=>{const b=books.find(x=>x.id===eid);save(eid,{cover:'',color:b?hue(b.title):'',pal:null,palTried:false});paintSheet()};
+$('#refind').onclick=()=>{const id=eid;if(!id)return;$('#refind').textContent='Looking…';save(id,{pending:true});enrich(id,null).finally(()=>{$('#refind').textContent='Find details again';if(eid===id)paintSheet();const b=books.find(x=>x.id===id);toast(b&&b.summary?'Details found.':'No description found for this book.')})};
 $('#file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';const id=eid;if(!f||!id)return;$('#pic').textContent='Saving…';
   try{const img=await createImageBitmap(f);const s=Math.min(1,420/Math.max(img.width,img.height));
     const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    const cover=c.toDataURL('image/jpeg',.8),color=await coverColor(cover);save(id,color?{cover,color}:{cover});
+    const cover=c.toDataURL('image/jpeg',.8),ci=await coverInfo(cover);save(id,ci?{cover,color:ci.color,pal:ci.pal,palTried:true}:{cover,pal:null,palTried:true});
   }catch(err){toast('Could not read that photo.')}
   $('#pic').textContent='Use a photo as cover';if(eid)paintSheet();
 });
@@ -446,6 +466,7 @@ document.querySelectorAll('.rsP').forEach(el=>el.onclick=async()=>{try{importTex
 /* ---------- start ---------- */
 load();
 books.filter(b=>b.pending||(!b.summary&&(!b.tried||Date.now()-b.tried>864e5))).slice(0,20).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*500));
+books.filter(b=>okCover(b.cover)&&!b.palTried&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>paletteFor(b.id),800+i*250));
 render(activeId);
 addEventListener('storage',e=>{if(e.key===KEY){load();shape='';render(activeId)}});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
