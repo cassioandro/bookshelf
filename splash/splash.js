@@ -1,3 +1,18 @@
+/* iOS home-screen app: the first layout can come out one status bar short, leaving a black strip at the bottom.
+   In the home-screen app, full-screen layers take the whole screen height instead. */
+(function(){
+  var sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (!sa) return;
+  var st = document.createElement('style');
+  st.textContent = 'html,body{height:var(--fh,100lvh)}.bg,.app,.cvx,.lib,.sh,#bs-splash{bottom:auto!important;height:var(--fh,100lvh)!important}';
+  document.head.appendChild(st);
+  var r = document.documentElement;
+  function f(){ var h = innerHeight; if (innerWidth === screen.width && innerHeight >= innerWidth) h = Math.max(h, screen.height); r.style.setProperty('--fh', h + 'px'); }
+  f(); addEventListener('resize', f); addEventListener('pageshow', f);
+  addEventListener('orientationchange', function(){ setTimeout(f, 300); });
+  setTimeout(f, 120); setTimeout(f, 600);
+})();
+
 /* Bookshelf opening animation (2 s). Shown once per app launch, then fades into the app. */
 (function(){
   if (window.__bsSplash) return; window.__bsSplash = 1;
