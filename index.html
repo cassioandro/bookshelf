@@ -188,7 +188,10 @@ button.pill{cursor:pointer}
 .seg button[aria-checked=true]{background:#fff;color:#111;font-weight:600}
 .pl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 .pl output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.dates{font-size:14px;color:var(--mute);margin:0}
+.dts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dts label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.dts input{display:block;width:100%;min-height:48px;font:400 16px 'Inter Tight',sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:14px;padding:12px 14px;outline:none;color-scheme:dark;-webkit-appearance:none;appearance:none;text-align:left}
+.dts input::-webkit-date-and-time-value{text-align:left}
 .lnks{display:flex;gap:4px 20px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:6px}
 .lnks .lab{flex-basis:100%;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-top:8px}
 .lnk{min-height:44px;font-size:15px;padding:0}
@@ -230,7 +233,7 @@ button.pill{cursor:pointer}
     <div><h3 id="eT"></h3><p class="meta" id="eA"></p></div>
     <div class="seg" role="radiogroup" aria-label="Status"><button role="radio" data-s="want" data-t="want">Want to read</button><button role="radio" data-s="reading" data-t="reading">Reading</button><button role="radio" data-s="done" data-t="done">Finished</button></div>
     <div id="pw" style="display:grid;gap:12px"><div class="pp"><label><span data-t="lastPage">Last page</span><input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span data-t="of">of</span><label><span data-t="totalPages">Total pages</span><input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span data-t="progress">Progress</span><output id="pv">0%</output></div><div class="bar"><i id="pb"></i></div></div>
-    <p class="dates" id="dt"></p>
+    <div class="dts" id="dt"><label id="dS"><span data-t="startedL">Started</span><input type="date" id="sD"></label><label id="dF"><span data-t="finishedL">Finished</span><input type="date" id="fD"></label></div>
     <div class="lnks"><button class="lnk" id="pic" data-t="usePhoto">Use a photo as cover</button><button class="lnk" id="rmPic" hidden data-t="removeCover">Remove cover</button><button class="lnk" id="refind" hidden data-t="refind">Find details again</button></div>
     <button class="danger" id="del">Delete book</button>
     <button class="pri" id="done" data-t="doneBtn">Done</button>
@@ -277,7 +280,7 @@ button.pill{cursor:pointer}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.6.0';
+const VERSION='1.6.1';
 const L10N={
  en:{search:'Search',want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -288,7 +291,7 @@ const L10N={
   restoreFile:'Restore from file',pasteBackup:'Paste backup',backup:'Back up',full:'Phone storage is full. Remove a photo cover and try again.',notBackup:'That is not a Bookshelf backup.',
   nothingNew:'Nothing new to add.',added:n=>`Added ${n} book${n>1?'s':''}.`,clip:'Could not read the clipboard.',photoErr:'Could not read that photo.',found:'Details found.',
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
-  progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
+  progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y,emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   libHintGenre:'Hold a book or a shelf name to move it · pinch to go back',libHint:'Tap a shelf to browse it · pinch to go back',save:'Save',cancel:'Cancel',showAll:'Show all books'},
@@ -301,7 +304,7 @@ const L10N={
   restoreFile:'Dosyadan geri yükle',pasteBackup:'Yedeği yapıştır',backup:'Yedekle',full:'Telefon hafızası dolu. Bir fotoğraf kapağını kaldırıp tekrar dene.',notBackup:'Bu bir Bookshelf yedeği değil.',
   nothingNew:'Eklenecek yeni kitap yok.',added:n=>`${n} kitap eklendi.`,clip:'Pano okunamadı.',photoErr:'Fotoğraf okunamadı.',found:'Bilgiler bulundu.',
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
-  progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
+  progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
   setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   libHintGenre:'Taşımak için kitaba ya da raf adına basılı tut · geri dönmek için sıkıştır',libHint:'Göz atmak için rafa dokun · geri dönmek için sıkıştır',save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster'}};
@@ -568,7 +571,8 @@ function paintSheet(){
   $('#eT').textContent=b.title;$('#eA').textContent=[b.author,b.year].filter(Boolean).join(' · ');
   sheet.querySelectorAll('.seg button').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.s===b.status)));
   if(document.activeElement!==$('#pg'))$('#pg').value=b.page||'';if(document.activeElement!==$('#pt'))$('#pt').value=b.pages||'';$('#pv').textContent=(b.progress||0)+'%';$('#pb').style.width=(b.progress||0)+'%';
-  $('#dt').textContent=[b.started&&t('started',fmt(b.started)),b.finished&&t('finishedOn',fmt(b.finished))].filter(Boolean).join(' · ');
+  $('#dS').hidden=b.status==='want';$('#dF').hidden=b.status!=='done';$('#dt').hidden=b.status==='want';
+  if(document.activeElement!==$('#sD'))$('#sD').value=dIn(b.started);if(document.activeElement!==$('#fD'))$('#fD').value=dIn(b.finished);
   $('#rmPic').hidden=!okCover(b.cover);$('#refind').hidden=!!b.summary;
 }
 sheet.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{
@@ -579,6 +583,12 @@ sheet.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{
   if(s==='done'){p.progress=100;if(b.pages)p.page=b.pages;p.started=b.started||now;p.finished=now}
   save(eid,p);paintSheet();
 });
+const dIn=ms=>{if(!ms)return'';const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dOut=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3],12).getTime():null};
+function dateChange(which){const b=books.find(x=>x.id===eid);if(!b)return;const v=dOut($(which==='s'?'#sD':'#fD').value),p={};
+  if(which==='s'){p.started=v;if(v&&b.finished&&v>b.finished)p.finished=v}else{if(!v)return paintSheet();p.finished=v;if(b.started&&b.started>v)p.started=v}
+  save(eid,p);paintSheet()}
+$('#sD').addEventListener('change',()=>dateChange('s'));$('#fD').addEventListener('change',()=>dateChange('f'));
 let pgT=0;
 function pageChange(){clearTimeout(pgT);pgT=setTimeout(()=>{const b=books.find(x=>x.id===eid);if(!b)return;
   const pages=Math.max(0,Math.round(+$('#pt').value||0))||null,page=Math.max(0,Math.round(+$('#pg').value||0));
