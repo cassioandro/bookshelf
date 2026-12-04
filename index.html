@@ -75,10 +75,24 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .swap{position:absolute;right:8px;bottom:8px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
 .card.on .swap{opacity:1;pointer-events:auto}
 .swap svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-height:52dvh;overflow:auto}
-.cg button{aspect-ratio:2/3;border-radius:3px;overflow:hidden;padding:0;background:rgba(255,255,255,.07)}
-.cg img{width:100%;height:100%;object-fit:cover;display:block}
-.cg button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg2,#fff),0 0 0 4px #fff}
+.cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34dvh)}
+.cvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 16px 0 24px}
+.cvh h3{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
+.cx{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cx svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.ctrack{position:relative;flex:1;display:flex;align-items:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - var(--pw)/2);scrollbar-width:none;overscroll-behavior-x:contain}
+.ctrack::-webkit-scrollbar,.tstrip::-webkit-scrollbar{display:none}
+.cc{flex:none;width:var(--pw);aspect-ratio:2/3;scroll-snap-align:center;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:0 28px 46px -20px rgba(0,0,0,.6);position:relative}
+.cc img{width:100%;height:100%;object-fit:cover;display:block}
+.cc em{position:absolute;left:8px;top:8px;font:400 12px/1 'Inter Tight',sans-serif;font-style:normal;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cvn{text-align:center;margin:8px 0 12px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;min-height:21px}
+.tstrip{position:relative;flex:none;width:240px;margin:0 auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 84px;scrollbar-width:none}
+.tstrip button{flex:none;width:72px;aspect-ratio:2/3;border-radius:2px;overflow:hidden;padding:0;scroll-snap-align:center;opacity:.45;transition:opacity .2s,box-shadow .2s;background:rgba(255,255,255,.06)}
+.tstrip button.on{opacity:1;box-shadow:0 0 0 2px #fff}
+.tstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.cva{display:grid;gap:4px;padding:18px 24px 0}
+.cva .lnk{text-align:center}
+.pri:disabled{opacity:.4;cursor:default}
 .lib{position:fixed;inset:0;z-index:50;background:#e7e3dc;color:#2b2824;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--st) + 20px) 0 calc(30px + env(safe-area-inset-bottom));animation:lin .28s ease-out}
 @keyframes lin{from{opacity:0;transform:scale(1.04)}}
 .lib h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 22px 4px}
@@ -180,14 +194,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     <button class="pri" id="done">Done</button>
   </div>
 </div>
-<div class="sh" id="cvs" hidden>
-  <div class="sb" role="dialog" aria-label="Choose a cover">
-    <div class="grab"></div>
-    <div><h3>Covers</h3><p class="meta" id="cvM"></p></div>
-    <div class="cg" id="cvG"></div>
-    <div class="lnks"><button class="lnk" id="cvPhoto">Use a photo instead</button></div>
-    <button class="pri" id="cvDone">Close</button>
-  </div>
+<div class="cvx" id="cvs" hidden role="dialog" aria-label="Choose a cover">
+  <div class="cvh"><div><h3>Covers</h3><p class="meta" id="cvM"></p></div><button class="cx" id="cvDone" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ctrack" id="cvT"></div>
+  <p class="cvn" id="cvN"></p>
+  <div class="tstrip" id="cvS"></div>
+  <div class="cva"><button class="pri" id="cvUse">Use this cover</button><button class="lnk" id="cvPhoto">Use a photo instead</button></div>
 </div>
 <div class="lib" id="lib" hidden aria-label="All books"></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -488,19 +500,40 @@ async function coverAlts(b){
   (await gbFind(`intitle:${b.title}`+(b.author?` inauthor:${b.author.split(/\s+/).pop()}`:''),b.title)).forEach(v=>put(v.cover));
   return out.slice(0,24);
 }
+let cAlts=[],cIdx=-1,cDrv=null,cRaf=0,cLoad=false,sT=0;
+function cvPaint(alts,b){cAlts=alts;cIdx=-1;
+  $('#cvT').innerHTML=alts.map((u,i)=>`<div class="cc" data-i="${i}"><img src="${esc(u)}" alt="" loading="lazy">${u===b.cover?'<em>Current</em>':''}</div>`).join('');
+  $('#cvS').innerHTML=alts.map((u,i)=>`<button data-i="${i}" aria-label="Cover ${i+1}"><img src="${esc(thumbOf(u))}" alt="" loading="lazy"></button>`).join('');
+  $('#cvS').querySelectorAll('button').forEach(el=>el.onclick=()=>{cvGo(+el.dataset.i,true);cvThumb(+el.dataset.i)});
+  if(!alts.length){$('#cvN').textContent=cLoad?'Looking for covers…':'No covers found for this book.';$('#cvUse').disabled=true;return}
+  cvGo(Math.max(0,alts.indexOf(b.cover)),false);
+}
+function cvGo(i,smooth){const T=$('#cvT'),el=T.children[i];if(!el)return;T.scrollTo({left:el.offsetLeft-(T.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'instant'});requestAnimationFrame(cvScroll)}
+function cvThumb(i){const S=$('#cvS'),th=S.children[i];if(th)S.scrollTo({left:th.offsetLeft-(S.clientWidth-th.offsetWidth)/2,behavior:'smooth'})}
+function cvScroll(){cRaf=0;const T=$('#cvT'),mid=T.scrollLeft+T.clientWidth/2;let best=0,bd=1e9;
+  [...T.children].forEach((el,i)=>{const c=el.offsetLeft+el.offsetWidth/2,d=Math.abs(c-mid),t=Math.min(d/(el.offsetWidth+16),1.2);
+    el.style.transform=`scale(${1-t*.14})`;el.style.opacity=String(1-t*.4);if(d<bd){bd=d;best=i}});
+  if(!cAlts.length)return;
+  if(best!==cIdx){cIdx=best;[...$('#cvS').children].forEach((el,i)=>el.classList.toggle('on',i===best));if(cDrv!=='s')cvThumb(best)}
+  const b=books.find(x=>x.id===cid);$('#cvN').textContent=`${best+1} / ${cAlts.length}`+(cLoad?' · looking for more…':'');$('#cvUse').disabled=!b||cAlts[best]===b.cover;
+}
+$('#cvT').addEventListener('scroll',()=>{if(!cRaf)cRaf=requestAnimationFrame(cvScroll)},{passive:true});
+['pointerdown','touchstart'].forEach(t=>{$('#cvS').addEventListener(t,()=>cDrv='s',{passive:true});$('#cvT').addEventListener(t,()=>cDrv=null,{passive:true})});
+$('#cvS').addEventListener('scroll',()=>{if(cDrv!=='s')return;clearTimeout(sT);sT=setTimeout(()=>{const S=$('#cvS'),mid=S.scrollLeft+S.clientWidth/2;let best=0,bd=1e9;
+  [...S.children].forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==cIdx)cvGo(best,true)},140)},{passive:true});
 async function openCovers(){
-  const b=books[active];if(!b)return;cid=b.id;$('#cvM').textContent=b.title;$('#cvs').hidden=false;
-  let alts=b.alts&&(b.alts.length>1||Date.now()-(b.altsAt||0)<6048e5)?b.alts:null;
-  if(!alts){$('#cvG').innerHTML='<p class="hint dots" style="grid-column:1/-1;padding:0">Looking for covers</p>';
-    alts=await coverAlts(b);const bb=books.find(x=>x.id===b.id);if(bb){bb.alts=alts;bb.altsAt=Date.now();persist()}}
-  if(cid!==b.id||$('#cvs').hidden)return;
-  if(alts.length<2){$('#cvG').innerHTML='<p class="hint" style="grid-column:1/-1;padding:0">No other covers found for this book.</p>';return}
-  $('#cvG').innerHTML=alts.map((u,i)=>`<button data-i="${i}" aria-pressed="${u===b.cover}" aria-label="Cover ${i+1}"><img src="${esc(thumbOf(u))}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('');
-  $('#cvG').querySelectorAll('button').forEach(el=>el.onclick=()=>{const u=alts[+el.dataset.i],id=cid;closeCovers();if(u===b.cover)return;save(id,{cover:u,pal:null,palTried:false});paletteFor(id)});
+  const b=books[active];if(!b)return;cid=b.id;cDrv=null;$('#cvM').textContent=b.title;$('#cvs').hidden=false;
+  const cached=b.alts&&(b.alts.length>1||Date.now()-(b.altsAt||0)<6048e5)?b.alts:null;
+  cLoad=!cached;cvPaint(cached||(okCover(b.cover)?[b.cover]:[]),b);
+  if(cached){if(cached.length<2)$('#cvN').textContent='No other covers found for this book.';return}
+  const alts=await coverAlts(b),bb=books.find(x=>x.id===b.id);if(bb){bb.alts=alts;bb.altsAt=Date.now();persist()}
+  cLoad=false;if(cid!==b.id||$('#cvs').hidden)return;
+  const keep=cAlts[cIdx];cvPaint(alts,b);if(keep&&alts.includes(keep))cvGo(alts.indexOf(keep),false);
+  if(alts.length<2)$('#cvN').textContent='No other covers found for this book.';
 }
 function closeCovers(){$('#cvs').hidden=true}
 $('#cvDone').onclick=closeCovers;
-$('#cvs').addEventListener('click',e=>{if(e.target===$('#cvs'))closeCovers()});
+$('#cvUse').onclick=()=>{const u=cAlts[cIdx],id=cid,b=books.find(x=>x.id===id);closeCovers();if(!u||!b||u===b.cover)return;save(id,{cover:u,pal:null,palTried:false});paletteFor(id)};
 $('#cvPhoto').onclick=()=>{eid=cid;closeCovers();$('#file').click()};
 
 /* ---------- shelf view: pinch to open, one shelf per main category, A to Z ---------- */
