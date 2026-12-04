@@ -1,6 +1,7 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v2';
+const V = 'bookshelf-v3';
 const RT = 'bookshelf-fonts';
+const COV = 'bookshelf-covers';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -10,7 +11,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== V && k !== RT).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== V && k !== RT && k !== COV).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -42,5 +43,18 @@ self.addEventListener('fetch', e => {
       })))
     );
   }
-  // Everything else (book search, covers) goes straight to the network.
+  // Book covers: once downloaded they are kept on the phone and never fetched again.
+  if (/^(covers\.openlibrary\.org|books\.google\.com|books\.googleusercontent\.com)$/.test(url.hostname) || /(^|\.)archive\.org$/.test(url.hostname)) {
+    e.respondWith(caches.open(COV).then(async c => {
+      const hit = await c.match(req.url);
+      if (hit) return hit;
+      let res = null;
+      try { res = await fetch(req.url, { mode: 'cors', credentials: 'omit' }); } catch (_) {}
+      if (!res || !res.ok) { try { res = await fetch(req.url, { mode: 'no-cors' }); } catch (_) { return Response.error(); } }
+      if (res.ok || res.type === 'opaque') c.put(req.url, res.clone());
+      return res;
+    }));
+    return;
+  }
+  // Everything else (book search) goes straight to the network.
 });
