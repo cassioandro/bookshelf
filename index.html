@@ -122,6 +122,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .au{font-size:16px;color:var(--mute);margin:0 0 6px}
 .ti{font:300 clamp(30px,8.6vw,42px)/1.08 'Inter Tight',sans-serif;letter-spacing:-.025em;margin:0;flex:none}
 .ti b{font-weight:600}
+.gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gg button{min-height:44px;border-radius:16px;background:rgba(255,255,255,.07);font-size:14px;line-height:1.2;color:var(--mute);padding:6px 12px}
+.gg button[aria-pressed=true]{background:#fff;color:#111;font-weight:600}
+.gg .ga{grid-column:1/-1}
+button.pill{cursor:pointer}
 .pill{display:inline-flex;align-items:center;vertical-align:.3em;height:26px;min-width:1.15em;padding:0 .42em;margin:0 .12em;border:1.5px solid var(--faint);border-radius:99px;font:400 13px/1 'Inter Tight',sans-serif;letter-spacing:0;color:var(--mute);white-space:nowrap}
 .sum{font-size:15.5px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-height:6em;overflow:hidden}
 .sum.wait{opacity:.7}
@@ -215,6 +220,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
     <button class="pri" id="menuDone" data-t="doneBtn">Done</button>
   </div>
 </div>
+<div class="sh" id="gsh" hidden>
+  <div class="sb" role="dialog" aria-label="Genre">
+    <div class="grab"></div>
+    <div><h3 data-t="genre">Genre</h3><p class="meta" id="gM"></p></div>
+    <div class="gg" id="gG"></div>
+    <button class="pri" id="gDone" data-t="doneBtn">Done</button>
+  </div>
+</div>
 <div class="lib" id="lib" hidden aria-label="All books"></div>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="bkfile" accept="application/json,.json,text/plain" hidden>
@@ -222,7 +235,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.4.0';
+const VERSION='1.5.0';
 const L10N={
  en:{search:'Search',want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -233,7 +246,7 @@ const L10N={
   restoreFile:'Restore from file',pasteBackup:'Paste backup',backup:'Back up',full:'Phone storage is full. Remove a photo cover and try again.',notBackup:'That is not a Bookshelf backup.',
   nothingNew:'Nothing new to add.',added:n=>`Added ${n} book${n>1?'s':''}.`,clip:'Could not read the clipboard.',photoErr:'Could not read that photo.',found:'Details found.',
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
-  progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n},
+  progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic'},
  tr:{search:'Ara',want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
   covers:'Kapaklar',current:'Şu anki',useCover:'Bu kapağı kullan',usePhotoInstead:'Bunun yerine fotoğraf kullan',lookingCovers:'Kapaklar aranıyor…',lookingMore:'daha fazlası aranıyor…',
@@ -243,7 +256,7 @@ const L10N={
   restoreFile:'Dosyadan geri yükle',pasteBackup:'Yedeği yapıştır',backup:'Yedekle',full:'Telefon hafızası dolu. Bir fotoğraf kapağını kaldırıp tekrar dene.',notBackup:'Bu bir Bookshelf yedeği değil.',
   nothingNew:'Eklenecek yeni kitap yok.',added:n=>`${n} kitap eklendi.`,clip:'Pano okunamadı.',photoErr:'Fotoğraf okunamadı.',found:'Bilgiler bulundu.',
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
-  progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n}};
+  progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik'}};
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,7 +279,7 @@ function toast(m){let el=$('.toast');if(!el){el=document.createElement('div');el
 /* ---------- storage (on this phone) ---------- */
 const ts=v=>Number.isFinite(+v)&&+v>0?+v:null;
 function clean(x){x=x||{};const st=['want','reading','done'].includes(x.status)?x.status:'want';
-  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp}}
+  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:''}}
 const sortB=()=>books.sort((a,b)=>b.added-a.added);
 function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');books=(Array.isArray(a)?a:[]).map(clean).filter(b=>b.title);sortB()}catch(e){books=[]}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(books));return true}catch(e){toast(t('full'));return false}}
@@ -368,7 +381,7 @@ function shortSum(txt,max){let x=String(txt||'').replace(/\s*…$/,'').trim();if
 function showInfo(){
   const b=books[active];if(!b)return;activeId=b.id;tint(b);try{localStorage.setItem('shelf-last',b.id)}catch(e){}
   const words=b.title.split(/\s+/),last=words.pop(),cat=catLabel(catOf(b),true);
-  info.innerHTML=`<p class="au"></p><h2 class="ti">${words.map(esc).join(' ')}${words.length?' ':''}<b>${esc(last)}</b>${cat?` <span class="pill">${esc(cat)}</span>`:''}</h2><p class="sum"></p>`;
+  info.innerHTML=`<p class="au"></p><h2 class="ti">${words.map(esc).join(' ')}${words.length?' ':''}<b>${esc(last)}</b> <button class="pill" type="button" aria-label="${esc(t('genre'))}">${esc(cat)}</button></h2><p class="sum"></p>`;
   info.querySelector('.au').textContent=[b.author||t('unknownAuthor'),b.year].filter(Boolean).join(' · ');
   fitTitle(info.querySelector('.ti'));
   const s=info.querySelector('.sum');
@@ -383,8 +396,8 @@ const OL='https://openlibrary.org',GB='https://www.googleapis.com/books/v1/volum
 const httpsify=u=>typeof u==='string'?u.replace(/^http:\/\//,'https://').replace(/&edge=curl/,''):'';
 async function getJSON(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw new Error('http '+r.status);return r.json()}
 async function olSearch(t,signal){
-  const j=await getJSON(`${OL}/search.json?q=${encodeURIComponent(t)}&limit=10&fields=key,title,author_name,first_publish_year,cover_i,number_of_pages_median`,signal);
-  return(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[])[0]||'',year:d.first_publish_year||null,cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',thumb:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-S.jpg`:'',pages:d.number_of_pages_median||null,ol:d.key||''}));
+  const j=await getJSON(`${OL}/search.json?q=${encodeURIComponent(t)}&limit=10&fields=key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject`,signal);
+  return(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[])[0]||'',year:d.first_publish_year||null,cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',thumb:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-S.jpg`:'',pages:d.number_of_pages_median||null,ol:d.key||'',subs:(d.subject||[]).slice(0,60)}));
 }
 const gbHi=(id,w)=>`https://books.google.com/books/publisher/content/images/frontcover/${id}?fife=w${w}-h${Math.round(w*1.5)}&source=gbs_api`;
 function gbMap(it){const v=it.volumeInfo||{},img=v.imageLinks||{};return{hi:it.id&&(img.thumbnail||img.smallThumbnail)?gbHi(it.id,900):'',title:v.title+(v.subtitle&&v.title.length<18?': '+v.subtitle:''),author:(v.authors||[])[0]||'',year:parseInt(v.publishedDate)||null,cover:httpsify(img.thumbnail||img.smallThumbnail),thumb:httpsify(img.smallThumbnail||img.thumbnail),pages:v.pageCount||null,desc:v.description||'',cats:v.categories||[]}}
@@ -419,7 +432,7 @@ function setIcon(){const has=!!q.value;$('#sxi').innerHTML=has?icoClear:icoSearc
 $('#sx').onclick=()=>{if(q.value){q.value='';setIcon();closeDD()}q.focus()};
 q.addEventListener('focus',()=>{if(q.value.trim().length>=2&&res.innerHTML)res.hidden=false});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sp,#res'))res.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
 q.addEventListener('input',()=>{clearTimeout(qTimer);setIcon();const term=q.value.trim();if(term.length<2){qCtl?.abort();qSeq++;dd('');return}
   if(res.hidden||!res.querySelector('.r'))dd(`<p class="hint dots">${esc(t('searching'))}</p>`);qTimer=setTimeout(()=>suggest(term),300)});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();res.querySelector('.r')?.click()}});
@@ -447,7 +460,7 @@ function add(x){
   const title=String(x.title).trim().slice(0,140),author=String(x.author||'').trim().slice(0,120),year=Number.isFinite(+x.year)&&+x.year?Math.round(+x.year):'';
   const dup=books.find(b=>norm(b.title)===norm(title)&&norm(b.author)===norm(author));
   q.value='';setIcon();closeDD();q.blur();if(dup){render(dup.id);return}
-  const b=clean({id:newId(),title,author,year,cover:x.cover,color:hue(title),ol:x.ol,pages:x.pages,added:Date.now(),pending:true,status:'want'});
+  const b=clean({id:newId(),title,author,year,cover:x.cover,color:hue(title),ol:x.ol,pages:x.pages,subs:x.subs||[],subsAt:x.subs&&x.subs.length?Date.now():null,added:Date.now(),pending:true,status:'want'});
   books.unshift(b);persist();render(b.id);
   enrich(b.id,x);
 }
@@ -478,6 +491,8 @@ async function enrich(id,x){
   }
   if(!desc&&b0.ol){try{const w=await olWork(b0.ol);desc=typeof w.description==='string'?w.description:(w.description&&w.description.value)||'';
     if(!cats.length&&Array.isArray(w.subjects))cats=w.subjects.filter(s=>!/fiction in english|accessible|protected|large type|^fiction$/i.test(s)).slice(0,1)}catch(e){}}
+  let subs=[...(b0.subs||[])];if(subs.length<3&&b0.ol){try{const w=await olWork(b0.ol);subs=subs.concat(w.subjects||[])}catch(e){}}
+  subs=[...new Set(subs.concat(cats||[]))].slice(0,60);patch.subs=subs;patch.subsAt=Date.now();
   if(!desc)desc=await wikiLine(b0.title,b0.author);
   const s=oneLine(desc);if(s)patch.summary=s;
   const g=genreOf(cats);if(g&&!b0.genre)patch.genre=g;
@@ -589,27 +604,51 @@ $('#cvUse').onclick=()=>{const u=cAlts[cIdx],id=cid,b=books.find(x=>x.id===id);c
 $('#cvPhoto').onclick=()=>{eid=cid;closeCovers();$('#file').click()};
 
 /* ---------- shelf view: pinch to open, one shelf per main category, A to Z ---------- */
-const CATS=[
-  ['sf',/science fiction|sci-?fi|fantasy|dystop|utopi|speculative|new weird|weird fiction|space opera|cyberpunk|steampunk|bilim ?kurgu|fantastik/i],
-  ['mys',/myster|thriller|crime|detective|noir|suspense|horror|ghost|polisiye|gerilim|korku/i],
-  ['poe',/poet|poem|drama|\bplays?\b|şiir|tiyatro/i],
-  ['bio',/biograph|memoir|diaries|\bletters\b|biyografi|\banı\b|otobiyografi/i],
-  ['fic',/fiction|novel|stories|literar|classic|\broman\b|öykü|edebiyat/i],
-  ['art',/architect|design|\barts?\b|photograph|urban|city planning|mimar|tasarım|sanat/i],
-  ['his',/histor|tarih/i],
-  ['phi',/philosoph|religio|theolog|spiritual|ethic|felsefe|\bdin\b/i],
-  ['sci',/science|physic|biolog|math|technolog|computer|engineering|nature|ecolog|medic|\bbilim|teknoloji/i],
-  ['soc',/politic|social|sociolog|econom|business|anthropolog|anarch|marx|capitalis|feminis|\blaw\b|education|psycholog|current affairs|siyaset|toplum|ekonomi/i]];
-const CATN={sf:['Science fiction & fantasy','Sci-fi','Bilimkurgu & fantastik','Bilimkurgu'],mys:['Mystery, thriller & horror','Thriller','Polisiye, gerilim & korku','Gerilim'],
-  poe:['Poetry & drama','Poetry','Şiir & tiyatro','Şiir'],bio:['Biography & memoir','Biography','Biyografi & anı','Biyografi'],fic:['Fiction','Fiction','Roman & öykü','Roman'],
-  art:['Art, architecture & design','Architecture','Sanat, mimarlık & tasarım','Mimarlık'],his:['History','History','Tarih','Tarih'],phi:['Philosophy & religion','Philosophy','Felsefe & din','Felsefe'],
-  sci:['Science & technology','Science','Bilim & teknoloji','Bilim'],soc:['Society & politics','Society','Toplum & siyaset','Toplum'],oth:['Other','','Diğer','']};
+const GEN=['sf','fan','mys','hor','poe','fic','bio','his','phi','art','soc','sci'],FICT=['sf','fan','mys','hor','poe'],NONF=['bio','his','phi','art','soc','sci'];
+const GRE={sf:/science fiction|sci-?fi|life on other planets|interplanetary|outer space|space (ships?|flight|warfare)|galax|space opera|cyberpunk|steampunk|dystop|utopi|time travel|\baliens?\b|robots?\b|speculative|new weird|weird fiction|bilim ?kurgu/,
+  fan:/fantasy|fantastik|\bmagic|dragons?\b|wizards?\b|sword and sorcery|mythical|fairy tales?|imaginary wars/,
+  fic:/fiction|novel|\bstories\b|literary|literature|classics?\b|\broman\b|öykü|edebiyat/,
+  mys:/myster|detective|\bcrime\b|thriller|suspense|\bspy\b|spies|espionage|\bnoir\b|polisiye|gerilim/,
+  hor:/horror|\bghosts?\b|supernatural|vampires?|zombies?|occult|haunted|korku/,
+  poe:/poetry|\bpoems?\b|\bpoets?\b|drama|\bplays\b|theat(er|re)|şiir|tiyatro/,
+  bio:/biograph|memoir|diaries|correspondence|biyografi|\banı\b/,
+  his:/histor|tarih/,
+  phi:/philosoph|ethics|metaphysic|existential|religio|theolog|spiritual|felsefe|\bdin\b/,
+  sci:/science|physics|biology|chemistry|mathemat|astronom|cosmolog|evolution|neuroscien|technolog|computer|artificial intelligence|ecology|medicine|\bbilim|teknoloji/,
+  art:/architect|urban|city planning|design|\barts?\b|painting|photograph|sculpture|mimar|tasarım|sanat/,
+  soc:/politic|social|sociolog|econom|anthropolog|anarch|marx|capitalis|feminis|\blaw\b|education|psycholog|current affairs|siyaset|toplum|ekonomi/};
+const NOISE=/accessible book|protected daisy|in library|large type|nyt:|open library|overdrive|lending library|internet archive|reading level|juvenile|translations into|staff picks|award|bestseller|collectionid|^\d/;
+function votes(b){const v={},add=(id,w)=>{v[id]=(v[id]||0)+w};
+  const one=(raw,w)=>{const x=String(raw||'').toLowerCase();if(!x||NOISE.test(x))return;let spec=false;
+    for(const id of FICT)if(GRE[id].test(x)){add(id,w);spec=true}
+    if(spec)return;if(GRE.fic.test(x)){add('fic',w*.5);return}
+    for(const id of NONF)if(GRE[id].test(x)){add(id,id==='bio'?w*2:w);break}};
+  (b.subs||[]).forEach(z=>one(z,1));if(b.genre)one(b.genre,(b.subs||[]).length?.5:1.2);
+  if(b.summary){const x=b.summary.toLowerCase();for(const id of FICT)if(GRE[id].test(x))add(id,.6);if(/\bnovel(la)?\b|short stories|\broman\b/.test(x))add('fic',.6)}
+  return v}
+const CATN={sf:['Science fiction','Sci-fi','Bilimkurgu','Bilimkurgu'],fan:['Fantasy','Fantasy','Fantastik','Fantastik'],fic:['Fiction','Fiction','Roman & öykü','Roman'],
+  mys:['Mystery & thriller','Thriller','Polisiye & gerilim','Gerilim'],hor:['Horror','Horror','Korku','Korku'],poe:['Poetry & drama','Poetry','Şiir & tiyatro','Şiir'],
+  bio:['Biography & memoir','Biography','Biyografi & anı','Biyografi'],his:['History','History','Tarih','Tarih'],phi:['Philosophy & religion','Philosophy','Felsefe & din','Felsefe'],
+  sci:['Science & technology','Science','Bilim & teknoloji','Bilim'],art:['Architecture, art & design','Architecture','Mimarlık, sanat & tasarım','Mimarlık'],
+  soc:['Society & politics','Society','Toplum & siyaset','Toplum'],oth:['Other','Other','Diğer','Diğer']};
 const catLabel=(id,short)=>(CATN[id]||CATN.oth)[(LANG==='tr'?2:0)+(short?1:0)];
-const FIC=['sf','mys','poe','bio','fic'],hit=(x,ids)=>{if(x)for(const [id,re] of CATS)if((!ids||ids.includes(id))&&re.test(x))return id;return''};
-function catOf(b){const NF=CATS.map(c=>c[0]).filter(id=>!FIC.includes(id));return hit(b.genre,FIC)||hit(b.summary,FIC)||hit(b.genre,NF)||hit(b.summary,NF)||'oth'}
+function catOf(b){if(b.cat&&CATN[b.cat])return b.cat;const v=votes(b);let best='oth',bv=0;for(const id of GEN)if((v[id]||0)>bv){bv=v[id];best=id}return best}
+async function fetchSubs(id){const b=books.find(x=>x.id===id);if(!b)return;let key=b.ol,subs=[...(b.subs||[])];
+  if(!key){try{const r=await olSearch(`${b.title} ${b.author}`.trim());const m=r.find(x=>norm(x.title)===norm(b.title));if(m){key=m.ol;subs=subs.concat(m.subs||[])}}catch(e){}}
+  if(key){try{const w=await olWork(key);subs=subs.concat(w.subjects||[])}catch(e){}}
+  const m=await gbFind(`intitle:${b.title}`+(b.author?` inauthor:${b.author.split(/\s+/).pop()}`:''),b.title);m.forEach(v=>subs=subs.concat(v.cats||[]));
+  save(id,{subs:[...new Set(subs)].slice(0,60),subsAt:Date.now()})}
+let gid=null;
+function openGenre(){const b=books[active];if(!b)return;gid=b.id;$('#gM').textContent=b.title;const cur=b.cat||'',auto=catOf({...b,cat:''});
+  $('#gG').innerHTML=`<button class="ga" type="button" data-g="" aria-pressed="${!cur}">${esc(t('auto'))} · ${esc(catLabel(auto,true))}</button>`+[...GEN,'oth'].map(id=>`<button type="button" data-g="${id}" aria-pressed="${cur===id}">${esc(catLabel(id,false))}</button>`).join('');
+  $('#gG').querySelectorAll('button').forEach(el=>el.onclick=()=>{const id=gid;closeGenre();save(id,{cat:el.dataset.g})});$('#gsh').hidden=false}
+function closeGenre(){$('#gsh').hidden=true}
+info.addEventListener('click',e=>{if(e.target.closest('.pill'))openGenre()});
+$('#gDone').onclick=closeGenre;
+$('#gsh').addEventListener('click',e=>{if(e.target===$('#gsh'))closeGenre()});
 const sortKey=t=>String(t).replace(/^(the|a|an)\s+/i,'');
 function renderLib(){
-  const groups=new Map(CATS.map(c=>[c[0],[]]));groups.set('oth',[]);
+  const groups=new Map([...GEN,'oth'].map(id=>[id,[]]));
   books.forEach(b=>groups.get(catOf(b)).push(b));
   let h=`<h2>Bookshelf</h2><p class="lsub">${esc(t('libSub',books.length))}</p>`;
   for(const [cid0,list] of groups){if(!list.length)continue;const name=catLabel(cid0,false);
@@ -625,7 +664,7 @@ function toggleLib(open){const L=$('#lib');if(open===undefined)open=L.hidden;if(
   if(open){closeDD();q.blur();renderLib();L.hidden=false;L.scrollTop=0}else L.hidden=true}
 let pz=null;
 const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-document.addEventListener('touchstart',e=>{if(e.touches.length===2&&sheet.hidden&&$('#cvs').hidden&&$('#menu').hidden)pz={d:tdist(e.touches)||1,done:false}},{passive:true});
+document.addEventListener('touchstart',e=>{if(e.touches.length===2&&sheet.hidden&&$('#cvs').hidden&&$('#menu').hidden&&$('#gsh').hidden)pz={d:tdist(e.touches)||1,done:false}},{passive:true});
 document.addEventListener('touchmove',e=>{if(pz&&!pz.done&&e.touches.length===2&&Math.abs(tdist(e.touches)/pz.d-1)>.18){pz.done=true;toggleLib()}},{passive:true});
 document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -669,6 +708,7 @@ load();
 books.filter(b=>b.pending||(!b.summary&&(!b.tried||Date.now()-b.tried>864e5))).slice(0,20).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*500));
 books.filter(b=>okCover(b.cover)&&!b.palTried&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>paletteFor(b.id),800+i*250));
 books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&!b.sharp&&!b.pending).slice(0,12).forEach((b,i)=>setTimeout(()=>sharpen(b.id),1500+i*700));
+books.filter(b=>!b.subsAt&&!b.pending).slice(0,25).forEach((b,i)=>setTimeout(()=>fetchSubs(b.id),2500+i*600));
 applyLang();
 addEventListener('storage',e=>{if(e.key===KEY){load();shape='';render(activeId)}});
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
