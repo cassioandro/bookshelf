@@ -1,12 +1,22 @@
 /* iOS home-screen app: the first layout can come out one status bar short, leaving a black strip at the bottom.
    In the home-screen app, full-screen layers take the whole screen height instead. */
 (function(){
+  /* iOS can leave the whole page shifted up (after the keyboard, or on launch), which opens a gap at the bottom.
+     The page never scrolls by design, so put it back at the top whenever that happens and no field is being typed in. */
+  var r = document.documentElement;
+  function typing(){ var a = document.activeElement; return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName); }
+  function top0(){ if (typing()) return; if (window.scrollY || window.pageYOffset || r.scrollTop || (document.body && document.body.scrollTop)) { window.scrollTo(0, 0); r.scrollTop = 0; if (document.body) document.body.scrollTop = 0; } }
+  function soon(){ setTimeout(top0, 60); setTimeout(top0, 350); }
+  ['pageshow', 'focusout', 'orientationchange', 'resize', 'load'].forEach(function(e){ addEventListener(e, soon); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) soon(); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', soon);
+  setTimeout(top0, 200); setTimeout(top0, 800);
+
   var sa = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   if (!sa) return;
   var st = document.createElement('style');
   st.textContent = 'html,body{height:var(--fh,100lvh)}.bg,.app,.cvx,.lib,.sh,#bs-splash{bottom:auto!important;height:var(--fh,100lvh)!important}';
   document.head.appendChild(st);
-  var r = document.documentElement;
   function f(){ var h = innerHeight; if (innerWidth === screen.width && innerHeight >= innerWidth) h = Math.max(h, screen.height); r.style.setProperty('--fh', h + 'px'); }
   f(); addEventListener('resize', f); addEventListener('pageshow', f);
   addEventListener('orientationchange', function(){ setTimeout(f, 300); });
