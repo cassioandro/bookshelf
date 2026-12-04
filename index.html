@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bookshelf</title>
 <meta name="theme-color" content="#050505">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,7 +20,7 @@
 @property --c3{syntax:'<color>';inherits:true;initial-value:#f0b35a}
 @property --c4{syntax:'<color>';inherits:true;initial-value:#5a1630}
 :root{color-scheme:dark;--ink:#f4f1ec;--mute:rgba(244,241,236,.58);--faint:rgba(244,241,236,.26);--hair:rgba(244,241,236,.1);--glass:rgba(255,255,255,.12);--cw:min(65vw,299px,35vh);--st:env(safe-area-inset-top,0px);--ih:236px;transition:--c1 1.4s,--c2 1.4s,--c3 1.4s,--c4 1.4s}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{margin:0;height:100%;overflow:hidden;background:#050505;color:var(--ink);font:16px/1.5 'Inter Tight',-apple-system,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
@@ -154,10 +154,8 @@ button.pill{cursor:pointer}
 .pill{display:inline-flex;align-items:center;vertical-align:.3em;height:26px;min-width:1.15em;padding:0 .42em;margin:0 .12em;border:1.5px solid var(--faint);border-radius:99px;font:400 13px/1 'Inter Tight',sans-serif;letter-spacing:0;color:var(--mute);white-space:nowrap}
 .sum{font-size:15.5px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-height:6em;overflow:hidden}
 .sum.wait{opacity:.7}
-.bot{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:10px;padding:18px 14px max(26px,env(safe-area-inset-bottom))}
-.gl,.wh,.hm{flex:none}
-.hm{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.hm svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bot{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:12px;padding:18px 16px max(26px,env(safe-area-inset-bottom))}
+.gl,.wh{flex:none}
 .flt{position:fixed;top:calc(var(--st) + 14px);left:16px;z-index:30;max-width:calc(100% - 90px);display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 14px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:var(--ink);white-space:nowrap}
 .flt span{overflow:hidden;text-overflow:ellipsis}
 .flt svg{flex:none;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;opacity:.7}
@@ -186,8 +184,10 @@ button.pill{cursor:pointer}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
 .seg button{min-height:44px;border-radius:99px;font-size:14px;color:var(--mute)}
 .seg button[aria-checked=true]{background:#fff;color:#111;font-weight:600}
-.pl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
-.pl output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.pl{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.pvb{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;padding:6px 12px;margin:-6px -6px -6px 0;border-radius:99px;background:rgba(255,255,255,.08)}
+.pbw{position:relative;padding:14px 0;margin:-14px 0;touch-action:none;cursor:pointer}
+.knob{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
 .dts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dts label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 .dts input{display:block;width:100%;min-height:48px;font:400 16px 'Inter Tight',sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:14px;padding:12px 14px;outline:none;color-scheme:dark;-webkit-appearance:none;appearance:none;text-align:left}
@@ -221,7 +221,6 @@ button.pill{cursor:pointer}
       <label class="iw"><input id="q" type="search" placeholder="Search" data-tp="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search books" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
       <button class="sx" id="sx" type="button" aria-label="Search"><svg viewBox="0 0 24 24" id="sxi"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></button>
     </div>
-    <button class="hm" id="home" type="button" data-ta="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
     <button class="wh" id="next" data-ta="nextBook" aria-label="Next book"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
     <div class="dd" id="res" role="listbox" hidden></div>
   </div>
@@ -232,7 +231,7 @@ button.pill{cursor:pointer}
     <div class="grab"></div>
     <div><h3 id="eT"></h3><p class="meta" id="eA"></p></div>
     <div class="seg" role="radiogroup" aria-label="Status"><button role="radio" data-s="want" data-t="want">Want to read</button><button role="radio" data-s="reading" data-t="reading">Reading</button><button role="radio" data-s="done" data-t="done">Finished</button></div>
-    <div id="pw" style="display:grid;gap:12px"><div class="pp"><label><span data-t="lastPage">Last page</span><input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span data-t="of">of</span><label><span data-t="totalPages">Total pages</span><input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span data-t="progress">Progress</span><output id="pv">0%</output></div><div class="bar"><i id="pb"></i></div></div>
+    <div id="pw" style="display:grid;gap:12px"><div class="pp"><label><span data-t="lastPage">Last page</span><input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span data-t="of">of</span><label><span data-t="totalPages">Total pages</span><input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span data-t="progress">Progress</span><button type="button" class="pvb" id="pv">0%</button></div><div class="pbw" id="pbw"><div class="bar"><i id="pb"></i></div><b class="knob" id="pk"></b></div></div>
     <div class="dts" id="dt"><label id="dS"><span data-t="startedL">Started</span><input type="date" id="sD"></label><label id="dF"><span data-t="finishedL">Finished</span><input type="date" id="fD"></label></div>
     <div class="lnks"><button class="lnk" id="pic" data-t="usePhoto">Use a photo as cover</button><button class="lnk" id="rmPic" hidden data-t="removeCover">Remove cover</button><button class="lnk" id="refind" hidden data-t="refind">Find details again</button></div>
     <button class="danger" id="del">Delete book</button>
@@ -280,7 +279,7 @@ button.pill{cursor:pointer}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.6.1';
+const VERSION='1.6.2';
 const L10N={
  en:{search:'Search',want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -345,7 +344,7 @@ function coverHTML(b){
 
 /* ---------- shelf ---------- */
 function render(focus){
-  const empty=!books.length;$('#empty').hidden=!empty;$('#stage').hidden=empty;$('#edit').style.visibility=$('#next').style.visibility=$('#home').style.visibility=empty?'hidden':'visible';
+  const empty=!books.length;$('#empty').hidden=!empty;$('#stage').hidden=empty;$('#edit').style.visibility=$('#next').style.visibility=empty?'hidden':'visible';
   vis=empty?[]:visible();const g=FL&&groupsFor(FL.v).find(x=>x.id===FL.id);$('#flt').hidden=!g;if(g)$('#fltT').textContent=`${g.name} · ${vis.length}`;
   if(empty){active=-1;shape='';tint(null);return}
   const key=(FL?FL.v+FL.id:'')+'#'+vis.map(b=>b.id+b.cover+b.color+b.title+b.author).join('|'),changed=key!==shape;
@@ -442,7 +441,6 @@ function showInfo(){
 }
 $('#edit').onclick=()=>openSheet();
 $('#next').onclick=()=>center(active>=vis.length-1?0:active+1,true);
-$('#home').onclick=()=>{if(!$('#lib').hidden)toggleLib(false);if(FL){FL=null;saveSH();shape='';render(activeId)}else center(0,true)};
 $('#flt').onclick=()=>{FL=null;saveSH();shape='';render(activeId)};
 
 /* ---------- book data: Open Library + Google Books (free, no key) ---------- */
@@ -570,7 +568,7 @@ function paintSheet(){
   const b=books.find(x=>x.id===eid);if(!b){sheet.hidden=true;eid=null;return}
   $('#eT').textContent=b.title;$('#eA').textContent=[b.author,b.year].filter(Boolean).join(' · ');
   sheet.querySelectorAll('.seg button').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.s===b.status)));
-  if(document.activeElement!==$('#pg'))$('#pg').value=b.page||'';if(document.activeElement!==$('#pt'))$('#pt').value=b.pages||'';$('#pv').textContent=(b.progress||0)+'%';$('#pb').style.width=(b.progress||0)+'%';
+  if(document.activeElement!==$('#pg'))$('#pg').value=b.page||'';if(document.activeElement!==$('#pt'))$('#pt').value=b.pages||'';paintPct(b.progress||0);
   $('#dS').hidden=b.status==='want';$('#dF').hidden=b.status!=='done';$('#dt').hidden=b.status==='want';
   if(document.activeElement!==$('#sD'))$('#sD').value=dIn(b.started);if(document.activeElement!==$('#fD'))$('#fD').value=dIn(b.finished);
   $('#rmPic').hidden=!okCover(b.cover);$('#refind').hidden=!!b.summary;
@@ -589,6 +587,17 @@ function dateChange(which){const b=books.find(x=>x.id===eid);if(!b)return;const 
   if(which==='s'){p.started=v;if(v&&b.finished&&v>b.finished)p.finished=v}else{if(!v)return paintSheet();p.finished=v;if(b.started&&b.started>v)p.started=v}
   save(eid,p);paintSheet()}
 $('#sD').addEventListener('change',()=>dateChange('s'));$('#fD').addEventListener('change',()=>dateChange('f'));
+function paintPct(p){$('#pv').textContent=p+'%';$('#pb').style.width=p+'%';$('#pk').style.left=p+'%'}
+function setPct(v){const b=books.find(x=>x.id===eid);if(!b)return;const p=Math.max(0,Math.min(100,Math.round(+v||0))),now=Date.now(),o={progress:p};
+  if(b.pages)o.page=Math.round(b.pages*p/100);
+  if(p>=100){o.status='done';o.finished=b.finished||now;o.started=b.started||now}
+  else if(p>0||b.status!=='want'){o.status='reading';o.started=b.started||now;o.finished=null}
+  save(eid,o);paintSheet()}
+{const W=$('#pbw');let on=false;const at=e=>{const r=W.getBoundingClientRect();return Math.max(0,Math.min(100,Math.round((e.clientX-r.left)/r.width*100)))};
+  W.addEventListener('pointerdown',e=>{on=true;try{W.setPointerCapture(e.pointerId)}catch(x){}paintPct(at(e));e.preventDefault()});
+  W.addEventListener('pointermove',e=>{if(on)paintPct(at(e))});
+  const end=e=>{if(!on)return;on=false;setPct(at(e))};W.addEventListener('pointerup',end);W.addEventListener('pointercancel',()=>{on=false;paintSheet()})}
+$('#pv').onclick=async()=>{const b=books.find(x=>x.id===eid);if(!b)return;const n=await ask(t('progress')+' (%)','0–100','number',String(b.progress||0));if(n!==null)setPct(n)};
 let pgT=0;
 function pageChange(){clearTimeout(pgT);pgT=setTimeout(()=>{const b=books.find(x=>x.id===eid);if(!b)return;
   const pages=Math.max(0,Math.round(+$('#pt').value||0))||null,page=Math.max(0,Math.round(+$('#pg').value||0));
