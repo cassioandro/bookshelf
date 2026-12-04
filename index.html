@@ -279,7 +279,7 @@ button.pill{cursor:pointer}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.6.3';
+const VERSION='1.6.4';
 const L10N={
  en:{search:'Search',want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -776,7 +776,8 @@ function renderLib(){
 function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';render(bookId||null)}
 function toggleLib(open){const L=$('#lib');if(open===undefined)open=L.hidden;if(open&&!books.length)return;
   if(open){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}else{L.hidden=true;dEnd(true)}}
-function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#pT').textContent=title;I.type=type==='number'?'number':'text';I.inputMode=type==='number'?'numeric':'text';I.placeholder=ph||'';I.value=val??'';$('#psh').hidden=false;setTimeout(()=>I.focus(),60);
+function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#pT').textContent=title;const num=type==='number';I.type='text';I.inputMode=num?'numeric':'text';if(num)I.setAttribute('pattern','[0-9]*');else I.removeAttribute('pattern');I.placeholder=ph||'';I.value=val??'';$('#psh').hidden=false;
+  const sel=()=>{try{I.focus({preventScroll:true});I.select()}catch(e){}};sel();setTimeout(()=>{if(document.activeElement!==I)sel()},60);
   const done=x=>{$('#psh').hidden=true;$('#pOk').onclick=$('#pNo').onclick=I.onkeydown=null;res(x)};
   $('#pOk').onclick=()=>done(I.value.trim()||null);$('#pNo').onclick=()=>done(null);I.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(I.value.trim()||null)}}})}
 $('#psh').addEventListener('click',e=>{if(e.target===$('#psh'))$('#pNo').click()});
