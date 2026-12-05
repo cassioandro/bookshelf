@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Bookshelf</title>
+<title>Bookorbis</title>
 <meta name="theme-color" content="#050505">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Bookshelf">
+<meta name="apple-mobile-web-app-title" content="Bookorbis">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -156,7 +156,7 @@ button.pill{cursor:pointer}
 .sum.wait{opacity:.7}
 .bot{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:12px;padding:18px 16px max(26px,env(safe-area-inset-bottom))}
 .gl,.wh{flex:none}
-.flt{position:fixed;top:calc(var(--st) + 14px);left:16px;z-index:30;max-width:calc(100% - 232px);display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 14px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:var(--ink);white-space:nowrap}
+.flt{flex:0 1 auto;max-width:100%;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 14px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:var(--ink);white-space:nowrap}
 .flt span{overflow:hidden;text-overflow:ellipsis}
 .flt svg{flex:none;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;opacity:.7}
 .pin{width:100%;font:300 24px/1.2 'Inter Tight',sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:14px;padding:12px 16px;outline:none}
@@ -202,7 +202,9 @@ button.pill{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bg i,.cvl img,.dd,.sb,.caret,.lib{animation:none}}
 
 /* bookshelf logo next to the menu: opens the shelf */
-.brand{position:fixed;top:calc(var(--st) + 10px);right:62px;z-index:30;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 15px 0 12px;border-radius:99px;color:var(--ink);font:600 15px/1 'Inter Tight',sans-serif;letter-spacing:.02em;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.24);cursor:pointer}
+.tl{position:fixed;top:calc(var(--st) + 10px);left:14px;right:66px;z-index:30;display:flex;align-items:center;gap:8px;pointer-events:none}
+.tl>*{pointer-events:auto}
+.brand{flex:none;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 15px 0 12px;border-radius:99px;color:var(--ink);font:600 15px/1 'Inter Tight',sans-serif;letter-spacing:.02em;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.24);cursor:pointer}
 .brand svg{width:13px;height:16px;fill:currentColor;opacity:.92}
 /* covers are pictures: no text selection, no callout, no Live Text */
 .track,.card,.card *,.spine,.spine *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -214,30 +216,55 @@ button.pill{cursor:pointer}
 .cmark{position:fixed;z-index:59;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6);pointer-events:none}
 .spine.sins{box-shadow:-6px 0 0 -2px #2b2824}
 .row.send::after{content:'';flex:none;width:4px;height:150px;background:#2b2824;border-radius:2px}
+/* add a book: search online or scan a barcode */
+.adp .cvh{padding-bottom:14px}
+.arow{display:flex;gap:10px;align-items:center;padding:0 16px}
+.sp.aq{flex:1;height:58px;padding:0 18px}
+#aq{width:100%;font:inherit;letter-spacing:inherit;color:var(--ink);caret-color:var(--ink);background:transparent;border:0;outline:none;padding:0;-webkit-appearance:none;appearance:none;border-radius:0}
+#aq::placeholder{color:var(--faint);opacity:1}
+#aq::-webkit-search-cancel-button{display:none}
+.scb{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
+.scb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.al{flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 0 20px}
+.al .hint{padding:14px 24px}
+.r .sw.sh2{font-size:13px}
+.ro{grid-template-columns:36px minmax(0,1fr)!important;color:var(--mute)}
+.ro .sw{background:rgba(255,255,255,.1);font:400 22px/1 'Inter Tight',sans-serif;color:var(--ink)}
+.scn{position:fixed;inset:0;z-index:75;background:#000;display:grid;place-items:center;overflow:hidden}
+.scn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sframe{position:relative;width:min(78vw,340px);height:min(36vw,150px);border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.92)}
+.sframe i{position:absolute;left:7%;right:7%;top:50%;height:2px;border-radius:1px;background:#ff5a4a;box-shadow:0 0 10px #ff5a4a;animation:scl 1.6s ease-in-out infinite alternate}
+@keyframes scl{from{transform:translateY(-38px)}to{transform:translateY(38px)}}
+.smsg{position:absolute;left:24px;right:24px;bottom:calc(70px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:15px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.scx{position:absolute;top:calc(var(--st) + 12px);right:14px;z-index:2}
+/* searching the shelf: bar at the top, results below it, keyboard free */
+body.srch .bot{position:fixed;left:0;right:0;top:calc(var(--st) + 62px);z-index:40;max-width:560px;margin:0 auto;padding:0 16px;transform:none!important}
+body.srch .bot .gl,body.srch .bot .wh{display:none}
+body.srch .dd{top:calc(100% + 8px);bottom:auto;max-height:min(42vh,340px)}
+body.srch .stage{visibility:hidden}
 </style>
 </head>
 <body>
 <script src="splash/splash.js"></script>
 <div class="bg" aria-hidden="true"><canvas id="fx"></canvas><div class="cvl" id="cvl"><img alt=""><img alt=""><img alt=""></div><i class="b4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b5"></i></div>
-<button class="flt" id="flt" type="button" hidden><span id="fltT"></span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button class="mb" id="menuBtn" type="button" data-ta="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<button class="brand" id="brand" type="button" aria-label="Bookshelf"><svg viewBox="0 0 13 16" aria-hidden="true"><path d="M1.6 0h9.8A1.6 1.6 0 0 1 13 1.6V16l-6.5-3.9L0 16V1.6A1.6 1.6 0 0 1 1.6 0z"/></svg>bookshelf</button>
+<div class="tl"><button class="brand" id="brand" type="button" aria-label="Bookorbis"><svg viewBox="0 0 13 16" aria-hidden="true"><path d="M1.6 0h9.8A1.6 1.6 0 0 1 13 1.6V16l-6.5-3.9L0 16V1.6A1.6 1.6 0 0 1 1.6 0z"/></svg>bookorbis</button><button class="flt" id="flt" type="button" hidden><span id="fltT"></span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="app">
   <main class="stage" id="stage">
     <div class="track" id="track" aria-label="Books" tabindex="0"></div>
     <section class="info" id="info" aria-live="polite"></section>
   </main>
   <div class="empty" id="empty" hidden>
-    <p data-t="empty">Your shelf is empty. Search for a book below.</p>
+    <p data-t="empty">Your shelf is empty.</p>
     <div class="lnks"><span class="lab" data-t="moving">Moving from the old shelf?</span><button class="lnk rsF" data-t="restoreFile">Restore from file</button><button class="lnk rsP" data-t="pasteBackup">Paste backup</button></div>
   </div>
   <div class="bot" id="bot">
     <button class="gl" id="edit" data-ta="progressAria" aria-label="Reading progress"><svg class="bm" viewBox="0 0 30 40" aria-hidden="true"><defs><clipPath id="bmc"><path d="M4 2h22a2 2 0 0 1 2 2v34l-13-8-13 8V4a2 2 0 0 1 2-2z"/></clipPath><mask id="bmk" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="40"><rect width="30" height="40" fill="#fff"/><text id="bmT" x="15" y="19.5" fill="#000"></text></mask></defs><g mask="url(#bmk)" clip-path="url(#bmc)"><rect width="30" height="40" fill="rgba(255,255,255,.38)"/><rect id="bmFill" x="0" y="40" width="30" height="40" fill="#fff"/></g></svg></button>
     <div class="sp" id="sp">
-      <label class="iw"><input id="q" type="search" placeholder="Search" data-tp="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search books" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
+      <label class="iw"><input id="q" type="search" placeholder="Search shelf" data-tp="searchShelf" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search your shelf" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
       <button class="sx" id="sx" type="button" aria-label="Search"><svg viewBox="0 0 24 24" id="sxi"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></button>
     </div>
-    <button class="wh" id="next" data-ta="nextBook" aria-label="Next book"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+    <button class="wh" id="plus" data-ta="addBook" aria-label="Add a book"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <div class="dd" id="res" role="listbox" hidden></div>
   </div>
 </div>
@@ -267,7 +294,7 @@ button.pill{cursor:pointer}
     <h3 data-t="menu">Menu</h3>
     <div><p class="mlab" data-t="language">Language</p><div class="seg seg2" role="radiogroup"><button role="radio" data-lang="en">English</button><button role="radio" data-lang="tr">Türkçe</button></div></div>
     <div class="lnks"><span class="lab" data-t="shelf">Shelf</span><button class="lnk" id="bkup" data-t="backup">Back up</button><button class="lnk rsF" data-t="restoreFile">Restore from file</button><button class="lnk rsP" data-t="pasteBackup">Paste backup</button></div>
-    <div class="lnks"><span class="lab" data-t="about">About</span><p class="about">Bookshelf · <span id="ver"></span><br>© 2026 Ozan Ertug</p></div>
+    <div class="lnks"><span class="lab" data-t="about">About</span><p class="about">Bookorbis · <span id="ver"></span><br>© 2026 Ozan Ertug</p></div>
     <button class="pri" id="menuDone" data-t="doneBtn">Done</button>
   </div>
 </div>
@@ -288,6 +315,17 @@ button.pill{cursor:pointer}
     <button class="lnk" id="pNo" data-t="cancel" style="text-align:center">Cancel</button>
   </div>
 </div>
+<div class="cvx adp" id="adp" hidden role="dialog" aria-label="Add a book">
+  <div class="cvh"><div><h3 data-t="addBook">Add a book</h3></div><button class="cx" id="adX" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="arow"><label class="sp aq"><input id="aq" type="search" placeholder="Title, author or ISBN" data-tp="addPh" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Title, author or ISBN"></label><button class="scb" id="scanBtn" type="button" data-ta="scan" aria-label="Scan barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M7 9v6M10 9v6M12.5 9v6M15 9v6M17 9v6"/></svg></button></div>
+  <div class="al" id="ares"></div>
+</div>
+<div class="scn" id="scn" hidden role="dialog" aria-label="Scan barcode">
+  <video id="scv" playsinline muted autoplay></video>
+  <div class="sframe"><i></i></div>
+  <p class="smsg" id="smsg"></p>
+  <button class="cx scx" id="scX" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <div class="lib" id="lib" hidden aria-label="All books"></div>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="bkfile" accept="application/json,.json,text/plain" hidden>
@@ -295,28 +333,28 @@ button.pill{cursor:pointer}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.7.0';
+const VERSION='1.8.0';
 const L10N={
- en:{search:'Search',want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
+ en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
   covers:'Covers',current:'Current',useCover:'Use this cover',usePhotoInstead:'Use a photo instead',lookingCovers:'Looking for covers…',lookingMore:'looking for more…',
   noOther:'No other covers found for this book.',noCovers:'No covers found for this book.',
   searching:'Searching',noMatch:'No matching books. Try a different spelling.',offline:'You are offline. Search needs the internet.',noResp:'Search did not respond; try again.',
-  add:'Add',onShelf:'On shelf',finding:'Finding details',unknownAuthor:'Unknown author',empty:'Your shelf is empty. Search for a book below.',moving:'Moving from the old shelf?',
-  restoreFile:'Restore from file',pasteBackup:'Paste backup',backup:'Back up',full:'Phone storage is full. Remove a photo cover and try again.',notBackup:'That is not a Bookshelf backup.',
+  add:'Add',onShelf:'On shelf',finding:'Finding details',unknownAuthor:'Unknown author',empty:'Your shelf is empty.',moving:'Moving from the old shelf?',
+  restoreFile:'Restore from file',pasteBackup:'Paste backup',backup:'Back up',full:'Phone storage is full. Remove a photo cover and try again.',notBackup:'That is not a Bookorbis backup.',
   nothingNew:'Nothing new to add.',added:n=>`Added ${n} book${n>1?'s':''}.`,clip:'Could not read the clipboard.',photoErr:'Could not read that photo.',found:'Details found.',
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books'},
- tr:{search:'Ara',want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
+ tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
   covers:'Kapaklar',current:'Şu anki',useCover:'Bu kapağı kullan',usePhotoInstead:'Bunun yerine fotoğraf kullan',lookingCovers:'Kapaklar aranıyor…',lookingMore:'daha fazlası aranıyor…',
   noOther:'Bu kitap için başka kapak bulunamadı.',noCovers:'Bu kitap için kapak bulunamadı.',
   searching:'Aranıyor',noMatch:'Eşleşen kitap yok. Farklı bir yazım dene.',offline:'Çevrimdışısın. Arama için internet gerekiyor.',noResp:'Arama yanıt vermedi, tekrar dene.',
-  add:'Ekle',onShelf:'Rafta',finding:'Bilgiler aranıyor',unknownAuthor:'Bilinmeyen yazar',empty:'Rafın boş. Aşağıdan bir kitap ara.',moving:'Eski raftan mı taşınıyorsun?',
-  restoreFile:'Dosyadan geri yükle',pasteBackup:'Yedeği yapıştır',backup:'Yedekle',full:'Telefon hafızası dolu. Bir fotoğraf kapağını kaldırıp tekrar dene.',notBackup:'Bu bir Bookshelf yedeği değil.',
+  add:'Ekle',onShelf:'Rafta',finding:'Bilgiler aranıyor',unknownAuthor:'Bilinmeyen yazar',empty:'Rafın boş.',moving:'Eski raftan mı taşınıyorsun?',
+  restoreFile:'Dosyadan geri yükle',pasteBackup:'Yedeği yapıştır',backup:'Yedekle',full:'Telefon hafızası dolu. Bir fotoğraf kapağını kaldırıp tekrar dene.',notBackup:'Bu bir Bookorbis yedeği değil.',
   nothingNew:'Eklenecek yeni kitap yok.',added:n=>`${n} kitap eklendi.`,clip:'Pano okunamadı.',photoErr:'Fotoğraf okunamadı.',found:'Bilgiler bulundu.',
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
@@ -365,7 +403,7 @@ function coverHTML(b){
 
 /* ---------- shelf ---------- */
 function render(focus){
-  const empty=!books.length;$('#empty').hidden=!empty;$('#stage').hidden=empty;$('#edit').style.visibility=$('#next').style.visibility=empty?'hidden':'visible';
+  const empty=!books.length;$('#empty').hidden=!empty;$('#stage').hidden=empty;$('#edit').style.visibility=empty?'hidden':'visible';
   vis=empty?[]:visible();const g=FL&&groupsFor(FL.v).find(x=>x.id===FL.id);$('#flt').hidden=!g;if(g)$('#fltT').textContent=`${g.name} · ${vis.length}`;
   if(empty){active=-1;shape='';tint(null);return}
   const key=(FL?FL.v+FL.id:'')+'#'+vis.map(b=>b.id+b.cover+b.color+b.title+b.author).join('|'),changed=key!==shape;
@@ -461,7 +499,7 @@ function showInfo(){
   paintMark(b);
 }
 $('#edit').onclick=()=>openSheet();
-$('#next').onclick=()=>center(active>=vis.length-1?0:active+1,true);
+$('#plus').onclick=()=>openAdd('');
 $('#flt').onclick=()=>{FL=null;saveSH();shape='';render(activeId)};
 
 /* ---------- book data: Open Library + Google Books (free, no key) ---------- */
@@ -500,41 +538,95 @@ async function paletteFor(id){const b=books.find(x=>x.id===id);if(!b||!okCover(b
 let qTimer=0,qCtl=null,qSeq=0,hits=[];
 const icoSearch='<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>',icoClear='<path d="M6 6l12 12M18 6L6 18"/>';
 function dd(html){res.innerHTML=html;res.hidden=!html}
+function ad(html){$('#ares').innerHTML=html}
 function closeDD(){res.hidden=true;qCtl?.abort();clearTimeout(qTimer);qSeq++}
 function setIcon(){const has=!!q.value;$('#sxi').innerHTML=has?icoClear:icoSearch;$('#sx').setAttribute('aria-label',has?'Clear':'Search')}
 $('#sx').onclick=()=>{if(q.value){q.value='';setIcon();closeDD()}q.focus()};
-q.addEventListener('focus',()=>{if(q.value.trim().length>=2&&res.innerHTML)res.hidden=false});
+q.addEventListener('focus',()=>{document.body.classList.add('srch');if(q.value.trim()&&res.innerHTML)res.hidden=false});
+/* move the bar up before the keyboard opens, so iOS has nothing to scroll into view */
+$('#sp').addEventListener('touchend',e=>{if(document.activeElement===q||e.target.closest('#sx'))return;e.preventDefault();document.body.classList.add('srch');q.focus({preventScroll:true})});
+let resTap=0;res.addEventListener('pointerdown',()=>resTap=Date.now());res.addEventListener('touchstart',()=>resTap=Date.now(),{passive:true});
+function exitSrch(){document.body.classList.remove('srch');res.hidden=true;window.scrollTo(0,0)}
+q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===q||Date.now()-resTap<700)return;exitSrch()},150));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sp,#res'))res.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
-q.addEventListener('input',()=>{clearTimeout(qTimer);setIcon();const term=q.value.trim();if(term.length<2){qCtl?.abort();qSeq++;dd('');return}
-  if(res.hidden||!res.querySelector('.r'))dd(`<p class="hint dots">${esc(t('searching'))}</p>`);qTimer=setTimeout(()=>suggest(term),300)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
+q.addEventListener('input',()=>{setIcon();const term=q.value.trim();if(!term){dd('');return}shelfSearch(term)});
+/* the search bar looks through the books already on your shelf */
+function thumbHTML(b){const c=okCol(b.color)?b.color:hue(b.title);return `<span class="sw sh2" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}">${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" onerror="this.remove()">`:esc(String(b.title).trim()[0]||'')}</span>`}
+function shelfSearch(term){const n=norm(term),list=books.filter(b=>norm(b.title+' '+b.author).includes(n)||norm(b.author+' '+b.title).includes(n)||norm(b.genre).includes(n)).slice(0,30);
+  dd((list.length?list.map(b=>`<button class="r" data-id="${esc(b.id)}" role="option">${thumbHTML(b)}<span><b>${esc(b.title)}</b><small>${esc([b.author,b.year].filter(Boolean).join(' · '))}</small></span><em>${esc(t(b.status))}</em></button>`).join(''):`<p class="hint">${esc(t('noShelfMatch'))}</p>`)+
+    `<button class="r ro" data-online="1"><span class="sw">+</span><span><b>${esc(t('searchOnline',term))}</b></span></button>`);
+  res.querySelectorAll('.r').forEach(el=>el.onclick=()=>{const tm=q.value.trim();q.value='';setIcon();closeDD();q.blur();
+    exitSrch();if(el.dataset.online){openAdd(tm);return}
+    const id=el.dataset.id;if(FL&&!visible().some(b=>b.id===id)){FL=null;saveSH()}shape='';render(id)})}
+/* add panel: search online (or type an ISBN), or scan a barcode */
+function openAdd(term){closeDD();q.blur();exitSrch();const I=$('#aq');I.value=term||'';$('#adp').hidden=false;ad('');if(term)runAdd();setTimeout(()=>{try{I.focus({preventScroll:true})}catch(e){}},60)}
+function closeAdd(){$('#adp').hidden=true;qCtl?.abort();clearTimeout(qTimer);qSeq++;$('#aq').blur()}
+function runAdd(){clearTimeout(qTimer);const term=$('#aq').value.trim();if(term.length<2){qCtl?.abort();qSeq++;ad('');return}
+  if(!$('#ares').querySelector('.r'))ad(`<p class="hint dots">${esc(t('searching'))}</p>`);qTimer=setTimeout(()=>suggest(term),300)}
+$('#aq').addEventListener('input',runAdd);
+$('#aq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#ares').querySelector('.r')?.click()}});
+$('#adX').onclick=closeAdd;
+const isbnOf=s=>{const d=String(s||'').replace(/[\s-]/g,'');return /^(97[89]\d{10}|\d{9}[\dXx])$/.test(d)?d.toUpperCase():''};
+async function byIsbn(isbn,signal){let list=[];try{list=await olSearch('isbn:'+isbn,signal)}catch(e){if(e.name==='AbortError')throw e}
+  if(!list.length){try{list=await gbSearch('isbn:'+isbn,signal)}catch(e){if(e.name==='AbortError')throw e}}
+  return list.slice(0,1)}
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();res.querySelector('.r')?.click()}});
 async function suggest(term){
   qCtl?.abort();qCtl=new AbortController();const my=++qSeq,sig=qCtl.signal;
   try{
     let list=[];
-    try{list=await olSearch(term,sig)}catch(e){if(e.name==='AbortError')throw e}
+    const isbn=isbnOf(term);
+    if(isbn)list=await byIsbn(isbn,sig);
+    else{try{list=await olSearch(term,sig)}catch(e){if(e.name==='AbortError')throw e}
     if(my!==qSeq)return;
-    if(!list.length)list=await gbSearch(term,sig);
+    if(!list.length)list=await gbSearch(term,sig)}
     if(my!==qSeq)return;
     const seen=new Set();list=list.filter(x=>{const k=norm(x.title)+'|'+norm(x.author);if(!x.title||seen.has(k))return false;seen.add(k);return true}).slice(0,6);
     hits=list;
-    if(!list.length){dd(`<p class="hint">${esc(t('noMatch'))}</p>`);return}
+    if(!list.length){ad(`<p class="hint">${esc(isbn?t('isbnNone',isbn):t('noMatch'))}</p>`);return}
     const have=new Set(books.map(b=>norm(b.title)+'|'+norm(b.author)));
-    dd(list.map((x,i)=>{const c=hue(x.title),own=have.has(norm(x.title)+'|'+norm(x.author));
+    ad(list.map((x,i)=>{const c=hue(x.title),own=have.has(norm(x.title)+'|'+norm(x.author));
       return `<button class="r" data-i="${i}" role="option"><span class="sw" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}">${x.thumb?`<img src="${esc(x.thumb)}" alt="" onerror="this.remove()">`:esc(String(x.title).trim()[0]||'')}</span><span><b>${esc(x.title)}</b><small>${esc([x.author,x.year].filter(Boolean).join(' · '))}</small></span><em>${own?t('onShelf'):t('add')}</em></button>`}).join(''));
-    res.querySelectorAll('.r').forEach(el=>el.onclick=()=>add(hits[+el.dataset.i]));
+    $('#ares').querySelectorAll('.r').forEach(el=>el.onclick=()=>add(hits[+el.dataset.i]));
   }catch(err){if(err&&err.name==='AbortError'||my!==qSeq)return;
-    dd(`<p class="hint">${esc(navigator.onLine===false?t('offline'):t('noResp'))}</p>`)}
+    ad(`<p class="hint">${esc(navigator.onLine===false?t('offline'):t('noResp'))}</p>`)}
 }
+
+/* barcode: camera + the phone's own detector where there is one, otherwise ZXing (loaded on first use) */
+let scanS=null;
+const ZXURL='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+function loadZX(){return window.ZXing?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=ZXURL;s.onload=()=>window.ZXing?ok():no();s.onerror=no;document.head.append(s)})}
+async function openScan(){if($('#scn').hidden===false)return;$('#aq').blur();$('#scn').hidden=false;$('#smsg').textContent='';
+  const S=scanS={on:true,stream:null};
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('cam');
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    if(!S.on){st.getTracks().forEach(x=>x.stop());return}
+    S.stream=st;const v=$('#scv');v.srcObject=st;try{await v.play()}catch(e){}
+    let det=null;
+    if('BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('ean_13'))det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']})}catch(e){}}
+    let read=null;
+    if(det)read=async()=>{const r=await det.detect(v);return(r.map(x=>isbnOf(x.rawValue)).find(Boolean))||''};
+    else{await loadZX();const Z=window.ZXing,hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.EAN_13,Z.BarcodeFormat.EAN_8,Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.UPC_E]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
+      const rd=new Z.MultiFormatReader();rd.setHints(hints);const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+      read=async()=>{const W=v.videoWidth,Hh=v.videoHeight;if(!W||!Hh)return'';const w=Math.round(W*.86),h=Math.round(Math.min(Hh,W)*.42);cv.width=w;cv.height=h;cx.drawImage(v,(W-w)/2,(Hh-h)/2,w,h,0,0,w,h);
+        try{return isbnOf(rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText())}catch(e){return''}finally{rd.reset()}}}
+    const loop=async()=>{if(!S.on)return;let code='';try{code=await read()}catch(e){}if(!S.on)return;if(code)return scanned(code);setTimeout(loop,140)};loop();
+  }catch(e){if(S.on)$('#smsg').textContent=t('camErr')}}
+function closeScan(){if(scanS){scanS.on=false;if(scanS.stream)scanS.stream.getTracks().forEach(x=>x.stop());scanS=null}const v=$('#scv');v.srcObject=null;$('#scn').hidden=true}
+async function scanned(isbn){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}closeScan();$('#aq').value=isbn;ad(`<p class="hint dots">${esc(t('isbnLooking'))}</p>`);
+  qCtl?.abort();qCtl=new AbortController();const my=++qSeq;let list=[];try{list=await byIsbn(isbn,qCtl.signal)}catch(e){}
+  if(my!==qSeq)return;if(list.length)add(list[0]);else ad(`<p class="hint">${esc(navigator.onLine===false?t('offline'):t('isbnNone',isbn))}</p>`)}
+$('#scanBtn').onclick=openScan;$('#scX').onclick=closeScan;
 
 /* ---------- add: instant, details filled from the book databases ---------- */
 function add(x){
   const title=String(x.title).trim().slice(0,140),author=String(x.author||'').trim().slice(0,120),year=Number.isFinite(+x.year)&&+x.year?Math.round(+x.year):'';
   const dup=books.find(b=>norm(b.title)===norm(title)&&norm(b.author)===norm(author));
-  q.value='';setIcon();closeDD();q.blur();if(dup){render(dup.id);return}
+  q.value='';setIcon();closeDD();q.blur();closeAdd();if(dup){if(FL&&!visible().includes(dup)){FL=null;saveSH()}shape='';render(dup.id);return}
   const b=clean({id:newId(),title,author,year,cover:x.cover,color:hue(title),ol:x.ol,pages:x.pages,subs:x.subs||[],subsAt:x.subs&&x.subs.length?Date.now():null,added:Date.now(),pending:true,status:'want'});
-  books.unshift(b);persist();render(b.id);
+  books.unshift(b);persist();if(FL){FL=null;saveSH()}shape='';render(b.id);
   enrich(b.id,x);
 }
 async function gbFind(qq,title){
@@ -775,7 +867,7 @@ function spineHTML(b){const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.t
   return `<button class="spine" type="button" data-id="${esc(b.id)}" style="--w:${w}px;--h:${hh}px;--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}"><b>${esc(b.title)}</b><span style="display:contents">${b.status==='reading'?'<i></i>':''}<small>${esc(String(b.author).split(/\s+/).pop()||'')}</small></span></button>`}
 function renderLib(){
   const v=SH.view,gs=groupsFor(v),all=stat(books),cy=new Date().getFullYear(),L=$('#lib'),top=L.scrollTop;
-  let h=`<div class="lhead"><h2>Bookshelf</h2><button class="lx" id="libX" type="button" aria-label="${esc(t('close'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  let h=`<div class="lhead"><h2>Bookorbis</h2><button class="lx" id="libX" type="button" aria-label="${esc(t('close'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="ovr"><div class="ovt"><span>${esc(t('readPagesL'))}</span><b>${all.pct}%</b></div>${barHTML(all)}</div>
 <div class="lseg" role="radiogroup">${[['genre',t('byGenre')],['au',t('byAuthor')],['yr',t('byYear')],['az','A–Z']].map(([k,l])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${v===k}">${esc(l)}</button>`).join('')}</div>`;
   if(v==='genre')gs.sort((a,b)=>(!a.books.length)-(!b.books.length));
@@ -874,7 +966,7 @@ track.addEventListener('contextmenu',e=>e.preventDefault());
 $('#brand').onclick=()=>toggleLib(true);
 let pz=null;
 const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-document.addEventListener('touchstart',e=>{if(e.touches.length===2&&!drag&&sheet.hidden&&$('#cvs').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden)pz={d:tdist(e.touches)||1,done:false}},{passive:true});
+document.addEventListener('touchstart',e=>{if(e.touches.length===2&&!drag&&sheet.hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden)pz={d:tdist(e.touches)||1,done:false}},{passive:true});
 document.addEventListener('touchmove',e=>{if(pz&&!pz.done&&e.touches.length===2&&Math.abs(tdist(e.touches)/pz.d-1)>.18){pz.done=true;toggleLib()}},{passive:true});
 document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
@@ -882,8 +974,8 @@ document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
 /* ---------- backup / restore ---------- */
 const backupText=()=>JSON.stringify({app:'kitaplik',v:1,exported:Date.now(),books:books.map(({pending,alts,altsAt,...b})=>b)});
 $('#bkup').onclick=async()=>{
-  const name='bookshelf-'+new Date().toISOString().slice(0,10)+'.json',file=new File([backupText()],name,{type:'application/json'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Bookshelf backup'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const name='bookorbis-'+new Date().toISOString().slice(0,10)+'.json',file=new File([backupText()],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Bookorbis backup'});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 function importText(txt){
