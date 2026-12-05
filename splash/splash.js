@@ -23,6 +23,19 @@
   setTimeout(f, 120); setTimeout(f, 600);
 })();
 
+/* keyboard: while typing in search, keep the bottom bar (search and its buttons) just above the iOS keyboard */
+(function(){
+  var vv = window.visualViewport; if (!vv) return;
+  function lift(){ var b = document.querySelector('.bot'); if (!b) return; var a = document.activeElement;
+    if (!(a && a.id === 'q')) { b.style.transform = ''; return; }
+    b.style.transition = 'none'; b.style.transform = '';
+    var sp = document.getElementById('sp') || b, over = sp.getBoundingClientRect().bottom + 12 - (vv.offsetTop + vv.height);
+    b.style.transition = 'transform .18s ease-out'; b.style.transform = over > 1 ? 'translateY(' + (-Math.round(over)) + 'px)' : ''; }
+  vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift);
+  document.addEventListener('focusin', function(){ setTimeout(lift, 60); setTimeout(lift, 400); });
+  document.addEventListener('focusout', function(){ setTimeout(lift, 60); });
+})();
+
 /* Bookshelf opening animation (2 s). Shown once per app launch, then fades into the app. */
 (function(){
   if (window.__bsSplash) return; window.__bsSplash = 1;
