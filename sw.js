@@ -1,10 +1,10 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v53';
+const V = 'bookshelf-v54';
 const OCR = 'bookshelf-ocr';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
-  './splash/splash.js', './splash/logo.webp'];
+  './splash/splash.js', './splash/logo.webp', './lib/supabase-2.120.0.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
