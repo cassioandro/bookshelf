@@ -84,10 +84,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .card.fit img{inset:auto;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:auto;object-fit:fill;border-radius:3px;box-shadow:0 28px 46px -20px rgba(0,0,0,.55)}
 .card.fit img.tall{width:auto;height:100%}
 .card>.gen,.card>img{border-radius:3px;overflow:hidden}
-.rb{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:var(--bw,100%);height:8px;z-index:1;pointer-events:none}
+.rb{position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);width:var(--bw,100%);height:11px;z-index:1;pointer-events:none}
 .rb{--rl:color-mix(in srgb,var(--rc) 55%,#fff)}
-.rb i{position:absolute;inset:0;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--rl) var(--p),transparent var(--p)),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rl) 75%,transparent) 0 1.5px,transparent 1.5px 5px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.rb span{position:absolute;top:10px;left:clamp(14px,var(--p),calc(100% - 14px));transform:translateX(-50%);font:600 11px/1 'Inter Tight',sans-serif;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
+.rb i{position:absolute;inset:0;border-radius:99px;overflow:hidden;opacity:.78;background:linear-gradient(90deg,var(--rl) var(--p),transparent var(--p)),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rl) 75%,transparent) 0 1.5px,transparent 1.5px 5px),rgba(255,255,255,.06);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.rb span{position:absolute;top:16px;left:clamp(14px,var(--p),calc(100% - 14px));transform:translateX(-50%);font:600 11px/1 'Inter Tight',sans-serif;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
 .card.on .rb span{opacity:1}
 .swap{color:rgba(255,255,255,.72)!important;width:66px!important;height:66px!important}.swap svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));width:42px;height:42px;fill:currentColor;stroke:none}
 .cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34vh)}
@@ -182,7 +182,7 @@ body:is(.on-lib,.on-prof):not(.swm) :is(.app,#edit){visibility:hidden!important}
 .gen b{font-weight:600;font-size:calc(var(--cw)*.12);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance}
 .gen span{font:400 calc(var(--cw)*.06)/1.25 'Inter Tight',sans-serif;opacity:.85}
 .stage{flex:1;display:flex;flex-direction:column;justify-content:center}
-.info{flex:none;height:var(--ih);overflow:hidden;padding:2px 28px 0 34px;display:flex;flex-direction:column;justify-content:flex-start}
+.info{flex:none;height:var(--ih);overflow:hidden;padding:16px 28px 0 34px;display:flex;flex-direction:column;justify-content:flex-start}
 .au{font-size:16px;color:var(--mute);margin:0 0 6px}
 .ti{font:300 clamp(30px,8.6vw,42px)/1.08 'Inter Tight',sans-serif;letter-spacing:-.025em;margin:0;flex:none}
 .ti b{font-weight:600}
@@ -406,7 +406,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.13.1';
+const VERSION='1.13.2';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
