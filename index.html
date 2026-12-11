@@ -74,16 +74,22 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 @keyframes d{0%{content:'.'}50%{content:'..'}}
 .track{flex:none;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px calc(50% - var(--cw)/2) 66px;margin-bottom:-46px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.card{flex:none;width:var(--cw);aspect-ratio:2/3;scroll-snap-align:center;border-radius:3px;overflow:hidden;box-shadow:0 28px 46px -20px rgba(0,0,0,.55);transform-origin:50% 60%;cursor:pointer;position:relative}
+.card{flex:none;width:var(--cw);aspect-ratio:2/3;scroll-snap-align:center;border-radius:3px;overflow:visible;box-shadow:0 28px 46px -20px rgba(0,0,0,.55);transform-origin:50% 60%;cursor:pointer;position:relative}
 .card img,.gen{width:100%;height:100%;object-fit:cover;display:block}
 .card img{position:absolute;inset:0}
-.swap{position:absolute;right:10px;bottom:10px;z-index:2;height:50px;padding:0 20px 0 16px;border-radius:99px;display:flex;align-items:center;gap:7px;font:500 17px/1 'Inter Tight',sans-serif;color:#fff;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+.swap{position:absolute;right:6px;bottom:6px;z-index:2;width:58px;height:58px;padding:0;justify-content:center;border-radius:99px;display:flex;align-items:center;gap:7px;font:500 17px/1 'Inter Tight',sans-serif;color:#fff;background:none;color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
 .card.on .swap{opacity:1;pointer-events:auto}
 .card.fit{overflow:visible;box-shadow:none;border-radius:0}
 .card.fit .gen{visibility:hidden}
 .card.fit img{inset:auto;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:auto;object-fit:fill;border-radius:3px;box-shadow:0 28px 46px -20px rgba(0,0,0,.55)}
 .card.fit img.tall{width:auto;height:100%}
-.swap svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card>.gen,.card>img{border-radius:3px;overflow:hidden}
+.rb{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:var(--bw,100%);height:8px;z-index:1;pointer-events:none}
+.rb{--rl:color-mix(in srgb,var(--rc) 55%,#fff)}
+.rb i{position:absolute;inset:0;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--rl) var(--p),transparent var(--p)),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rl) 75%,transparent) 0 1.5px,transparent 1.5px 5px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rb span{position:absolute;top:10px;left:clamp(14px,var(--p),calc(100% - 14px));transform:translateX(-50%);font:600 11px/1 'Inter Tight',sans-serif;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
+.card.on .rb span{opacity:1}
+.swap{color:rgba(255,255,255,.62)!important}.swap svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34vh)}
 .cvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 16px 0 24px}
 .cvh h3{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
@@ -192,6 +198,7 @@ button.pill{cursor:pointer}
 .sum.wait{opacity:.7}
 .bot{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:12px;padding:18px 16px max(26px,env(safe-area-inset-bottom))}
 .gl,.wh{flex:none}
+#edit{display:none}
 .flt{flex:0 1 auto;max-width:100%;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 14px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:var(--ink);white-space:nowrap}
 .flt span{overflow:hidden;text-overflow:ellipsis}
 .flt svg{flex:none;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;opacity:.7}
@@ -399,7 +406,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.12.2';
+const VERSION='1.13.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -460,14 +467,20 @@ function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');books=(A
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(books));return true}catch(e){toast(t('full'));return false}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
-const SWAP=()=>'<button class="swap" type="button" aria-label="'+t('editBook')+'"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg><span>'+t('editShort')+'</span></button>';
+const SWAP=()=>'<button class="swap" type="button" aria-label="'+t('editBook')+'"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></button>';
 /* a cover keeps its own shape (square, wide, narrow): it fits inside the 2:3 slot and stands on the slot's bottom edge */
 function fitCv(im){const w=im.naturalWidth,h=im.naturalHeight,c=im.closest('.card');if(!w||!h||!c)return;
-  const r=w/h;im.style.aspectRatio=w+'/'+h;im.classList.toggle('tall',r<2/3);c.classList.add('fit')}
+  const r=w/h;im.style.aspectRatio=w+'/'+h;im.classList.toggle('tall',r<2/3);c.classList.add('fit');c.style.setProperty('--bw',r<2/3?(r*150).toFixed(2)+'%':'100%')}
+/* reading bar, stuck to the bottom of the cover: read part solid, the rest hatched, in the cover's
+   main colour; the percentage sits where the read part ends */
+function rbHTML(b){if(b.status==='want')return'';const p=b.status==='done'?100:Math.max(0,Math.min(100,Math.round(b.progress||0))),c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title));
+  return `<div class="rb" style="--p:${p}%;--rc:${c}"><i></i><span>${p}%</span></div>`}
+function paintBars(){[...track.children].forEach((el,i)=>{const b=vis[i];if(!b)return;const o=el.querySelector('.rb'),h=rbHTML(b);
+  if(!h){if(o)o.remove();return}const t=document.createElement('div');t.innerHTML=h;const n=t.firstChild;if(o){if(o.outerHTML!==n.outerHTML)o.replaceWith(n)}else el.prepend(n)})}
 function coverHTML(b){
   const c=okCol(b.color)?b.color:hue(b.title);
   const gen=`<div class="gen" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}"><i></i><b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>`;
-  return gen+(okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onload="fitCv(this)" onerror="this.remove()">`:'')+SWAP();
+  return gen+rbHTML(b)+(okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onload="fitCv(this)" onerror="this.remove()">`:'')+SWAP();
 }
 
 /* ---------- shelf ---------- */
@@ -565,7 +578,7 @@ function showInfo(){
   fitTitle(info.querySelector('.ti'));
   const s=info.querySelector('.sum');
   if(b.summary)s.textContent=shortSum(b.summary,innerHeight<=720?115:150);else{s.classList.add('wait');s.innerHTML=b.pending?`<span class="dots">${esc(t('finding'))}</span>`:''}
-  paintMark(b);
+  paintMark(b);paintBars();
 }
 $('#edit').onclick=()=>openSheet();
 $('#plus').onclick=()=>openAdd('');
@@ -785,7 +798,7 @@ function save(id,patch){
 
 /* ---------- reading editor ---------- */
 function openSheet(){const b=vis[active];if(!b)return;eid=b.id;delArm=false;$('#del').textContent=t('del');paintSheet();sheet.hidden=false}
-function closeSheet(){commitInfo();sheet.hidden=true;eid=null;render()}
+function closeSheet(){if(pgT){clearTimeout(pgT);pageSave()}commitInfo();sheet.hidden=true;eid=null;render()}
 /* title and author typed in the editor are kept when the field is left or the editor closes */
 function commitInfo(){const b=books.find(x=>x.id===eid);if(!b)return;const ti=$('#eT').value.trim().slice(0,140),au=$('#eA').value.trim().slice(0,120),p={};
   const ds=$('#eD').value.replace(/\s+/g,' ').trim().slice(0,1500);if(ds!==(b.summary||'')){p.summary=ds;p.sumUser=true;p.sumOk=true}
@@ -841,13 +854,14 @@ function setPct(v){const b=books.find(x=>x.id===eid);if(!b)return;const p=Math.m
   const end=e=>{if(!on)return;on=false;setPct(at(e))};W.addEventListener('pointerup',end);W.addEventListener('pointercancel',()=>{on=false;paintSheet()})}
 $('#pv').onclick=async()=>{const b=books.find(x=>x.id===eid);if(!b)return;const n=await ask(t('progress')+' (%)','0–100','number',String(b.progress||0));if(n!==null)setPct(n)};
 let pgT=0;
-function pageChange(){clearTimeout(pgT);pgT=setTimeout(()=>{const b=books.find(x=>x.id===eid);if(!b)return;
+function pageChange(){clearTimeout(pgT);pgT=setTimeout(pageSave,450)}
+function pageSave(){pgT=0;const b=books.find(x=>x.id===eid);if(!b)return;
   const pages=Math.max(0,Math.round(+$('#pt').value||0))||null,page=Math.max(0,Math.round(+$('#pg').value||0));
   const p={page,pages};if(pages)p.progress=Math.min(100,Math.round(page/pages*100));
   if(page>0&&b.status==='want'){p.status='reading';p.started=b.started||Date.now()}
   if(pages&&page>=pages){p.status='done';p.progress=100;p.finished=b.finished||Date.now();p.started=b.started||Date.now()}
   else if(b.status==='done'&&page>0&&pages&&page<pages){p.status='reading';p.finished=null}
-  save(eid,p);paintSheet()},450)}
+  save(eid,p);paintSheet()}
 $('#pg').addEventListener('input',pageChange);$('#pt').addEventListener('input',pageChange);
 $('#done').onclick=closeSheet;
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
