@@ -579,6 +579,48 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 .wpi>em svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .wpi[aria-pressed=true]>em{background:rgba(255,255,255,.16);color:#fff;transform:rotate(360deg)}
 .wpn{margin:6px 0 0;color:var(--mute);font-size:13.5px;line-height:1.4}
+/* sign-in (accounts): glass e-mail pill opens into the form, the white Google button becomes its submit button */
+.au{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;padding:calc(var(--st) + 24px) 20px calc(max(22px,env(safe-area-inset-bottom)) + var(--kb,0px));background:rgba(3,6,18,.22);-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);animation:afade .3s ease-out;transition:opacity .26s,padding .25s ease-out}
+.au.out{opacity:0}
+.auon .bot,.auon .mb,.auon .tl,.auon .ptabs{visibility:hidden}
+.auh{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;min-height:0}
+.auh img{width:min(32vw,128px);height:auto;aspect-ratio:1;display:block;border-radius:50%;box-shadow:0 30px 70px -20px rgba(0,47,167,.95);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.auh b{font:300 34px/1 'Inter Tight',sans-serif;letter-spacing:.02em;color:#fff}
+.auh p{margin:0;color:var(--mute);font-size:16px;max-height:3em;transition:opacity .3s,max-height .45s cubic-bezier(.2,.8,.2,1)}
+.au:not([data-m=home]) .auh img{width:min(18vw,72px)}
+.au:not([data-m=home]) .auh p{opacity:0;max-height:0}
+.aub{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;padding-top:18px}
+.auc{position:relative;border-radius:29px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden;transition:border-radius .45s cubic-bezier(.2,.8,.2,1)}
+.aue{position:absolute;left:0;right:0;top:0;height:58px;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;color:var(--ink);transition:opacity .22s,filter .28s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.aue svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.auf{display:grid;grid-template-rows:0fr;transition:grid-template-rows .48s cubic-bezier(.2,.8,.2,1)}
+.auf>div{overflow:hidden;min-height:58px;display:flex;flex-direction:column;gap:10px;padding:0 14px;opacity:0;visibility:hidden;transition:opacity .2s,padding .48s cubic-bezier(.2,.8,.2,1),visibility 0s .48s}
+.au:not([data-m=home]) .auc{border-radius:24px}
+.au:not([data-m=home]) .aue{opacity:0;filter:blur(6px);transform:translateY(-14px) scale(.96);pointer-events:none}
+.au:not([data-m=home]) .auf{grid-template-rows:1fr}
+.au:not([data-m=home]) .auf>div{opacity:1;visibility:visible;padding:12px 14px 10px;transition:opacity .3s .16s,padding .48s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.aut{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-left:4px}
+.aut h3{margin:0;font:400 18px/1.2 'Inter Tight',sans-serif}
+.aux{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.aux svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ain{width:100%;font:300 18px/1.2 'Inter Tight',sans-serif;color:var(--ink);caret-color:var(--ink);background:rgba(255,255,255,.08);border:0;border-radius:14px;padding:14px 14px;outline:none;-webkit-appearance:none;appearance:none;transition:background .2s}
+.ain::placeholder{color:var(--faint)}.ain:focus{background:rgba(255,255,255,.14)}
+.au[data-m=reset] #auEm,.au[data-m=sent] .ain,.au[data-m=reset] .aul,.au[data-m=sent] .aul{display:none}
+.amsg{margin:0 4px;font-size:14px;line-height:1.4;color:var(--mute)}.amsg:empty{display:none}.amsg.err{color:#ffb8a8}
+.aul{display:flex;justify-content:space-between;gap:12px;padding:0 4px}.aul .lnk{font-size:14px;color:var(--mute);min-height:36px}
+.aug{position:relative;height:58px;flex:none;border-radius:99px;background:#fff;color:#111;font-weight:600;font-size:17px;overflow:hidden;box-shadow:0 20px 44px -20px rgba(0,0,0,.7)}
+.aug>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .25s,filter .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.aug svg{width:20px;height:20px}
+.aug .ag2{opacity:0;filter:blur(6px);transform:translateY(70%)}
+.au:not([data-m=home]) .aug .ag1{opacity:0;filter:blur(6px);transform:translateY(-70%)}
+.au:not([data-m=home]) .aug .ag2{opacity:1;filter:none;transform:none}
+.aug .ag2.sw{opacity:0!important;filter:blur(5px)!important;transform:translateY(-30%)!important;transition-duration:.14s}
+.aug.busy{pointer-events:none}.aug.busy>span{opacity:0!important}
+.aug.busy::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2.4px solid rgba(0,0,0,.16);border-top-color:#111;animation:auspin .8s linear infinite}
+@keyframes auspin{to{transform:rotate(360deg)}}
+.auk{align-self:center;font-size:14px;color:var(--mute);min-height:40px}
+.au[data-m=reset] .auk{display:none}
+#acct .about{flex-basis:100%;margin:0}
 </style>
 </head>
 <body>
@@ -638,6 +680,23 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
   <div class="tstrip" id="cvS"></div>
   <div class="cva"><button class="pri" id="cvUse" data-t="useCover">Use this cover</button><button class="lnk" id="cvPhoto" data-t="usePhotoInstead">Use a photo instead</button></div>
 </div>
+<div class="au" id="auth" hidden data-m="home">
+  <div class="auh"><img src="splash/logo.webp" alt=""><b>bookorbis</b><p data-t="auTag">Your shelf, on every device.</p></div>
+  <div class="aub">
+    <div class="auc">
+      <button class="aue" id="auE" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span data-t="auEmail">Continue with e-mail</span></button>
+      <div class="auf"><div>
+        <div class="aut"><h3 id="auH">Sign in with e-mail</h3><button class="aux" id="auX" type="button" data-ta="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <input class="ain" id="auEm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-tp="auEmPh" placeholder="E-mail">
+        <input class="ain" id="auPw" type="password" autocomplete="current-password" placeholder="Password">
+        <p class="amsg" id="auMsg" role="status" aria-live="polite"></p>
+        <div class="aul"><button class="lnk" id="auSw" type="button"></button><button class="lnk" id="auFg" type="button" data-t="auForgot">Forgot password?</button></div>
+      </div></div>
+    </div>
+    <button class="aug" id="auG" type="button"><span class="ag1"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-t="auGoogle">Continue with Google</span></span><span class="ag2" id="auGo">Sign in</span></button>
+    <button class="lnk auk" id="auSkip" type="button">Continue without an account for now</button>
+  </div>
+</div>
 <div class="sh" id="menu" hidden>
   <div class="sb" role="dialog" aria-label="Menu">
     <div class="grab"></div>
@@ -645,6 +704,7 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
     <div><p class="mlab" data-t="language">Language</p><div class="seg seg2" role="radiogroup"><button role="radio" data-lang="en">English</button><button role="radio" data-lang="tr">Türkçe</button></div></div>
     <div><p class="mlab" data-t="bgT">Background</p><div class="seg seg2" role="radiogroup"><button role="radio" data-bgs="0" data-t="fluid">Fluid</button><button role="radio" data-bgs="1" data-t="solidT">Solid</button></div><div class="sws" id="bgSw" role="radiogroup"></div></div>
     <div class="lnks"><span class="lab" data-t="shelf">Shelf</span><button class="lnk" id="bkup" data-t="backup">Back up</button><button class="lnk rsF" data-t="restoreFile">Restore from file</button><button class="lnk rsP" data-t="pasteBackup">Paste backup</button></div>
+    <div class="lnks" id="acct" hidden><span class="lab" data-t="acct">Account</span><p class="about" id="acM"></p><button class="lnk" id="acIn" data-t="auSignIn">Sign in</button><button class="lnk" id="acSy" data-t="acSync">Sync now</button><button class="lnk" id="acOut">Sign out</button></div>
     <div class="lnks"><span class="lab" data-t="about">About</span><p class="about">Bookorbis · <span id="ver"></span><br>© 2026 Syntharc</p></div>
     <button class="pri" id="menuDone" data-t="doneBtn">Done</button>
   </div>
@@ -733,7 +793,7 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.24.2';
+const VERSION='1.25.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -767,6 +827,24 @@ const L10N={
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
   noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı işaretle',ocrHint:'Basılı tut ve alıntılamak istediğin satırların üzerinden geç.',useQuote:'Alıntı olarak kullan',tipH:'Çekmeden önce',tipTx:'Sadece o sayfayı, karşıdan düz ve yansımasız çek. Düz duran, iyi aydınlanmış sayfa en iyi okunur.',tipGo:'Fotoğraf çek',tipNever:'Bir daha gösterme',ocrSel:n=>`${n} kelime işaretlendi`,retake:'Yeniden çek',
   ocrLoad:'Metin okuyucu hazırlanıyor (yalnızca ilk sefer, yaklaşık 5 MB)…',ocrRun:p=>`Metin okunuyor… %${p}`,ocrNone:'Bu fotoğrafta metin bulunamadı. Daha yakından, net bir fotoğraf dene.',ocrErr:'Metin okuyucu yüklenemedi. Bağlantını kontrol edip tekrar dene.',ocrCheck:'Metni kontrol et, sonra kaydet.',notesAdded:n=>`${n} not eklendi.`}};
+Object.assign(L10N.en,{auTag:'Your shelf, on every device.',auGoogle:'Continue with Google',auEmail:'Continue with e-mail',auSkip:'Continue without an account for now',auLater:'Not now',
+  auInH:'Sign in with e-mail',auUpH:'Create an account',auResetH:'Choose a new password',auSentH:'Check your inbox',auEmPh:'E-mail',auPwPh:'Password (at least 6 characters)',auNewPw:'New password',
+  auSignIn:'Sign in',auCreate:'Create account',auSavePw:'Save password',auBackIn:'Back to sign in',auToUp:'No account? Create one',auToIn:'Have an account? Sign in',auForgot:'Forgot password?',
+  auSent:e=>`We sent a link to ${e}. Tap it to confirm, then come back here and sign in.`,auBad:'E-mail or password is wrong.',auNotConf:'Confirm your e-mail first: tap the link we sent you.',
+  auExists:'There is already an account with this e-mail. Sign in instead.',auShort:'The password needs at least 6 characters.',auBadEm:'Type a valid e-mail address.',
+  auRate:'Too many tries. Wait a minute and try again.',auOff:'No connection. Try again when you are online.',auFail:'Sign-in did not work. Try again.',
+  auFgEm:'Type your e-mail above first.',auFgSent:'If that e-mail has an account, a reset link is on its way.',auPwOk:'Password changed.',back:'Back',
+  acct:'Account',acLocal:'Your books are only on this phone.',acSync:'Sync now',acOut:'Sign out',acOutQ:'Tap again: books leave this phone, they stay in your account',
+  acOutFail:'Could not save to your account yet. Try again when online.',acSyncing:'syncing…',acSynced:tm=>'synced '+tm,acPending:'waiting to sync',acErr:'sync failed, will retry'});
+Object.assign(L10N.tr,{auTag:'Kitaplığın, her cihazda.',auGoogle:'Google ile devam et',auEmail:'E-posta ile devam et',auSkip:'Şimdilik hesapsız devam et',auLater:'Şimdi değil',
+  auInH:'E-postayla giriş',auUpH:'Hesap oluştur',auResetH:'Yeni şifre belirle',auSentH:'Gelen kutuna bak',auEmPh:'E-posta',auPwPh:'Şifre (en az 6 karakter)',auNewPw:'Yeni şifre',
+  auSignIn:'Giriş yap',auCreate:'Hesap oluştur',auSavePw:'Şifreyi kaydet',auBackIn:'Girişe dön',auToUp:'Hesabın yok mu? Kayıt ol',auToIn:'Hesabın var mı? Giriş yap',auForgot:'Şifremi unuttum',
+  auSent:e=>`${e} adresine bir bağlantı gönderdik. Dokunup onayla, sonra buraya dönüp giriş yap.`,auBad:'E-posta ya da şifre yanlış.',auNotConf:'Önce e-postanı onayla: gönderdiğimiz bağlantıya dokun.',
+  auExists:'Bu e-postayla zaten bir hesap var. Giriş yap.',auShort:'Şifre en az 6 karakter olmalı.',auBadEm:'Geçerli bir e-posta adresi yaz.',
+  auRate:'Çok fazla deneme oldu. Bir dakika bekleyip tekrar dene.',auOff:'Bağlantı yok. İnternete bağlanınca tekrar dene.',auFail:'Giriş olmadı. Tekrar dene.',
+  auFgEm:'Önce yukarıya e-postanı yaz.',auFgSent:'Bu e-postanın hesabı varsa sıfırlama bağlantısı yolda.',auPwOk:'Şifre değişti.',back:'Geri',
+  acct:'Hesap',acLocal:'Kitapların yalnızca bu telefonda.',acSync:'Şimdi eşitle',acOut:'Çıkış yap',acOutQ:'Tekrar dokun: kitaplar bu telefondan kalkar, hesabında kalır',
+  acOutFail:'Hesabına henüz kaydedilemedi. İnternete bağlanınca tekrar dene.',acSyncing:'eşitleniyor…',acSynced:tm=>tm+' eşitlendi',acPending:'eşitlenmeyi bekliyor',acErr:'eşitlenemedi, tekrar denenecek'});
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -855,7 +933,8 @@ function paintBgMenu(){document.querySelectorAll('[data-bgs]').forEach(x=>x.setA
   $('#bgSw').innerHTML=['auto',...Object.keys(BGP)].map(k=>`<button class="bsw" type="button" role="radio" data-bgc="${k}" aria-checked="${BGS.c===k}" aria-label="${k==='auto'?esc(t('autoC')):k}" style="background:${k==='auto'?'conic-gradient(#c8502a,#d49a2a,#4f7a4a,#1f7a80,#1f3fb0,#7a3a6e,#c8502a)':`linear-gradient(135deg,${BGP[k][0]},${BGP[k][1]} 55%,${BGP[k][2]})`}"></button>`).join('')}
 function applyBG(){try{localStorage.setItem('bookorbis-bg',JSON.stringify(BGS))}catch(e){}$('.bg').classList.toggle('solid',BGS.solid);paintBgMenu();tint(PAGE==='main'||!activeId?vis[active]:books.find(x=>x.id===activeId)||vis[active])}
 function tint(b){const R=document.documentElement.style;
-  if(BGS.c!=='auto'){const P=BGP[BGS.c];cvMode(null);['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i]));glTarget=P.map(rgb01);return}
+  const bc=document.body.classList.contains('auon')?'klein':BGS.c;/* the sign-in screen is always Klein blue */
+  if(bc!=='auto'){const P=BGP[bc];cvMode(null);['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i]));glTarget=P.map(rgb01);return}
   if(b&&b.pal&&b.pal.length){const P=b.pal,n=P.length;cvMode(null);
     ['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i%n]));glTarget=[0,1,2,3,0].map(i=>rgb01(P[i%n]));return}
   cvMode(b&&okCover(b.cover)&&b.palTried?b.cover:null);
@@ -1924,11 +2003,158 @@ function applyLang(){document.documentElement.lang=LANG;try{syncBar()}catch(e){}
   $('#ver').textContent=t('version',VERSION);$('#del').textContent=t(delArm?'delConfirm':'del');
   shape='';render(activeId);if(!sheet.hidden&&eid)paintSheet();if(!$('#lib').hidden)renderLib();if(!$('#prof').hidden)renderProf();if(!$('#nts').hidden)paintNotes();if(composing())setNK(nK);if(res.innerHTML)closeDD()}
 document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{LANG=el.dataset.lang;try{localStorage.setItem('shelf-lang',LANG)}catch(e){}applyLang()});
-$('#menuBtn').onclick=()=>{closeDD();paintBgMenu();$('#menu').hidden=false};
+$('#menuBtn').onclick=()=>{closeDD();paintBgMenu();paintAcct();$('#menu').hidden=false};
 $('#menu').addEventListener('click',e=>{const bs=e.target.closest('[data-bgs]');if(bs){BGS.solid=bs.dataset.bgs==='1';applyBG();return}
   const bc=e.target.closest('[data-bgc]');if(bc){BGS.c=bc.dataset.bgc;applyBG()}});
 $('#menuDone').onclick=()=>$('#menu').hidden=true;
 $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidden=true});
+
+/* ---------- account & cloud sync (Supabase) ----------
+   Sign in with Google or e-mail. The shelf still lives on this phone and works offline; when signed in,
+   a copy is kept in the user's own row in Supabase and merged with the user's other devices.
+   SUPA holds the project URL and its publishable (anon) key: both are public by design, and Row Level
+   Security on the table lets each signed-in user read and write only their own row. Never put the
+   service_role / secret key here. Left empty, accounts are off and the app works as before. */
+const SUPA={url:'',key:''};
+const SUPA_ON=!!(SUPA.url&&SUPA.key),SBLIB='lib/supabase-2.120.0.js',RURL=location.origin+location.pathname;
+const SYK=[KEY,NKEY,'shelf-ui','shelf-name','bookorbis-prof',HKEY,'bookorbis-bg'],SYM='bookorbis-sync',AUK='bookorbis-auth';
+let sb=null,sbP=null,SES=null,syT=0,syBusy=false,syAgain=false,syApplying=false,syGen=0,syErr='';
+const pj=(s,d)=>{try{const v=JSON.parse(s);return v==null?d:v}catch(e){return d}};
+const hsh=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const fh=v=>hsh(JSON.stringify(v));
+function syMeta(){const j=pj(localStorage.getItem(SYM),{});return j&&typeof j==='object'?j:{}}
+function syMetaPut(m){try{localStorage.setItem(SYM,JSON.stringify(m))}catch(e){}}
+/* every save of shelf data marks it for upload; nothing else in the app has to know about syncing */
+const _lsSet=Storage.prototype.setItem;
+Storage.prototype.setItem=function(k,v){_lsSet.call(this,k,v);if(this===localStorage&&!syApplying&&SYK.includes(k))syDirty()};
+function syDirty(){syGen++;const m=syMeta();if(!m.dirty){m.dirty=1;syMetaPut(m)}if(SES){clearTimeout(syT);syT=setTimeout(syncNow,2500)}}
+function sySnap(){const o={};for(const k of SYK){const v=localStorage.getItem(k);if(v!=null)o[k]=v}return o}
+/* fingerprints of what was last in step with the cloud: a field changed here since then beats the cloud's copy */
+function syBase(o){const B={b:{},n:{},k:{}};
+  for(const b of pj(o[KEY],[]))if(b&&b.id){const f={};for(const[k,v]of Object.entries(b))f[k]=fh(v);B.b[b.id]=f}
+  for(const L of Object.values(pj(o[NKEY],{})))if(Array.isArray(L))for(const n of L)if(n&&n.id)B.n[n.id]=fh(n);
+  for(const k of SYK)if(k!==KEY&&k!==NKEY)B.k[k]=o[k]==null?'':hsh(o[k]);return B}
+/* three-way merge of this phone (lo) and the cloud (ro) against the last common state (B, null on a first sync,
+   where the cloud wins on clashes). Books and notes are merged one by one, a book field by field. */
+function syMerge(lo,ro,B){const out={},LB=pj(lo[KEY],[]).filter(b=>b&&b.id),RB=pj(ro[KEY],[]).filter(b=>b&&b.id),
+    Lm=new Map(LB.map(b=>[b.id,b])),Rm=new Map(RB.map(b=>[b.id,b])),idMap={},res=[];
+  for(const l of LB){const r=Rm.get(l.id),bb=B&&B.b[l.id];
+    if(!r){if(!bb)res.push(l);continue}/* in the base but gone from the cloud: deleted on another device */
+    if(!bb){res.push(Object.assign({},l,r));continue}
+    const m={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=((k in l)?fh(l[k]):undefined)!==bb[k]?l[k]:r[k];if(v!==undefined)m[k]=v}res.push(m)}
+  const kOf=b=>norm(b.title)+'|'+norm(b.author),have=new Map(res.map(b=>[kOf(b),b.id]));
+  for(const r of RB){if(Lm.has(r.id)||(B&&B.b[r.id]))continue;/* the second case: deleted on this phone */
+    const d=have.get(kOf(r));if(d){idMap[r.id]=d;continue}res.push(r);have.set(kOf(r),r.id)}
+  const all=new Map(),seenR=new Set();
+  for(const[bid,L]of Object.entries(pj(lo[NKEY],{})))if(Array.isArray(L))for(const n of L)if(n&&n.id)all.set(n.id,{bid,n,l:1});
+  for(const[rb,L]of Object.entries(pj(ro[NKEY],{})))if(Array.isArray(L))for(const n of L){if(!n||!n.id)continue;seenR.add(n.id);const bid=idMap[rb]||rb,e=all.get(n.id),bn=B&&B.n[n.id];
+    if(!e){if(!bn)all.set(n.id,{bid,n});continue}
+    if(!B||fh(e.n)===bn)all.set(n.id,{bid,n,l:1})}
+  for(const[id,e]of all)if(e.l&&!seenR.has(id)&&B&&B.n[id])all.delete(id);
+  const ids=new Set(res.map(b=>b.id)),N={};for(const{bid,n}of all.values())if(ids.has(bid))(N[bid]=N[bid]||[]).push(n);
+  for(const L of Object.values(N))L.sort((a,b)=>(a.at||0)-(b.at||0));
+  out[KEY]=JSON.stringify(res);out[NKEY]=JSON.stringify(N);
+  for(const k of SYK){if(k===KEY||k===NKEY)continue;const lv=lo[k],rv=ro[k],lch=B?(lv==null?'':hsh(lv))!==B.k[k]:false,v=lch?lv:rv!=null?rv:lv;if(v!=null)out[k]=v}
+  return out}
+const syIdle=()=>sheet.hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#adp').hidden&&$('#cvs').hidden&&$('#csh').hidden&&$('#prsh').hidden&&!(typeof HE==='object'&&HE.on)&&!document.activeElement?.matches('input,textarea');
+function syApply(o){syApplying=true;try{for(const k of SYK){if(o[k]==null)localStorage.removeItem(k);else if(localStorage.getItem(k)!==o[k])localStorage.setItem(k,o[k])}}catch(e){toast(t('full'))}finally{syApplying=false}syRefresh()}
+function syRefresh(){load();loadNotes();loadSH();loadHome();
+  const j=pj(localStorage.getItem('bookorbis-bg'),null);BGS=j&&(j.c==='auto'||BGP[j.c])?{c:j.c,solid:!!j.solid}:{c:'auto',solid:false};$('.bg').classList.toggle('solid',BGS.solid);
+  shape='';applyLang();try{if(PAGE==='dash')renderDash()}catch(e){}}
+const newRev=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function syPush(o,oldRev){const rev=newRev(),uid=SES.user.id,data={v:1,k:o};
+  if(oldRev==null){const{error}=await sb.from('bookorbis_state').insert({user_id:uid,data,rev});if(error){if(error.code==='23505')return null;throw error}return rev}
+  const{data:r,error}=await sb.from('bookorbis_state').update({data,rev,updated_at:new Date().toISOString()}).eq('user_id',uid).eq('rev',oldRev).select('rev');if(error)throw error;return r&&r.length?rev:null}
+/* one round: read the cloud row, merge if it moved on, write back if this phone has news. false = someone wrote in between, go again */
+async function syOnce(){const uid=SES.user.id,m=syMeta(),same=m.uid===uid,gen=syGen;
+  const{data:row,error}=await sb.from('bookorbis_state').select('data,rev').eq('user_id',uid).maybeSingle();if(error)throw error;
+  let o=sySnap(),rev;
+  if(!row){rev=await syPush(o,null);if(!rev)return false}
+  else if(same&&row.rev===m.rev){if(!m.dirty)return true;rev=await syPush(o,row.rev);if(!rev)return false}
+  else{if(!syIdle()){syT=setTimeout(syncNow,4000);return true}
+    const ro=row.data&&row.data.k&&typeof row.data.k==='object'?row.data.k:{};const mg=syMerge(o,ro,same?m.base:null);
+    if(SYK.some(k=>mg[k]!==o[k]))syApply(mg);o=mg;
+    if(SYK.some(k=>mg[k]!==ro[k])){rev=await syPush(mg,row.rev);if(!rev)return false}else rev=row.rev}
+  syMetaPut({uid,rev,base:syBase(o),dirty:syGen!==gen?1:0,t:Date.now()});if(syGen!==gen)syT=setTimeout(syncNow,1500);return true}
+async function syncNow(){if(!sb||!SES)return;if(syBusy){syAgain=true;return}syBusy=true;clearTimeout(syT);paintAcct();
+  try{let ok=false;for(let i=0;i<3&&!ok;i++)ok=await syOnce();syErr=''}catch(e){syErr=String(e&&e.message||e);console.warn('sync',e)}
+  syBusy=false;paintAcct();if(syAgain){syAgain=false;syT=setTimeout(syncNow,800)}}
+
+/* supabase-js is kept in the repo (lib/) and only loaded when accounts are on */
+function sbLoad(){if(sbP)return sbP;
+  sbP=new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src=SBLIB;s.onload=res;s.onerror=()=>{sbP=null;rej(new Error('lib'))};document.head.append(s)}).then(()=>{
+    sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{flowType:'implicit',storageKey:AUK,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb.auth.onAuthStateChange((ev,s)=>{const was=SES&&SES.user.id;SES=s||null;
+      if(ev==='PASSWORD_RECOVERY'){auOpen('reset');return}
+      if(SES&&!was){if(AU.m!=='reset')auClose();setTimeout(syncNow,0)}
+      paintAcct()});
+    return sb});
+  return sbP}
+
+/* sign-in screen: the white Google button morphs into the form's submit button, the glass e-mail pill opens into the form; × plays it back */
+const AU={m:'home',menu:false,klein:false};
+function auOpen(m,first){const A=$('#auth');AU.menu=!first;$('#auSkip').textContent=t(first?'auSkip':'auLater');auMode(m||'home',true);
+  if(A.hidden){A.hidden=false;document.body.classList.add('auon');try{tint()}catch(e){}}}
+function auClose(){const A=$('#auth');if(A.hidden)return;A.classList.add('out');setTimeout(()=>{A.hidden=true;A.classList.remove('out');document.body.classList.remove('auon');auMsg('');try{tint(vis[active])}catch(e){}},260);
+  if(document.activeElement)document.activeElement.blur()}
+function auMode(m,quiet){AU.m=m;const A=$('#auth');A.dataset.m=m;auMsg('');
+  $('#auH').textContent=t({in:'auInH',up:'auUpH',reset:'auResetH',sent:'auSentH'}[m]||'auInH');
+  $('#auSw').textContent=t(m==='up'?'auToIn':'auToUp');$('#auFg').hidden=m!=='in';
+  $('#auPw').autocomplete=m==='in'?'current-password':'new-password';$('#auPw').placeholder=t(m==='reset'?'auNewPw':'auPwPh');
+  auLabel(t({in:'auSignIn',up:'auCreate',reset:'auSavePw',sent:'auBackIn'}[m]||'auSignIn'),quiet);
+  if(m==='sent')auMsg(t('auSent',$('#auEm').value.trim()))}
+function auLabel(tx,quiet){const s=$('#auGo');if(s.textContent===tx)return;if(quiet||$('#auth').dataset.m==='home'){s.textContent=tx;return}
+  s.classList.add('sw');setTimeout(()=>{s.textContent=tx;s.classList.remove('sw')},140)}
+function auMsg(m,err){const p=$('#auMsg');p.textContent=m||'';p.classList.toggle('err',!!err)}
+function auBusy(on){$('#auG').classList.toggle('busy',on);$('#auG').disabled=on}
+const auErr=e=>{const s=String(e&&((e.code||'')+' '+(e.message||'')));
+  return/invalid_credentials|invalid login/i.test(s)?t('auBad'):/not.?confirmed/i.test(s)?t('auNotConf'):/already|user_already_exists/i.test(s)?t('auExists'):
+    /weak_password|at least/i.test(s)?t('auShort'):/rate|429|security purposes/i.test(s)?t('auRate'):(!navigator.onLine||/fetch|network|lib/i.test(s))?t('auOff'):t('auFail')};
+async function auGo(){const M=AU.m,em=$('#auEm').value.trim(),pw=$('#auPw').value;
+  if(M==='sent'){auMode('in');return}
+  if(M!=='reset'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){auMsg(t('auBadEm'),1);$('#auEm').focus();return}
+  if(pw.length<6){auMsg(t('auShort'),1);$('#auPw').focus();return}
+  auBusy(true);auMsg('');
+  try{await sbLoad();
+    if(M==='reset'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;auClose();toast(t('auPwOk'))}
+    else if(M==='in'){const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error}
+    else{const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:RURL}});if(error)throw error;
+      if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)throw{code:'user_already_exists'};
+      if(!data.session)auMode('sent')}}
+  catch(e){auMsg(auErr(e),1)}finally{auBusy(false)}}
+$('#auG').onclick=async()=>{if(AU.m!=='home'){auGo();return}
+  auBusy(true);try{await sbLoad();const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:RURL}});if(error)throw error}
+  catch(e){auBusy(false);toast(auErr(e))}};
+$('#auE').onclick=()=>{auMode('in');setTimeout(()=>$('#auEm').focus({preventScroll:true}),320)};
+$('#auX').onclick=()=>{if(AU.m==='reset'){auClose();return}if(document.activeElement)document.activeElement.blur();auMode('home')};
+$('#auSw').onclick=()=>auMode(AU.m==='up'?'in':'up');
+$('#auFg').onclick=async()=>{const em=$('#auEm').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){auMsg(t('auFgEm'),1);$('#auEm').focus();return}
+  try{await sbLoad();const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:RURL});if(error)throw error;auMsg(t('auFgSent'))}catch(e){auMsg(auErr(e),1)}};
+$('#auSkip').onclick=()=>{if(!AU.menu){const m=syMeta();m.skip=1;syMetaPut(m)}auClose()};
+$('#auEm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#auPw').focus()}});
+$('#auPw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();auGo()}});
+/* keep the form above the iOS keyboard */
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const kb=Math.max(0,innerHeight-visualViewport.height-visualViewport.offsetTop);$('#auth').style.setProperty('--kb',kb>60?kb+'px':'0px')});
+
+/* menu › account */
+let outArm=false;
+function paintAcct(){const S=$('#acct');if(!S)return;S.hidden=!SUPA_ON;if(!SUPA_ON)return;const m=syMeta(),on=!!SES;
+  $('#acIn').hidden=on;$('#acSy').hidden=!on;$('#acOut').hidden=!on;$('#acOut').textContent=t(outArm?'acOutQ':'acOut');
+  const tm=m.t?new Date(m.t).toLocaleTimeString(LANG==='tr'?'tr-TR':'en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+  $('#acM').textContent=on?(SES.user.email||'')+' · '+(syBusy?t('acSyncing'):syErr?t('acErr'):m.dirty?t('acPending'):tm?t('acSynced',tm):t('acPending')):t('acLocal')}
+$('#acIn').onclick=()=>{$('#menu').hidden=true;auOpen('home')};
+$('#acSy').onclick=()=>syncNow();
+$('#acOut').onclick=async()=>{if(!outArm){outArm=true;paintAcct();setTimeout(()=>{outArm=false;paintAcct()},4000);return}outArm=false;
+  await syncNow();if(syErr||syMeta().dirty){toast(t('acOutFail'));paintAcct();return}
+  try{await sb.auth.signOut()}catch(e){}SES=null;
+  syApplying=true;try{SYK.forEach(k=>localStorage.removeItem(k))}finally{syApplying=false}syMetaPut({});
+  $('#menu').hidden=true;syRefresh();paintAcct();auOpen('home',true)};
+function auStart(){paintAcct();if(!SUPA_ON)return;
+  const tok=/access_token=|error_description=/.test(location.hash);let stored=false;try{stored=!!localStorage.getItem(AUK)}catch(e){}
+  if(!stored&&!tok&&!syMeta().skip)auOpen('home',true);
+  if(stored||tok)sbLoad().catch(()=>{});
+  addEventListener('online',()=>syncNow());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||syMeta().dirty)syncNow()})}
 
 /* ---------- start ---------- */
 load();loadSH();
@@ -1942,6 +2168,7 @@ books.filter(b=>okCover(b.cover)&&!b.palTried&&!b.pending).slice(0,30).forEach((
 books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&(b.sharpV||0)<SHARP_V&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>sharpen(b.id),1500+i*700));
 books.filter(b=>!b.subsAt&&!b.pending).slice(0,25).forEach((b,i)=>setTimeout(()=>fetchSubs(b.id),2500+i*600));
 applyLang();
+auStart();
 addEventListener('storage',e=>{if(e.key===KEY){load();shape='';render(activeId)}if(e.key===NKEY){loadNotes();if(!$('#nts').hidden)paintNotes()}});
 /* updates: a home-screen app reopened from the background doesn't reload, so look for a new
    version each time it comes back, and once the new one has taken over, reload into it
