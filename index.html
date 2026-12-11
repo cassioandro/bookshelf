@@ -505,7 +505,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.17.1';
+const VERSION='1.17.2';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -561,7 +561,7 @@ function toast(m){let el=$('.toast');if(!el){el=document.createElement('div');el
 /* ---------- storage (on this phone) ---------- */
 const ts=v=>Number.isFinite(+v)&&+v>0?+v:null;
 function clean(x){x=x||{};const st=['want','reading','done'].includes(x.status)?x.status:'want';
-  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,x.sumUser?1500:300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,sharpV:Math.max(0,Math.min(9,Math.round(+x.sharpV||0))),sumOk:!!x.sumOk,sumUser:!!x.sumUser,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),pos:typeof x.pos==='number'&&isFinite(x.pos)?x.pos:null,cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:'',tags:Array.isArray(x.tags)?x.tags.filter(z=>typeof z==='string'&&/^c[a-z0-9]+$/.test(z)).slice(0,8):[]}}
+  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,x.sumUser?1500:300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,sharpV:Math.max(0,Math.min(9,Math.round(+x.sharpV||0))),sumOk:!!x.sumOk,authFix:!!x.authFix,sumUser:!!x.sumUser,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),pos:typeof x.pos==='number'&&isFinite(x.pos)?x.pos:null,cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:'',tags:Array.isArray(x.tags)?x.tags.filter(z=>typeof z==='string'&&/^c[a-z0-9]+$/.test(z)).slice(0,8):[]}}
 const sortB=()=>books.sort((a,b)=>a.pos==null&&b.pos==null?b.added-a.added:a.pos==null?-1:b.pos==null?1:a.pos-b.pos);
 /* move one book in the shared order: before another book, or after the last of a group */
 function reorder(id,beforeId,group){const i=books.findIndex(b=>b.id===id);if(i<0)return;const[b]=books.splice(i,1);
@@ -692,12 +692,24 @@ $('#flt').onclick=()=>{FL=null;saveSH();shape='';render(activeId)};
 const OL='https://openlibrary.org',GB='https://www.googleapis.com/books/v1/volumes';
 const httpsify=u=>typeof u==='string'?u.replace(/^http:\/\//,'https://').replace(/&edge=curl/,''):'';
 async function getJSON(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+/* author names: show them in Latin letters (Murakami, not 村上春樹) whenever a Latin spelling exists */
+const isLatin=s=>!/[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(String(s||''));
+const latinFirst=a=>{a=(a||[]).filter(Boolean);return a.find(isLatin)||a[0]||''};
+async function latinAuthor(name,akey,title,olKey){if(!name||isLatin(name))return name;
+  const pick=a=>(a||[]).map(x=>String(x||'').trim()).find(x=>x&&isLatin(x)&&/\p{L}{2}/u.test(x));
+  try{if(!akey&&olKey){const w=await olWork(olKey);akey=((w.authors||[])[0]||{}).author?.key?.replace('/authors/','')||''}}catch(e){}
+  if(akey){try{const a=await getJSON(`${OL}/authors/${akey.replace('/authors/','')}.json`);const n=pick([a.name,a.personal_name,a.fuller_name,...(a.alternate_names||[])]);if(n)return n}catch(e){}}
+  if(title){try{const j=await getJSON(`${OL}/search.json?title=${encodeURIComponent(title)}&limit=10&fields=author_name`);for(const d of j.docs||[]){const n=pick(d.author_name);if(n)return n}}catch(e){}
+    try{const j=await gbJSON(`${GB}?q=${encodeURIComponent('intitle:'+title)}&maxResults=10&printType=books`);for(const it of j.items||[]){const n=pick((it.volumeInfo||{}).authors);if(n)return n}}catch(e){}}
+  return name}
+async function fixAuthor(id,akey){const b=books.find(x=>x.id===id);if(!b||isLatin(b.author))return;
+  const n=await latinAuthor(b.author,akey,b.title,b.ol);if(n&&n!==b.author)save(id,{author:n});else save(id,{authFix:true})}
 async function olSearch(t,signal){
-  const j=await getJSON(`${OL}/search.json?q=${encodeURIComponent(t)}&limit=10&fields=key,title,author_name,first_publish_year,cover_i,number_of_pages_median,subject`,signal);
-  return(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[])[0]||'',year:d.first_publish_year||null,cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',thumb:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-S.jpg`:'',pages:d.number_of_pages_median||null,ol:d.key||'',subs:(d.subject||[]).slice(0,60)}));
+  const j=await getJSON(`${OL}/search.json?q=${encodeURIComponent(t)}&limit=10&fields=key,title,author_name,author_key,first_publish_year,cover_i,number_of_pages_median,subject`,signal);
+  return(j.docs||[]).map(d=>({title:d.title,author:latinFirst(d.author_name),akey:(d.author_key||[])[0]||'',year:d.first_publish_year||null,cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',thumb:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-S.jpg`:'',pages:d.number_of_pages_median||null,ol:d.key||'',subs:(d.subject||[]).slice(0,60)}));
 }
 const gbHi=(id,w)=>`https://books.google.com/books/publisher/content/images/frontcover/${id}?fife=w${w}-h${Math.round(w*1.5)}&source=gbs_api`;
-function gbMap(it){const v=it.volumeInfo||{},img=v.imageLinks||{};return{hi:it.id&&(img.thumbnail||img.smallThumbnail)?gbHi(it.id,900):'',title:v.title+(v.subtitle&&v.title.length<18?': '+v.subtitle:''),author:(v.authors||[])[0]||'',year:parseInt(v.publishedDate)||null,cover:httpsify(img.thumbnail||img.smallThumbnail),thumb:httpsify(img.smallThumbnail||img.thumbnail),pages:v.pageCount||null,desc:v.description||'',cats:v.categories||[],gid:it.id||''}}
+function gbMap(it){const v=it.volumeInfo||{},img=v.imageLinks||{};return{hi:it.id&&(img.thumbnail||img.smallThumbnail)?gbHi(it.id,900):'',title:v.title+(v.subtitle&&v.title.length<18?': '+v.subtitle:''),author:latinFirst(v.authors),year:parseInt(v.publishedDate)||null,cover:httpsify(img.thumbnail||img.smallThumbnail),thumb:httpsify(img.smallThumbnail||img.thumbnail),pages:v.pageCount||null,desc:v.description||'',cats:v.categories||[],gid:it.id||''}}
 async function gbSearch(t,signal){const j=await getJSON(`${GB}?q=${encodeURIComponent(t)}&maxResults=10&printType=books`,signal);return(j.items||[]).map(gbMap).filter(x=>x.title)}
 function oneLine(d){d=String(d||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();if(!d)return'';
   const m=d.match(/^.{25,}?[.!?](?=\s+[\p{Lu}"“]|$)/u);let s=m?m[0]:d;if(s.length>200)s=s.slice(0,197).replace(/\s+\S*$/,'')+'…';return s}
@@ -836,7 +848,7 @@ function add(x){
   q.value='';setIcon();closeDD();q.blur();closeAdd();if(dup){if(FL&&!visible().includes(dup)){FL=null;saveSH()}shape='';render(dup.id);return}
   const b=clean({id:newId(),title,author,year,cover:x.cover,color:hue(title),ol:x.ol,pages:x.pages,subs:x.subs||[],subsAt:x.subs&&x.subs.length?Date.now():null,added:Date.now(),pending:true,status:'want'});
   books.unshift(b);persist();if(FL){FL=null;saveSH()}shape='';render(b.id);
-  enrich(b.id,x);
+  if(!isLatin(b.author))fixAuthor(b.id,x.akey).finally(()=>enrich(b.id,x));else enrich(b.id,x);
 }
 let gbOff=0;/* keyless Google Books often answers 429 (daily quota): pause it for 10 min instead of asking again for every book */
 async function gbJSON(url){if(Date.now()<gbOff)throw new Error('gb paused');try{return await getJSON(url)}catch(e){if(/http 429|http 403/.test(e.message))gbOff=Date.now()+6e5;throw e}}
@@ -1419,6 +1431,8 @@ $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidd
 /* ---------- start ---------- */
 load();loadSH();
 /* descriptions found before v1.9.5 were matched loosely: check each once more, keep it only if it is provably this book */
+/* one-time: books saved with an author in another script get a Latin spelling if one exists */
+books.filter(b=>b.author&&!isLatin(b.author)&&!b.authFix).slice(0,20).forEach((b,i)=>setTimeout(()=>fixAuthor(b.id),900+i*800));
 books.filter(b=>b.summary&&!b.sumOk&&!b.pending).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null,true),1200+i*900));
 const DESC_V=Date.UTC(2026,11,11);/* books looked up before the v1.9.4 sources are retried at once */
 books.filter(b=>b.pending||(!b.summary&&(!b.tried||b.tried<DESC_V||Date.now()-b.tried>864e5))).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*700));
