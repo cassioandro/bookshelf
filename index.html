@@ -135,6 +135,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .spine small{writing-mode:vertical-rl;font:400 10px/1 'Inter Tight',sans-serif;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:52px}
 .spine i{width:60%;height:2px;background:currentColor;opacity:.5}
 .lib .hint2{margin:0 22px;font-size:13px;color:var(--mute)}
+/* spine made from the cover: the whole cover squeezed into the spine, washed with its main colour so the text stays readable */
+.spine{position:relative;isolation:isolate}
+.spine .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:blur(.6px) saturate(1.15);z-index:-2;-webkit-user-drag:none;pointer-events:none}
+.spine:has(.sc)::before{content:'';position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--c) 45%,transparent)}
 /* face-out: a book you are reading shows its cover on the shelf */
 .spine.face{width:120px;height:180px;padding:0;border-radius:2px;position:relative;margin:0 4px;box-shadow:inset 1px 0 0 rgba(255,255,255,.2),0 22px 26px -14px rgba(0,0,0,.75)}
 .spine.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
@@ -342,7 +346,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.0';
+const VERSION='1.9.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -875,7 +879,7 @@ function faceHTML(b){const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.ti
   return `<button class="spine face" type="button" data-id="${esc(b.id)}" style="--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}"><span class="fg"><i style="background:currentColor"></i><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span>${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}<u style="width:${Math.max(4,Math.min(100,b.progress||0))}%"></u></button>`}
 function spineHTML(b,face){if(face)return faceHTML(b);const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)),n=[...String(b.id)].reduce((a,ch)=>a+ch.charCodeAt(0),0);
   const w=b.pages?Math.max(24,Math.min(54,Math.round(b.pages/15))):30+n%10,hh=150+n%5*9;
-  return `<button class="spine" type="button" data-id="${esc(b.id)}" style="--w:${w}px;--h:${hh}px;--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}"><b>${esc(b.title)}</b><span style="display:contents">${b.status==='reading'?'<i></i>':''}<small>${esc(String(b.author).split(/\s+/).pop()||'')}</small></span></button>`}
+  return `<button class="spine" type="button" data-id="${esc(b.id)}" style="--w:${w}px;--h:${hh}px;--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}">${okCover(b.cover)?`<img class="sc" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}<b>${esc(b.title)}</b><span style="display:contents">${b.status==='reading'?'<i></i>':''}<small>${esc(String(b.author).split(/\s+/).pop()||'')}</small></span></button>`}
 function renderLib(){
   const v=SH.view,gs=groupsFor(v),all=stat(books),cy=new Date().getFullYear(),L=$('#lib'),top=L.scrollTop;
   let h=`<div class="lhead"><h2>Bookorbis</h2><button class="lx" id="libX" type="button" aria-label="${esc(t('close'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
