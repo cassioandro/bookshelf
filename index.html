@@ -218,11 +218,11 @@ body:is(.on-lib,.on-prof,.on-dash):not(.swm) :is(.app,#edit){visibility:hidden!i
 #gG .mlab{margin:8px 0 0}
 button.pill{cursor:pointer}
 .pill{display:inline-flex;align-items:center;vertical-align:.3em;height:26px;min-width:1.15em;padding:0 .42em;margin:0 .12em;border:1.5px solid var(--faint);border-radius:99px;font:400 13px/1 'Inter Tight',sans-serif;letter-spacing:0;color:var(--mute);white-space:nowrap}
-.sum{font-size:15.5px;line-height:1.5;color:var(--mute);margin:14px 0 0;max-height:6em;overflow:hidden}
+.sum{font-size:15.5px;line-height:1.5;color:var(--mute);margin:14px 0 0}
 .sum.wait{opacity:.7}
 .bot{position:fixed;left:0;right:0;bottom:0;z-index:53;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:18px 16px max(26px,env(safe-area-inset-bottom))}
 .botsp{flex:none;height:calc(84px + max(26px,env(safe-area-inset-bottom)))}
-#sp{transition:background 0s .44s,box-shadow 0s .44s,-webkit-backdrop-filter 0s .44s,backdrop-filter 0s .44s}
+#sp{overflow:hidden;transition:background 0s .44s,box-shadow 0s .44s,-webkit-backdrop-filter 0s .44s,backdrop-filter 0s .44s,flex .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),padding .5s cubic-bezier(.2,.8,.2,1),opacity .3s .1s}
 #sp>*{transition:opacity .2s ease .4s,transform .26s cubic-bezier(.45,0,.2,1) .4s}
 body:not(.on-prof) #sp.set{animation:spset .36s cubic-bezier(.3,1.6,.5,1)}
 @keyframes spset{from{transform:scaleY(.94)}to{transform:none}}
@@ -236,8 +236,8 @@ body.on-prof .pnav button svg{opacity:1;transform:none;transition:opacity .26s e
 .pnav button[aria-current]{background:rgba(255,255,255,.26)}
 .pnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 body.on-prof .pnav{pointer-events:auto}body.on-prof .pnav button{opacity:1;left:calc(var(--i) * (100% - 66px) / 4);width:66px;border-radius:33px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:left .62s cubic-bezier(.34,1.45,.55,1) calc(var(--i) * 35ms),width .62s cubic-bezier(.34,1.45,.55,1) calc(var(--i) * 35ms),border-radius .26s cubic-bezier(.45,0,.2,1),box-shadow .3s .3s,opacity 0s,background .2s}
-#plus{position:relative;background:none!important;box-shadow:none!important;transform-style:preserve-3d;transform:perspective(500px) rotateY(0);transition:transform .55s cubic-bezier(.35,.1,.25,1)}
-#plus .pf{position:absolute;inset:0;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+#plus{position:relative;background:none!important;box-shadow:none!important;transform-style:preserve-3d;transform:perspective(500px) rotateY(0);flex:0 0 66px;transition:transform .55s cubic-bezier(.35,.1,.25,1),flex .5s cubic-bezier(.2,.8,.2,1)}
+#plus .pf{position:absolute;inset:0;border-radius:33px;background:#fff;color:#111;display:grid;place-items:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 #plus .pfb{transform:rotateY(180deg)}#plus .pfb svg{fill:currentColor;stroke:none;width:24px;height:24px}
 body.on-prof #plus{transform:perspective(500px) rotateY(180deg)}
 .lib,.prof{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
@@ -304,7 +304,7 @@ body.on-prof #plus{transform:perspective(500px) rotateY(180deg)}
 .danger{min-height:44px;text-align:left;color:#ff7a6b;font-size:15px;padding:0}
 .pri{min-height:52px;border-radius:99px;background:#fff;color:#111;font-weight:600}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;max-width:calc(100% - 44px);background:rgba(24,22,21,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:99px;padding:12px 20px;font-size:14px;animation:dn .2s ease-out}
-@media (max-height:720px){:root{--cw:min(57vw,260px,31vh,(var(--fh,100svh) - var(--st) - max(0px,env(safe-area-inset-bottom,0px) - 26px) - 398px)/1.5);--ih:188px}.sum{max-height:4.5em}}
+@media (max-height:720px){:root{--cw:min(57vw,260px,31vh,(var(--fh,100svh) - var(--st) - max(0px,env(safe-area-inset-bottom,0px) - 26px) - 398px)/1.5);--ih:188px}}
 @media (prefers-reduced-motion:reduce){.bg i,.cvl img,.dd,.sb,.caret,.lib{animation:none}}
 
 /* bookshelf logo next to the menu: opens the shelf */
@@ -400,7 +400,7 @@ body.srch .stage{visibility:hidden}
 .nts.cmp .nl{opacity:0;transform:translateY(-18px) scale(.98);pointer-events:none}
 .nts.cmp .ncp{opacity:1;transform:none;pointer-events:auto}
 /* keep the buttons above the keyboard while writing */
-.nts.cmp.kb{bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%);padding-bottom:10px}
+.nts.cmp.kb{bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%);padding-bottom:100px}
 .nbar svg{flex:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ncam{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink)}
 .nadd{background:#fff;color:#111;font-weight:600}.nadd svg{stroke-width:2.4}
@@ -433,6 +433,49 @@ body.srch .stage{visibility:hidden}
 .obt button{min-height:56px;border-radius:99px;font-size:16px}
 .obt .ncam{color:var(--ink)}
 .obt .pri:disabled{opacity:.55}
+/* ONE bottom bar for the whole app. Every action that shows up down there (Done, Save, Cancel, Add note,
+   Use as quote...) is the same two controls changing shape: the search pill on the left, the round + on the right.
+   data-bm on <body>: pair = two halves, cx = round ✕ + wide ✓, one = the pill merges into the button.
+   Leaving a screen plays the same morph backwards (the bar simply returns to the previous mode). */
+.bf{position:absolute;inset:0;pointer-events:none}
+.bf i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;font:400 15px/1 'Inter Tight',sans-serif;font-style:normal;white-space:nowrap;opacity:0;transform:translateY(70%) scale(.9);transition:opacity .28s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.bf i.on{opacity:1;transform:none;transition-delay:.08s}
+.bf i.out{opacity:0;transform:translateY(-70%) scale(.9);transition-delay:0s}
+.bf i span{overflow:hidden;text-overflow:ellipsis}
+.bf svg{flex:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#plf i{font-weight:600;color:#111}#plf svg{width:24px;height:24px;stroke-width:2.6}
+#spf i{color:var(--ink)}
+#sp>.bf{opacity:1!important;transform:none!important;transition:none!important}
+html body[data-bm] .bot,body:has(.sh.out,.cvx.out:not(.adp)) .bot{z-index:78}
+html body[data-bm] #sp{padding:0;cursor:pointer;pointer-events:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:flex .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),padding .5s cubic-bezier(.2,.8,.2,1),opacity .3s,background .25s,box-shadow .25s}
+html body[data-bm] #sp>:not(.bf){opacity:0;transform:none;pointer-events:none;transition:opacity .12s}
+html body[data-bm=cx] #sp{flex:0 0 66px}
+html body[data-bm=one] #sp{flex:0 0 0px;margin-right:-12px;opacity:0;pointer-events:none}
+html body[data-bm] #plus{flex:var(--rg,1) 1 0;transform:perspective(500px) rotateY(0)}
+html body[data-bm] .pnav{pointer-events:none}
+html body[data-bm] .pnav button{opacity:0;left:0;width:66px;border-radius:33px;transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .2s .25s}
+html body.bdis #plus .pfa{opacity:.45}
+html body[data-bm].kbu .bot{transform:translateY(calc(-1 * var(--kbo,0px)));padding-bottom:10px}
+/* the screens' own bottom buttons are gone: the shared bar does their job */
+#done,#cshDone,#menuDone,#gDone,#pOk,#pNo,#tipGo,#cvUse,.nbar,.obt{display:none!important}
+.sh .sb{padding-bottom:calc(98px + max(26px,env(safe-area-inset-bottom)))}
+.nts,#cvs,.ocr{padding-bottom:calc(92px + max(26px,env(safe-area-inset-bottom)))}
+body.kbu .sh{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
+body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
+/* leaving plays the entry backwards */
+.sh.out,.cvx.out{pointer-events:none}
+.sh.out{animation:fo .26s ease-in forwards}
+.sh.out .sb{animation:upx .26s cubic-bezier(.4,0,1,1) forwards}
+.cvx.out:not(.adp){animation:linx .25s ease-in forwards}
+@keyframes fo{to{opacity:0}}
+@keyframes upx{to{transform:translateY(60px);opacity:0}}
+@keyframes linx{to{opacity:0;transform:scale(1.04)}}
+/* add a book, backwards: barcode flips back into +, "Title, author or ISBN" morphs back into "Search shelf" */
+.adp.out .scb{animation:sflipx .55s cubic-bezier(.35,.1,.25,1) both}
+@keyframes sflipx{from{transform:perspective(500px) rotateY(180deg)}to{transform:perspective(500px) rotateY(0)}}
+.adp.out::before,.adp.out .cvh,.adp.out .al{animation:fo .3s ease-in forwards}
+.adp.out #aq{color:transparent;caret-color:transparent}
+@media (prefers-reduced-motion:reduce){.sh.out,.sh.out .sb,.cvx.out,.adp.out .scb{animation:none}}
 </style>
 </head>
 <body>
@@ -469,10 +512,11 @@ body.srch .stage{visibility:hidden}
   <div class="bot" id="bot">
     <button class="wk" id="edit" type="button" data-ta="editBook" aria-label="Edit book"><svg viewBox="0 0 66 66" aria-hidden="true"><defs><mask id="pkm" maskUnits="userSpaceOnUse" x="0" y="0" width="66" height="66"><rect width="66" height="66" fill="#fff"/><path transform="translate(16.2 16.2) scale(1.4)" fill="#000" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></mask></defs><circle cx="33" cy="33" r="33" fill="#fff" mask="url(#pkm)"/></svg></button>
     <div class="sp" id="sp">
+      <span class="bf" id="spf" aria-hidden="true"><i></i><i></i></span>
       <label class="iw"><input id="q" type="search" placeholder="Search shelf" data-tp="searchShelf" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search your shelf" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
       <button class="sx" id="sx" type="button" aria-label="Search"><svg viewBox="0 0 24 24" id="sxi"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></button>
     </div>
-    <nav class="pnav" id="pnav" aria-label="Profile"><button type="button" style="--i:0;--o:2" data-sec="stats" data-ta="pStats" aria-label="stats"><svg viewBox="0 0 24 24"><path d="M5 19.5V11M10 19.5V5M15 19.5v-7M20 19.5V8.5"/></svg></button><button type="button" style="--i:1;--o:1" data-sec="goals" data-ta="pGoals" aria-label="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9"/></svg></button><button type="button" style="--i:2;--o:0" data-sec="feed" data-ta="pFeed" aria-label="feed"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button><button type="button" style="--i:3;--o:1" data-sec="badges" data-ta="pBadges" aria-label="badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14l-1.6 6.5L12 18l4.8 2.5-1.6-6.5"/></svg></button></nav><button class="wh" id="plus" data-ta="addBook" aria-label="Add a book"><span class="pf pfa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="pf pfb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span></button>
+    <nav class="pnav" id="pnav" aria-label="Profile"><button type="button" style="--i:0;--o:2" data-sec="stats" data-ta="pStats" aria-label="stats"><svg viewBox="0 0 24 24"><path d="M5 19.5V11M10 19.5V5M15 19.5v-7M20 19.5V8.5"/></svg></button><button type="button" style="--i:1;--o:1" data-sec="goals" data-ta="pGoals" aria-label="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9"/></svg></button><button type="button" style="--i:2;--o:0" data-sec="feed" data-ta="pFeed" aria-label="feed"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button><button type="button" style="--i:3;--o:1" data-sec="badges" data-ta="pBadges" aria-label="badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14l-1.6 6.5L12 18l4.8 2.5-1.6-6.5"/></svg></button></nav><button class="wh" id="plus" aria-label="Add a book"><span class="pf pfa"><span class="bf" id="plf" aria-hidden="true"><i class="on"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><i></i></span></span><span class="pf pfb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span></button>
     <div class="dd" id="res" role="listbox" hidden></div>
   </div>
 <div class="sh csh" id="csh" hidden>
@@ -565,7 +609,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.21.1';
+const VERSION='1.22.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -757,11 +801,11 @@ function showInfo(){
   info.querySelector('.au').textContent=[b.author||t('unknownAuthor'),b.year].filter(Boolean).join(' · ');
   fitTitle(info.querySelector('.ti'));
   const s=info.querySelector('.sum');
-  if(b.summary)s.textContent=shortSum(b.summary,innerHeight<=720?115:150);else{s.classList.add('wait');s.innerHTML=b.pending?`<span class="dots">${esc(t('finding'))}</span>`:''}
+  if(b.summary){let m=innerHeight<=720?115:150;const lim=parseFloat(getComputedStyle(s).lineHeight)*(innerHeight<=720?3:4)+2;s.textContent=shortSum(b.summary,m);while(s.offsetHeight>lim&&m>40){m-=12;s.textContent=shortSum(b.summary,m)}}else{s.classList.add('wait');s.innerHTML=b.pending?`<span class="dots">${esc(t('finding'))}</span>`:''}
   paintMark(b);paintBars();
 }
 $('#edit').onclick=()=>openSheet();
-$('#plus').onclick=()=>{if(PAGE==='prof')editProf();else openAdd('')};
+$('#plus').onclick=()=>{if(BM){const x=$(BM.R[2]);if(x&&!x.disabled)x.click();return}if(PAGE==='prof')editProf();else openAdd('')};
 let pnLock=0;const pnCur=x=>document.querySelectorAll('#pnav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.sec===x));
 document.querySelectorAll('#pnav button').forEach(b=>b.onclick=()=>{const P=$('#prof'),el=$('#ps-'+b.dataset.sec);pnLock=Date.now();pnCur(b.dataset.sec);if(el)P.scrollTo({top:Math.max(0,el.offsetTop-90),behavior:'smooth'})});
 $('#prof').addEventListener('scroll',()=>{if(Date.now()-pnLock<900)return;const P=$('#prof');let cur='stats';for(const x of ['stats','goals','feed','badges']){const el=$('#ps-'+x);if(el&&el.offsetTop-140<=P.scrollTop)cur=x}pnCur(cur)},{passive:true});
@@ -837,7 +881,7 @@ function setIcon(){const has=!!q.value;$('#sxi').innerHTML=has?icoClear:icoSearc
 $('#sx').onclick=()=>{if(q.value){q.value='';setIcon();closeDD()}q.focus()};
 q.addEventListener('focus',()=>{document.body.classList.add('srch');if(q.value.trim()&&res.innerHTML)res.hidden=false});
 /* move the bar up before the keyboard opens, so iOS has nothing to scroll into view */
-$('#sp').addEventListener('touchend',e=>{if(document.activeElement===q||e.target.closest('#sx'))return;e.preventDefault();document.body.classList.add('srch');q.focus({preventScroll:true})});
+$('#sp').addEventListener('touchend',e=>{if(document.body.dataset.bm||document.activeElement===q||e.target.closest('#sx'))return;e.preventDefault();document.body.classList.add('srch');q.focus({preventScroll:true})});
 let resTap=0;res.addEventListener('pointerdown',()=>resTap=Date.now());res.addEventListener('touchstart',()=>resTap=Date.now(),{passive:true});
 function exitSrch(){document.body.classList.remove('srch');res.hidden=true;window.scrollTo(0,0)}
 q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===q||Date.now()-resTap<700)return;exitSrch()},150));
@@ -860,7 +904,7 @@ function openAdd(term){closeDD();q.blur();exitSrch();const I=$('#aq'),A=$('#adp'
 function abotFit(){const r=$('#sp').getBoundingClientRect(),vv=window.visualViewport,bot=vv?vv.offsetTop+vv.height:innerHeight;
   if(r.height)document.documentElement.style.setProperty('--abot',Math.max(0,Math.round(bot-r.bottom))+'px');
   $('#adp').classList.toggle('kb',!!vv&&innerHeight-vv.height>120)}
-if(window.visualViewport){const vv=visualViewport,vf=()=>{const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');$('#adp').classList.toggle('kb',innerHeight-vv.height>120)};vv.addEventListener('resize',vf);vv.addEventListener('scroll',vf);vf()}
+if(window.visualViewport){const vv=visualViewport,vf=()=>{const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');const ko=Math.max(0,Math.round(innerHeight-vv.offsetTop-vv.height));r.setProperty('--kbo',ko+'px');document.body.classList.toggle('kbu',innerHeight-vv.height>120);$('#adp').classList.toggle('kb',innerHeight-vv.height>120)};vv.addEventListener('resize',vf);vv.addEventListener('scroll',vf);vf()}
 function closeAdd(){$('#adp').hidden=true;qCtl?.abort();clearTimeout(qTimer);qSeq++;$('#aq').blur()}
 function runAdd(){clearTimeout(qTimer);const term=$('#aq').value.trim();if(term.length<2){qCtl?.abort();qSeq++;ad('');return}
   if(!$('#ares').querySelector('.r'))ad(`<p class="hint dots">${esc(t('searching'))}</p>`);qTimer=setTimeout(()=>suggest(term),300)}
@@ -1430,6 +1474,54 @@ $('#nDel').onclick=()=>{if(!nDelArm){nDelArm=true;$('#nDel').textContent=t('delC
   NOTES[nid]=(NOTES[nid]||[]).filter(x=>x.id!==nEdit);if(!NOTES[nid].length)delete NOTES[nid];saveNotes();$('#nT').blur();endCmp();paintNotes()};
 $('#nPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 
+/* ---------- one bottom bar ----------
+   Whatever screen is on top decides what the bar's two controls turn into; closing it gives the bar back to the
+   screen below, so every morph also plays backwards. Screens keep their old buttons (hidden) as the actions. */
+let BM=null;
+const BI={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',cam:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>',
+  re:'<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.7h3.7"/></svg>'};
+function barCfg(){const on=s=>!$(s).hidden,D=(k,b)=>({m:'one',R:[BI.ok,t(k),b]});
+  if(on('#ocr'))return{m:'pair',rg:1.4,L:[BI.re,t('retake'),'#oRe'],R:[BI.ok,t('useQuote'),'#oGo']};
+  if(on('#tsh'))return{m:'one',R:[BI.cam,t('tipGo'),'#tipGo']};
+  if(on('#psh'))return{m:'cx',L:[BI.x,'','#pNo'],R:[BI.ok,t('save'),'#pOk']};
+  if(on('#csh'))return D('doneBtn','#cshDone');
+  if(on('#cvs'))return D('useCover','#cvUse');
+  if(on('#gsh'))return D('doneBtn','#gDone');
+  if(on('#menu'))return D('doneBtn','#menuDone');
+  if(!sheet.hidden)return D('doneBtn','#done');
+  if(on('#nts'))return composing()?{m:'cx',L:[BI.x,'','#nCam'],R:[BI.ok,t('save'),'#nAdd']}:{m:'pair',L:[BI.cam,t('photoQuote'),'#nCam'],R:[BI.plus,t('addNote'),'#nAdd']};
+  return null}
+function face(el,h){const[a,b]=el.children,cur=a.classList.contains('on')?a:b.classList.contains('on')?b:null;if(cur?cur.innerHTML===h:!h)return;
+  const nx=cur===a?b:a;if(cur){cur.classList.remove('on');cur.classList.add('out')}
+  if(h){nx.style.transition='none';nx.classList.remove('on','out');nx.innerHTML=h;void nx.offsetWidth;nx.style.transition='';nx.classList.add('on')}}
+const lab=(x,full)=>x[0]+(x[1]?`<span>${esc(x[1])}</span>`:'');
+function syncBar(){const c=barCfg(),B=document.body,P=$('#plus'),S=$('#sp');BM=c;
+  if(c){if(!B.dataset.bm){closeDD();if(B.classList.contains('srch'))exitSrch();if(document.activeElement===q)q.blur()}
+    B.dataset.bm=c.m;$('#bot').style.setProperty('--rg',c.rg||1);face($('#spf'),c.L?lab(c.L):'');face($('#plf'),lab(c.R));
+    B.classList.toggle('bdis',!!$(c.R[2]).disabled);P.setAttribute('aria-label',c.R[1]);
+    if(c.L){S.setAttribute('role','button');S.setAttribute('aria-label',c.L[1]||t('cancel'))}else{S.removeAttribute('role');S.removeAttribute('aria-label')}}
+  else{delete B.dataset.bm;B.classList.remove('bdis');face($('#spf'),'');face($('#plf'),BI.plus);P.setAttribute('aria-label',t('addBook'));S.removeAttribute('role');S.removeAttribute('aria-label')}
+  const ae=document.activeElement;if(ae&&ae.matches('input,textarea')&&!ae.offsetParent)ae.blur()}
+$('#sp').addEventListener('click',e=>{if(!BM||!BM.L)return;e.preventDefault();e.stopPropagation();$(BM.L[2]).click()},true);
+/* keep the keyboard (and so the bar) where it is until the tap lands */
+['#sp','#plus'].forEach(k=>$(k).addEventListener('pointerdown',e=>{if(BM&&document.activeElement?.matches('input,textarea'))e.preventDefault()}));
+/* closing a screen: play its entry backwards, then hide it. el.hidden already reads true while it plays. */
+const HID=Object.getOwnPropertyDescriptor(HTMLElement.prototype,'hidden'),RM=matchMedia('(prefers-reduced-motion:reduce)');
+function softHide(el,ms,start,end){let tm=0,cl=false;
+  Object.defineProperty(el,'hidden',{configurable:true,get(){return cl||HID.get.call(el)},set(v){
+    if(v){if(cl||HID.get.call(el))return;if(!ms||RM.matches){HID.set.call(el,true);end&&end();syncBar();return}
+      cl=true;el.classList.add('out');start&&start();tm=setTimeout(()=>{cl=false;el.classList.remove('out');HID.set.call(el,true);end&&end();syncBar()},ms)}
+    else{if(cl){clearTimeout(tm);cl=false;el.classList.remove('out')}HID.set.call(el,false)}
+    syncBar()}})}
+['#sheet','#csh','#menu','#gsh','#psh','#tsh'].forEach(s=>softHide($(s),260));
+['#nts','#cvs'].forEach(s=>softHide($(s),250));
+softHide($('#ocr'),0);
+{const A=$('#adp');softHide(A,560,()=>{const I=$('#aq');clearTimeout(A._m);A.querySelector('.p1').textContent=I.value||I.placeholder;A.querySelector('.p2').textContent=t('searchShelf');A.classList.remove('flip','morph');void A.offsetWidth;A.classList.add('morph')},()=>A.classList.remove('morph'))}
+new MutationObserver(syncBar).observe($('#nts'),{attributes:true,attributeFilter:['class']});
+['#oGo','#cvUse','#pOk'].forEach(s=>new MutationObserver(syncBar).observe($(s),{attributes:true,attributeFilter:['disabled']}));
+syncBar();
+
 /* quote from a photo: the whole page is read on the phone with Tesseract (Turkish + English, loaded from
    jsDelivr the first time and cached after that); then press and drag over the words to highlight the
    passage, like a marker. The photo stays in memory only while this screen is open. */
@@ -1536,7 +1628,7 @@ $('#bkfile').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
 document.querySelectorAll('.rsP').forEach(el=>el.onclick=async()=>{try{importText(await navigator.clipboard.readText())}catch(e){toast(t('clip'))}});
 
 /* ---------- menu & language ---------- */
-function applyLang(){document.documentElement.lang=LANG;
+function applyLang(){document.documentElement.lang=LANG;try{syncBar()}catch(e){}
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   document.querySelectorAll('[data-ta]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ta)));
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
