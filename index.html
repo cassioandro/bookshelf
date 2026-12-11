@@ -621,6 +621,21 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 .auk{align-self:center;font-size:14px;color:var(--mute);min-height:40px}
 #auth[data-m=reset] .auk{display:none}
 #acct .about{flex-basis:100%;margin:0}
+
+/* Profile <-> Home: the round "me" button flips 180° into the widget button (like + into Edit),
+   the other three slide together into the search pill; both play backwards on the way back */
+#wadd{position:relative;background:none!important;box-shadow:none!important}
+#wadd .wf{position:absolute;inset:0;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:perspective(500px) rotateY(0);transition:transform .55s cubic-bezier(.35,.1,.25,1)}
+body.on-prof:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:none;opacity:1;pointer-events:none;transition:flex .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),opacity 0s}
+body.on-prof #wadd .wf{transform:perspective(500px) rotateY(-180deg)}
+.pnav button:nth-child(1){-webkit-backface-visibility:hidden;backface-visibility:hidden}
+body.on-dash .pnav button:nth-child(1){left:0;width:66px;border-radius:33px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;transform:perspective(500px) rotateY(180deg);transition:transform .55s cubic-bezier(.35,.1,.25,1),opacity 0s .55s}
+body.on-dash .pnav button:nth-child(1) svg{opacity:1;transform:none;transition:none}
+body.on-prof .pnav button:nth-child(1){transform:perspective(500px) rotateY(0)}
+body.on-prof .pnav button:nth-child(1){transition:left .62s cubic-bezier(.34,1.45,.55,1),width .62s cubic-bezier(.34,1.45,.55,1),border-radius .26s cubic-bezier(.45,0,.2,1),box-shadow .3s .3s,transform .55s cubic-bezier(.35,.1,.25,1),opacity 0s,background .2s}
+body.on-dash .pnav button:nth-child(n+2){left:calc(78px + (var(--i) - 1) * (100% - 156px) / 3);width:calc((100% - 156px) / 3)}
+body.on-dash .pnav button:nth-child(2){--r:33px 0 0 33px}
+html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 </style>
 </head>
 <body>
@@ -656,7 +671,7 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 </div>
   <div class="bot" id="bot">
     <button class="wk" id="edit" type="button" data-ta="editBook" aria-label="Edit book"><svg viewBox="0 0 66 66" aria-hidden="true"><defs><mask id="pkm" maskUnits="userSpaceOnUse" x="0" y="0" width="66" height="66"><rect width="66" height="66" fill="#fff"/><path transform="translate(16.2 16.2) scale(1.4)" fill="#000" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></mask></defs><circle cx="33" cy="33" r="33" fill="#fff" mask="url(#pkm)"/></svg></button>
-    <button class="wh" id="wadd" type="button" aria-label="Add widgets" data-ta="wPick"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></button>
+    <button class="wh" id="wadd" type="button" aria-label="Add widgets" data-ta="wPick"><span class="wf"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span></button>
     <div class="sp" id="sp">
       <span class="bf" id="spf" aria-hidden="true"><i></i><i></i></span>
       <label class="iw"><input id="q" type="search" placeholder="Search shelf" data-tp="searchShelf" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search your shelf" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
@@ -793,7 +808,7 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.25.2';
+const VERSION='1.25.3';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
