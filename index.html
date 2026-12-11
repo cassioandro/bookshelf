@@ -314,7 +314,8 @@ body.on-prof #plus{transform:perspective(500px) rotateY(180deg)}
 .brand{flex:none;height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:600 19px/1 'Inter Tight',sans-serif;letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.25);-webkit-user-select:none;user-select:none}
 .brand img{width:34px;height:34px;display:block;flex:none}
 /* the wordmark is Home's tab: on Home it sits in the same pill as the active tab */
-.tl{left:9px}.brand{height:42px;padding:0 15px 0 4px;border-radius:99px;transition:background .25s,box-shadow .25s,-webkit-backdrop-filter .25s,backdrop-filter .25s}
+/* pill's left edge = the Home cards' left edge (22px); the ☰ glyph's right edge = their right edge */
+.tl{left:22px}.mb{right:9px}.brand{height:42px;padding:0 15px 0 4px;border-radius:99px;transition:background .25s,box-shadow .25s,-webkit-backdrop-filter .25s,backdrop-filter .25s}
 body.on-dash .brand{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 #dash .hw{margin-top:8px}
 /* covers are pictures: no text selection, no callout, no Live Text */
@@ -812,7 +813,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.25.4';
+const VERSION='1.25.5';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
