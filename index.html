@@ -339,7 +339,8 @@ body.srch .stage{visibility:hidden}
 .nbk{display:flex;gap:14px;align-items:center;min-width:0}
 .nbk img{flex:none;width:46px;height:69px;object-fit:cover;border-radius:3px;background:var(--c,rgba(255,255,255,.1));box-shadow:0 8px 20px -6px rgba(0,0,0,.55)}
 .nbk>div{min-width:0}.nbk .meta{margin:3px 0 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 14px;display:grid;align-content:start;gap:10px}
+.nbd{position:relative;flex:1;min-height:0}
+.nl{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 14px;display:grid;align-content:start;gap:10px}
 .ni{display:block;width:100%;text-align:left;padding:15px 18px 16px;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:var(--ink)}
 .ni small{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
 .ni small span:first-child{color:var(--mute)}
@@ -350,7 +351,21 @@ body.srch .stage{visibility:hidden}
 .nemp{margin:auto 0;padding:40px 18px;text-align:center;color:var(--mute);font-size:15px;line-height:1.5}
 .nemp svg{display:block;width:44px;height:44px;margin:0 auto 14px;stroke:var(--faint);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .nbar{display:flex;gap:10px;padding:8px 16px 0}
-.nbar button{flex:1;min-height:58px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;white-space:nowrap}
+.nbar button{position:relative;overflow:hidden;min-height:58px;border-radius:99px;font-size:16px;white-space:nowrap;transition:flex-basis .5s cubic-bezier(.2,.8,.2,1),transform .2s}
+.nbar button:active{transform:scale(.97)}
+.ncam{flex:0 0 calc(50% - 5px)}.nadd{flex:1 1 0}
+.nbar .f1,.nbar .f2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:9px;transition:opacity .28s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.nbar .f2{opacity:0;transform:translateY(70%) scale(.9)}
+/* controls morph instead of being swapped: entering a note, the photo button shrinks into a round cancel and "Add note" stretches into "Save" */
+.nts.cmp .ncam{flex-basis:58px}
+.nts.cmp .f1{opacity:0;transform:translateY(-70%) scale(.9)}.nts.cmp .f2{opacity:1;transform:none}
+.nts.cmp .nadd .f2 svg{stroke-width:2.6}
+.ncp{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 12px;display:grid;align-content:start;gap:14px;opacity:0;transform:translateY(28px);pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.nl{transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.nts.cmp .nl{opacity:0;transform:translateY(-18px) scale(.98);pointer-events:none}
+.nts.cmp .ncp{opacity:1;transform:none;pointer-events:auto}
+/* keep the buttons above the keyboard while writing */
+.nts.cmp.kb{bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%);padding-bottom:10px}
 .nbar svg{flex:none;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ncam{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink)}
 .nadd{background:#fff;color:#111;font-weight:600}.nadd svg{stroke-width:2.4}
@@ -483,17 +498,13 @@ body.srch .stage{visibility:hidden}
 <nav class="ptabs" id="ptabs"><button type="button" data-pg="dash" data-ta="tabHome" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg></button><button type="button" data-pg="lib" data-ta="tabLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4.5 4.5v15M8.5 4.5v15M12.5 7v12.5M16.2 6.6l3.6 12.4M3 19.5h18"/></svg></button><button type="button" data-pg="main" data-ta="tabOne" aria-label="Book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 8h6"/></svg></button><button type="button" data-pg="prof" data-ta="tabProf" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.8 3.9-5.8 7.5-5.8s6.6 2 7.5 5.8"/></svg></button></nav>
 <div class="cvx nts" id="nts" hidden role="dialog" aria-label="Notes">
   <div class="cvh nhd"><div class="nbk"><img id="ntI" alt=""><div><h3 data-t="notesH">Notes</h3><p class="meta" id="ntM"></p></div></div><button class="cx" id="ntX" type="button" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="nl" id="ntL"></div>
-  <div class="nbar"><button class="ncam" id="nCam" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg><span data-t="photoQuote">Quote from photo</span></button><button class="nadd" id="nAdd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addNote">Add note</span></button></div>
-</div>
-<div class="sh nsh" id="nsh" hidden>
-  <div class="sb" role="dialog">
-    <div class="grab"></div>
-    <div class="seg" id="nK" role="radiogroup"><button type="button" role="radio" data-k="note" data-t="kNote">Note</button><button type="button" role="radio" data-k="thought" data-t="kThought">Thought</button><button type="button" role="radio" data-k="quote" data-t="kQuote">Quote</button></div>
-    <textarea id="nT" class="ntx" rows="6" spellcheck="true" data-tp="notePh" placeholder="Write a note or a thought…"></textarea>
-    <div class="nrow"><label class="npg"><span data-t="pageL">Page</span><input id="nPg" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="—" autocomplete="off"></label><button class="danger" id="nDel" type="button" data-t="delNote">Delete note</button></div>
-    <div class="nsb"><button class="lnk" id="nNo" type="button" data-t="cancel">Cancel</button><button class="pri" id="nOk" type="button" data-t="save">Save</button></div>
-  </div>
+  <div class="nbd"><div class="nl" id="ntL"></div>
+    <div class="ncp" id="ncp" aria-hidden="true">
+      <div class="seg" id="nK" role="radiogroup"><button type="button" role="radio" data-k="note" data-t="kNote">Note</button><button type="button" role="radio" data-k="thought" data-t="kThought">Thought</button><button type="button" role="radio" data-k="quote" data-t="kQuote">Quote</button></div>
+      <textarea id="nT" class="ntx" rows="6" spellcheck="true" data-tp="notePh" placeholder="Write a note or a thought…"></textarea>
+      <div class="nrow"><label class="npg"><span data-t="pageL">Page</span><input id="nPg" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="—" autocomplete="off"></label><button class="danger" id="nDel" type="button" data-t="delNote">Delete note</button></div>
+    </div></div>
+  <div class="nbar"><button class="ncam" id="nCam" type="button"><span class="f1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg><span data-t="photoQuote">Quote from photo</span></span><span class="f2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button class="nadd" id="nAdd" type="button"><span class="f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addNote">Add note</span></span><span class="f2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="save">Save</span></span></button></div>
 </div>
 <div class="ocr" id="ocr" hidden role="dialog" aria-label="Highlight the passage">
   <div class="cvh"><div><h3 data-t="ocrH">Highlight the passage</h3></div><button class="cx" id="oX" type="button" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -517,7 +528,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.18.1';
+const VERSION='1.19.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1282,7 +1293,7 @@ const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
    which slides in from the side the finger comes from. Over the cover track or a shelf row the swipe
    only takes over once that row can't scroll further that way. The page follows the finger and snaps. */
 const PG={s:null};
-const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#nsh').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
+const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
 function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
   [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
 function pgClear(){document.body.classList.remove('swp','swm');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
@@ -1321,7 +1332,7 @@ function saveNotes(){try{localStorage.setItem(NKEY,JSON.stringify(NOTES));return
 loadNotes();
 let nid=null,nEdit=null,nK='note',nDelArm=false;
 function openNotes(id){const b=books.find(x=>x.id===id);if(!b)return;nid=id;paintNotes();$('#nts').hidden=false;$('#ntL').scrollTop=0}
-function closeNotes(){$('#nts').hidden=true;nid=null}
+function closeNotes(){endCmp();$('#nts').hidden=true;nid=null}
 function paintNotes(){const b=books.find(x=>x.id===nid);if(!b){closeNotes();return}
   const I=$('#ntI');if(okCover(b.cover)){if(I.getAttribute('src')!==b.cover)I.src=b.cover}else I.removeAttribute('src');
   I.style.setProperty('--c',(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)));
@@ -1329,23 +1340,25 @@ function paintNotes(){const b=books.find(x=>x.id===nid);if(!b){closeNotes();retu
   const L=(NOTES[nid]||[]).slice().sort((x,y)=>y.at-x.at);
   $('#ntL').innerHTML=L.length?L.map(n=>`<button type="button" class="ni${n.k==='quote'?' q':n.k==='thought'?' th':''}" data-id="${esc(n.id)}"><small><span>${esc(t(KN[n.k]))}</span>${n.pg?`<span>${esc(t('pageS',n.pg))}</span>`:''}<span>${esc(fmt(n.at))}</span></small><p>${esc(n.tx)}</p></button>`).join('')
     :`<p class="nemp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M8.5 10h7M8.5 13h7M8.5 16h4.5"/></svg>${esc(t('noNotes'))}</p>`}
-$('#ntX').onclick=closeNotes;
+$('#ntX').onclick=()=>{if(composing())closeNote(true);else closeNotes()};
 $('#ntL').addEventListener('click',e=>{const el=e.target.closest('.ni');if(!el)return;const n=(NOTES[nid]||[]).find(x=>x.id===el.dataset.id);if(n)openNote(n)});
 function setNK(k){nK=KN[k]?k:'note';$('#nK').querySelectorAll('button').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.k===nK)));
   const T=$('#nT');T.classList.toggle('q',nK==='quote');T.placeholder=t(nK==='quote'?'quotePh':'notePh')}
 $('#nK').querySelectorAll('button').forEach(el=>{el.addEventListener('pointerdown',e=>e.preventDefault());el.onclick=()=>setNK(el.dataset.k)});
-function openNote(n,k,focus){nEdit=n?n.id:null;nDelArm=false;setNK(n?n.k:(k||'note'));$('#nT').value=n?n.tx:'';$('#nPg').value=n&&n.pg?String(n.pg):'';
-  $('#nDel').hidden=!n;$('#nDel').textContent=t('delNote');$('#nsh').hidden=false;if(focus)try{$('#nT').focus({preventScroll:true})}catch(e){}}
+function openNote(n,k,focus){$('#nts').classList.add('cmp');$('#ncp').setAttribute('aria-hidden','false');$('#nCam').setAttribute('aria-label',t('cancel'));$('#ncp').scrollTop=0;nEdit=n?n.id:null;nDelArm=false;setNK(n?n.k:(k||'note'));$('#nT').value=n?n.tx:'';$('#nPg').value=n&&n.pg?String(n.pg):'';
+  $('#nDel').hidden=!n;$('#nDel').textContent=t('delNote');if(focus)try{$('#nT').focus({preventScroll:true})}catch(e){}}
 function commitNote(){if(!nid)return;const tx=$('#nT').value.replace(/\r/g,'').trim().slice(0,5000),pg=Math.round(+String($('#nPg').value).replace(/\D/g,''))||null;let A=NOTES[nid]||[];
   if(nEdit){const o=A.find(x=>x.id===nEdit);if(o){if(!tx)A=A.filter(x=>x!==o);else if(o.tx!==tx||o.k!==nK||o.pg!==pg)Object.assign(o,{k:nK,tx,pg,up:Date.now()})}}
   else if(tx)A.push({id:newId(),k:nK,tx,pg,at:Date.now(),up:null});
   if(A.length)NOTES[nid]=A;else delete NOTES[nid];saveNotes()}
-function closeNote(keep){if(keep)commitNote();$('#nT').blur();$('#nPg').blur();$('#nsh').hidden=true;nEdit=null;paintNotes()}
-$('#nAdd').onclick=()=>openNote(null,'note',true);
-$('#nOk').onclick=()=>closeNote(true);$('#nNo').onclick=()=>closeNote(false);
-$('#nsh').addEventListener('click',e=>{if(e.target===$('#nsh'))closeNote(true)});
+const composing=()=>$('#nts').classList.contains('cmp');
+function endCmp(){$('#nts').classList.remove('cmp','kb');$('#ncp').setAttribute('aria-hidden','true');$('#nCam').removeAttribute('aria-label');nEdit=null}
+function closeNote(keep){if(keep)commitNote();$('#nT').blur();$('#nPg').blur();endCmp();paintNotes()}
+$('#nAdd').onclick=()=>composing()?closeNote(true):openNote(null,'note',true);
+['#nCam','#nAdd'].forEach(k=>$(k).addEventListener('pointerdown',e=>{if(composing())e.preventDefault()}));
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>$('#nts').classList.toggle('kb',composing()&&innerHeight-visualViewport.height>120));
 $('#nDel').onclick=()=>{if(!nDelArm){nDelArm=true;$('#nDel').textContent=t('delConfirm');return}
-  NOTES[nid]=(NOTES[nid]||[]).filter(x=>x.id!==nEdit);if(!NOTES[nid].length)delete NOTES[nid];saveNotes();$('#nsh').hidden=true;nEdit=null;paintNotes()};
+  NOTES[nid]=(NOTES[nid]||[]).filter(x=>x.id!==nEdit);if(!NOTES[nid].length)delete NOTES[nid];saveNotes();$('#nT').blur();endCmp();paintNotes()};
 $('#nPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 
 /* quote from a photo: the whole page is read on the phone with Tesseract (Turkish + English, loaded from
@@ -1417,7 +1430,7 @@ function openOcr(c){oImg=c;$('#ocr').hidden=false;$('#oCv').width=0;$('#oLp').hi
 function closeOcr(){oRun++;oBusy=false;$('#ocr').hidden=true;$('#ocr').classList.remove('busy');oImg=null;oW=[];oL=[];oSel=null;$('#oHl').innerHTML='';$('#oLp').hidden=true;const C=$('#oCv');C.width=C.height=0}
 /* a short tip before the camera, until the user turns it off */
 const TIPK='bookorbis-phototip-off';
-$('#nCam').onclick=()=>{let off=false;try{off=localStorage.getItem(TIPK)==='1'}catch(e){}if(off)$('#nfile').click();else $('#tsh').hidden=false};
+$('#nCam').onclick=()=>{if(composing())return closeNote(false);let off=false;try{off=localStorage.getItem(TIPK)==='1'}catch(e){}if(off)$('#nfile').click();else $('#tsh').hidden=false};
 $('#tipGo').onclick=()=>{$('#tsh').hidden=true;$('#nfile').click()};
 $('#tipNo').onclick=()=>{try{localStorage.setItem(TIPK,'1')}catch(e){}$('#tsh').hidden=true;$('#nfile').click()};
 $('#tsh').addEventListener('click',e=>{if(e.target===$('#tsh'))$('#tsh').hidden=true});
@@ -1460,7 +1473,7 @@ function applyLang(){document.documentElement.lang=LANG;
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
   document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.lang===LANG)));
   $('#ver').textContent=t('version',VERSION);$('#del').textContent=t(delArm?'delConfirm':'del');
-  shape='';render(activeId);if(!sheet.hidden&&eid)paintSheet();if(!$('#lib').hidden)renderLib();if(!$('#prof').hidden)renderProf();if(!$('#nts').hidden)paintNotes();if(!$('#nsh').hidden)setNK(nK);if(res.innerHTML)closeDD()}
+  shape='';render(activeId);if(!sheet.hidden&&eid)paintSheet();if(!$('#lib').hidden)renderLib();if(!$('#prof').hidden)renderProf();if(!$('#nts').hidden)paintNotes();if(composing())setNK(nK);if(res.innerHTML)closeDD()}
 document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{LANG=el.dataset.lang;try{localStorage.setItem('shelf-lang',LANG)}catch(e){}applyLang()});
 $('#menuBtn').onclick=()=>{closeDD();$('#menu').hidden=false};
 $('#menuDone').onclick=()=>$('#menu').hidden=true;
@@ -1485,7 +1498,7 @@ addEventListener('storage',e=>{if(e.key===KEY){load();shape='';render(activeId)}
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
   const had=!!navigator.serviceWorker.controller;let fresh=false;
-  const idle=()=>sheet.hidden&&$('#nts').hidden&&$('#nsh').hidden&&$('#ocr').hidden&&$('#adp').hidden&&$('#cvs').hidden&&$('#scn').hidden&&$('#psh').hidden&&$('#gsh').hidden&&!document.activeElement?.matches('input,textarea');
+  const idle=()=>sheet.hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#adp').hidden&&$('#cvs').hidden&&$('#scn').hidden&&$('#psh').hidden&&$('#gsh').hidden&&!document.activeElement?.matches('input,textarea');
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||fresh)return;fresh=true;if(document.visibilityState==='visible'&&idle())location.reload()});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(fresh)location.reload();return}
     navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
