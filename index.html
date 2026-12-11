@@ -102,7 +102,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .cva{display:grid;gap:4px;padding:18px 24px 0}
 .cva .lnk{text-align:center}
 .pri:disabled{opacity:.4;cursor:default}
-.lib,.prof{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.14);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(var(--st) + 66px) 0 calc(30px + env(safe-area-inset-bottom));animation:lin .28s ease-out}
+.lib,.prof{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.14);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(var(--st) + 66px) 0 calc(30px + env(safe-area-inset-bottom))}
+:is(.lib,.prof).ain{animation:lin .28s ease-out}
 @keyframes lin{from{opacity:0;transform:scale(1.04)}}
 .lib h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
 .lib .lsub{margin:0 22px 20px;font-size:13px;color:var(--mute)}
@@ -164,7 +165,6 @@ body.on-lib .flt,body.on-prof .flt{visibility:hidden}
 body.srch .ptabs,body:has(.sh:not([hidden])) .ptabs{display:none}
 /* swiping between pages: both stay visible while the finger moves */
 body.swp :is(.app,#edit){visibility:visible!important}
-:is(.lib,.prof).swp{animation:none}
 /* the shelf and the profile sit on the same moving colour field as the slide */
 body:is(.on-lib,.on-prof):not(.swp) :is(.app,#edit){visibility:hidden!important}
 .prof h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 22px 18px}
@@ -372,7 +372,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.11.0';
+const VERSION='1.11.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -976,9 +976,12 @@ function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';ren
 /* pages, in swipe order (the loop wraps): shelf · single book · profile */
 const PAGES=['lib','main','prof'];let PAGE='main';
 const pgEl=n=>n==='main'?$('.app'):$('#'+n);
-function pgShow(n){if(n==='lib'){closeDD();q.blur();const L=$('#lib');L.hidden=false;L.scrollTop=0;renderLib()}else if(n==='prof'){closeDD();q.blur();const P=$('#prof');P.hidden=false;P.scrollTop=0;renderProf()}}
-function goPage(n){if(n!=='main'&&!books.length)return;if(PAGE==='lib'&&n!=='lib')dEnd(true);
-  pgShow(n);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;PAGE=n;pgDots()}
+/* anim: fade the page in (tab tap, logo). A swipe brings the page in by itself, so no fade then,
+   and the page that the finger already pulled in is left as it is (no re-render, no restarted fade). */
+function pgShow(n,anim){if(n==='main')return;closeDD();q.blur();const P=$('#'+n);P.hidden=false;P.scrollTop=0;if(n==='lib')renderLib();else renderProf();
+  if(anim){P.classList.remove('ain');void P.offsetWidth;P.classList.add('ain');P.addEventListener('animationend',()=>P.classList.remove('ain'),{once:true})}}
+function goPage(n,shown){if(n!=='main'&&!books.length)return;if(PAGE==='lib'&&n!=='lib')dEnd(true);
+  if(!shown&&n!==PAGE)pgShow(n,true);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;PAGE=n;pgDots()}
 function toggleLib(open){if(open===undefined)open=PAGE!=='lib';if(open)goPage('lib');else if(PAGE==='lib')goPage('main')}
 function renderProf(){const all=stat(books),cy=new Date().getFullYear(),dn=books.filter(b=>b.status==='done'),rd=books.filter(b=>b.status==='reading'),
   yr=dn.filter(b=>b.finished&&new Date(b.finished).getFullYear()===cy).length,goal=+SH.goal[cy]||0,
@@ -1081,7 +1084,7 @@ document.addEventListener('touchmove',e=>{const s=PG.s;if(!s||e.touches.length!=
 function pgEnd(){const s=PG.s;PG.s=null;if(!s||!s.go)return;const W=innerWidth,d=s.d||0,v=Math.abs(d)/Math.max(1,Date.now()-s.t);
   const done=Math.abs(d)>W*.28||(v>.45&&Math.abs(d)>40);justDragged=Date.now();
   pgSet(done?s.dir*W:0,true,s);
-  setTimeout(()=>{pgClear();goPage(done?s.to:s.from)},330)}
+  setTimeout(()=>{pgClear();goPage(done?s.to:s.from,true)},330)}
 document.addEventListener('touchend',pgEnd);document.addEventListener('touchcancel',pgEnd);
 function pgDots(){document.querySelectorAll('#ptabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.pg===PAGE));
   document.querySelectorAll('#ptabs [aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
