@@ -653,6 +653,8 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 #wadd .wf{position:absolute;inset:0;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:perspective(500px) rotateY(0);transition:transform .55s cubic-bezier(.35,.1,.25,1)}
 body.on-prof:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:none;opacity:1;pointer-events:none;transition:flex .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),opacity 0s}
 body.on-prof #wadd .wf{transform:perspective(500px) rotateY(-180deg)}
+/* a sheet or the menu on Home: the widget button shrinks away with the search pill, and grows back when it closes */
+body[data-bm].on-dash #wadd{flex:0 0 0px;width:0;margin-right:-12px;transform:scale(.2);opacity:0;pointer-events:none;transition:flex .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.34,1.4,.55,1),opacity .2s}
 .pnav button:nth-child(1){-webkit-backface-visibility:hidden;backface-visibility:hidden}
 body.on-dash .pnav button:nth-child(1){left:0;width:66px;border-radius:33px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;transform:perspective(500px) rotateY(180deg);transition:transform .55s cubic-bezier(.35,.1,.25,1),opacity 0s .55s}
 body.on-dash .pnav button:nth-child(1) svg{opacity:1;transform:none;transition:none}
@@ -936,7 +938,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.29.0';
+const VERSION='1.29.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
