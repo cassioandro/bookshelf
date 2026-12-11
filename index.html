@@ -226,7 +226,10 @@ button.pill{cursor:pointer}
 .cbt svg{width:20px;height:20px}.cbt.dng{color:#ff8a7a}
 .eft{flex:1;min-width:0;display:grid;gap:6px}
 .etx{width:100%;font:300 24px/1.15 'Inter Tight',sans-serif;letter-spacing:-.01em;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:8px 12px;outline:none}
-.etx.eau{font-size:16px;color:var(--mute)}.etx:focus{box-shadow:inset 0 0 0 1.5px var(--faint)}
+.etx.eau{font-size:16px;color:var(--mute)}
+.eds{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.eds textarea{width:100%;font:300 15px/1.45 'Inter Tight',sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:10px 12px 0;outline:none;resize:none;height:calc(3 * 1.45em + 10px);overflow:hidden;transition:height .2s;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.2em),rgba(0,0,0,.35));mask-image:linear-gradient(#000 calc(100% - 1.2em),rgba(0,0,0,.35))}
+.eds textarea:focus{box-shadow:inset 0 0 0 1.5px var(--faint);overflow:auto;padding-bottom:10px;-webkit-mask-image:none;mask-image:none}.etx:focus{box-shadow:inset 0 0 0 1.5px var(--faint)}
 .meta{color:var(--mute);font-size:15px;margin:4px 0 0}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
 .seg button{min-height:44px;border-radius:99px;font-size:14px;color:var(--mute)}
@@ -321,6 +324,7 @@ body.srch .stage{visibility:hidden}
     <div class="grab"></div>
     <div class="ehd"><button class="ecv" id="eCv" type="button" data-ta="editCover" aria-label="Edit cover"><img id="eCvI" alt=""><i class="pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></i></button>
       <div class="eft"><input id="eT" class="etx" type="text" autocomplete="off" spellcheck="false" data-tp="titleL" placeholder="Title"><input id="eA" class="etx eau" type="text" autocomplete="off" spellcheck="false" data-tp="authorL" placeholder="Author"><p class="meta" id="eY"></p></div></div>
+    <label class="eds"><span data-t="descL">Description</span><textarea id="eD" rows="3" data-tp="descPh" placeholder="No description yet"></textarea></label>
     <div class="seg" role="radiogroup" aria-label="Status"><button role="radio" data-s="want" data-t="want">Want to read</button><button role="radio" data-s="reading" data-t="reading">Reading</button><button role="radio" data-s="done" data-t="done">Finished</button></div>
     <div id="pw" style="display:grid;gap:12px"><div class="pp"><label><span data-t="lastPage">Last page</span><input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span data-t="of">of</span><label><span data-t="totalPages">Total pages</span><input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span data-t="progress">Progress</span><button type="button" class="pvb" id="pv">0%</button></div><div class="pbw" id="pbw"><div class="bar"><i id="pb"></i></div><b class="knob" id="pk"></b></div></div>
     <div class="dts" id="dt"><label id="dS"><span data-t="startedL">Started</span><input type="date" id="sD"></label><label id="dF"><span data-t="finishedL">Finished</span><input type="date" id="fD"></label></div>
@@ -391,7 +395,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.12.1';
+const VERSION='1.12.2';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -404,7 +408,7 @@ const L10N={
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
-  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
+  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books'},
  tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
@@ -417,7 +421,7 @@ const L10N={
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
-  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
+  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster'}};
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
@@ -441,7 +445,7 @@ function toast(m){let el=$('.toast');if(!el){el=document.createElement('div');el
 /* ---------- storage (on this phone) ---------- */
 const ts=v=>Number.isFinite(+v)&&+v>0?+v:null;
 function clean(x){x=x||{};const st=['want','reading','done'].includes(x.status)?x.status:'want';
-  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,sharpV:Math.max(0,Math.min(9,Math.round(+x.sharpV||0))),sumOk:!!x.sumOk,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),pos:typeof x.pos==='number'&&isFinite(x.pos)?x.pos:null,cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:'',tags:Array.isArray(x.tags)?x.tags.filter(z=>typeof z==='string'&&/^c[a-z0-9]+$/.test(z)).slice(0,8):[]}}
+  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,x.sumUser?1500:300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,sharpV:Math.max(0,Math.min(9,Math.round(+x.sharpV||0))),sumOk:!!x.sumOk,sumUser:!!x.sumUser,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),pos:typeof x.pos==='number'&&isFinite(x.pos)?x.pos:null,cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:'',tags:Array.isArray(x.tags)?x.tags.filter(z=>typeof z==='string'&&/^c[a-z0-9]+$/.test(z)).slice(0,8):[]}}
 const sortB=()=>books.sort((a,b)=>a.pos==null&&b.pos==null?b.added-a.added:a.pos==null?-1:b.pos==null?1:a.pos-b.pos);
 /* move one book in the shared order: before another book, or after the last of a group */
 function reorder(id,beforeId,group){const i=books.findIndex(b=>b.id===id);if(i<0)return;const[b]=books.splice(i,1);
@@ -759,7 +763,8 @@ async function enrich(id,x,recheck){
   subs=[...new Set(subs.concat(cats||[]))].slice(0,60);patch.subs=subs;patch.subsAt=Date.now();
   if(!desc)desc=await wikiLine(b0.title,b0.author);
   const s=oneLine(desc);if(s)patch.summary=s;else if(recheck)patch.summary='';
-  if(recheck){save(id,{summary:patch.summary,sumOk:true,tried:patch.tried,pending:false,...(patch.ol?{ol:patch.ol}:{})});return}
+  if(books.find(b=>b.id===id)?.sumUser)delete patch.summary;
+  if(recheck){save(id,{...('summary' in patch?{summary:patch.summary}:{}),sumOk:true,tried:patch.tried,pending:false,...(patch.ol?{ol:patch.ol}:{})});return}
   const g=genreOf(cats);if(g&&!b0.genre)patch.genre=g;
   if(!b0.pages&&pages)patch.pages=pages;
   if(!b0.cover&&gbCover)patch.cover=gbCover;
@@ -779,7 +784,12 @@ function openSheet(){const b=vis[active];if(!b)return;eid=b.id;delArm=false;$('#
 function closeSheet(){commitInfo();sheet.hidden=true;eid=null;render()}
 /* title and author typed in the editor are kept when the field is left or the editor closes */
 function commitInfo(){const b=books.find(x=>x.id===eid);if(!b)return;const ti=$('#eT').value.trim().slice(0,140),au=$('#eA').value.trim().slice(0,120),p={};
+  const ds=$('#eD').value.replace(/\s+/g,' ').trim().slice(0,1500);if(ds!==(b.summary||'')){p.summary=ds;p.sumUser=true;p.sumOk=true}
   if(ti&&ti!==b.title)p.title=ti;if(au!==(b.author||'')&&au)p.author=au;if(Object.keys(p).length)save(b.id,p)}
+/* description: three lines until tapped, then it grows to fit; what the user writes is never replaced by a lookup */
+function dFit(open){const d=$('#eD');d.style.height='';if(open)d.style.height=Math.min(d.scrollHeight+2,innerHeight*.45)+'px'}
+$('#eD').addEventListener('focus',()=>dFit(true));$('#eD').addEventListener('input',()=>dFit(true));
+$('#eD').addEventListener('blur',()=>{commitInfo();dFit(false)});
 ['#eT','#eA'].forEach(k=>{$(k).addEventListener('change',commitInfo);$(k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}})});
 /* cover menu: opened from the pencil on the editor's cover; find covers, use a photo, or remove it */
 let cvBack=false;
@@ -791,7 +801,7 @@ $('#eCv').onclick=openCsh;$('#cshDone').onclick=closeCsh;$('#csh').addEventListe
 $('#cshFind').onclick=()=>{$('#csh').hidden=true;cvBack=true;sheet.hidden=true;openCovers()};
 function paintSheet(){
   const b=books.find(x=>x.id===eid);if(!b){sheet.hidden=true;eid=null;return}
-  if(document.activeElement!==$('#eT'))$('#eT').value=b.title||'';if(document.activeElement!==$('#eA'))$('#eA').value=b.author||'';$('#eY').textContent=b.year?String(b.year):'';
+  if(document.activeElement!==$('#eT'))$('#eT').value=b.title||'';if(document.activeElement!==$('#eA'))$('#eA').value=b.author||'';if(document.activeElement!==$('#eD')){$('#eD').value=b.summary||'';dFit(false)}$('#eY').textContent=b.year?String(b.year):'';
   const ci=$('#eCvI');if(okCover(b.cover)){if(ci.getAttribute('src')!==b.cover)ci.src=b.cover}else ci.removeAttribute('src');ci.style.setProperty('--c',(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)));
   sheet.querySelectorAll('.seg button').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.s===b.status)));
   if(document.activeElement!==$('#pg'))$('#pg').value=b.page||'';if(document.activeElement!==$('#pt'))$('#pt').value=b.pages||'';paintPct(b.progress||0);
