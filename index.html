@@ -453,15 +453,51 @@ html body[data-bm=cx] #sp{flex:0 0 66px}
 html body[data-bm=one] #sp{flex:0 0 0px;margin-right:-12px;opacity:0;pointer-events:none}
 html body[data-bm] #plus{flex:var(--rg,1) 1 0;transform:perspective(500px) rotateY(0)}
 html body[data-bm] .pnav{pointer-events:none}
-html body[data-bm] .pnav button{opacity:0;left:0;width:66px;border-radius:33px;transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .2s .25s}
+html body[data-bm] .pnav button{opacity:0;left:calc(100% - 66px);width:66px;border-radius:33px;transform:scale(.7);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),opacity .2s .2s}
+body.on-prof #plus.flat{transform:perspective(500px) rotateY(0)}
 html body.bdis #plus .pfa{opacity:.45}
 html body[data-bm].kbu .bot{transform:translateY(calc(-1 * var(--kbo,0px)));padding-bottom:10px}
 /* the screens' own bottom buttons are gone: the shared bar does their job */
-#done,#cshDone,#menuDone,#gDone,#pOk,#pNo,#tipGo,#cvUse,.nbar,.obt{display:none!important}
+#done,#cshDone,#menuDone,#prDone,#gDone,#pOk,#pNo,#tipGo,#cvUse,.nbar,.obt{display:none!important}
 .sh .sb{padding-bottom:calc(98px + max(26px,env(safe-area-inset-bottom)))}
 .nts,#cvs,.ocr{padding-bottom:calc(92px + max(26px,env(safe-area-inset-bottom)))}
 body.kbu .sh{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
 body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
+/* profile = four quadrants tied to the four bar buttons: me (top left), stats (top right), feed (bottom left), badges (bottom right).
+   A tap on a card or its button grows that card over the whole area; the same button again shrinks it back. */
+#prof{overflow:hidden;padding:0!important}
+.pqg{position:absolute;left:14px;right:14px;top:calc(var(--st) + 70px);bottom:calc(96px + max(26px,env(safe-area-inset-bottom)));--E:cubic-bezier(.3,1.18,.5,1)}
+.pq{position:absolute;left:var(--x);top:var(--y);width:calc(50% - 5px);height:calc(50% - 5px);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden;cursor:pointer;transition:left .52s var(--E),top .52s var(--E),width .52s var(--E),height .52s var(--E),opacity .3s,transform .52s var(--E)}
+.pq[data-q=me]{--x:0px;--y:0px;transform-origin:0 0}.pq[data-q=stats]{--x:calc(50% + 5px);--y:0px;transform-origin:100% 0}
+.pq[data-q=feed]{--x:0px;--y:calc(50% + 5px);transform-origin:0 100%}.pq[data-q=badges]{--x:calc(50% + 5px);--y:calc(50% + 5px);transform-origin:100% 100%}
+.pqg.nt .pq,.pqg.nt .qc,.pqg.nt .qf{transition:none!important}
+.pqg.ex .pq{opacity:0;transform:scale(.85);pointer-events:none}
+.pqg.ex .pq.on{left:0;top:0;width:100%;height:100%;opacity:1;transform:none;pointer-events:auto;cursor:default;z-index:2}
+.pq .qc,.pq .qf{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;transition:opacity .3s .18s}
+.pq .qf{opacity:0;pointer-events:none;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 20px;display:block;transition:opacity .14s}
+.pqg.ex .pq.on .qc{opacity:0;transition:opacity .12s}
+.pqg.ex .pq.on .qf{opacity:1;pointer-events:auto;transition:opacity .3s .2s}
+.qh{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font:500 11px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.qf .qh{font-size:12px;margin:2px 2px 16px;cursor:pointer}.qh svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.av{display:grid;place-items:center;width:var(--s,58px);height:var(--s,58px);flex:none;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:300 calc(var(--s,58px) * .42)/1 'Inter Tight',sans-serif;color:var(--ink)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.qme .av{margin-bottom:12px}.qme b{display:block;font:300 24px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.qme p{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--mute);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.qme small{margin-top:auto;font-size:11px;color:var(--faint)}
+.qfme{text-align:center}.qfme .av{--s:116px;margin:18px auto 16px}.qfme b{display:block;font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.qfme p{margin:10px auto 0;max-width:30ch;font-size:15px;line-height:1.5;color:var(--mute)}.qfme small{display:block;margin-top:10px;font-size:12px;color:var(--faint)}
+.qfme .pgl{margin-top:20px}.qfme .pst{margin:24px 0 0!important;grid-template-columns:repeat(3,1fr);text-align:left}
+.qst{display:grid;gap:12px}.qst b{display:block;font:300 30px/1 'Inter Tight',sans-serif}.qst span{display:block;margin-top:3px;font-size:11px;color:var(--mute)}
+.qc .dbar{margin-top:auto}
+.qfd{display:grid;gap:9px}.qfd div{min-width:0}.qfd b{display:block;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qfd span{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbn{font:300 40px/1 'Inter Tight',sans-serif}.qbn small{font-size:16px;color:var(--mute)}
+.qbi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}.qbi svg{width:100%;height:auto;max-width:40px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linejoin:round}.qbi i{color:var(--faint)}.qbi .on{color:var(--ink)}
+.qf .pst,.qf .dgo,.qf .pfd,.qf .pbd{margin:0 0 18px!important}.qf .pgs{margin:-8px 0 0!important}
+/* profile Edit opens a sheet like the book editor: photo with the pencil on it, name, a line about you */
+.pav .av{--s:78px;color:transparent}.pav .pen{top:39px}.lnks:has(#prRm[hidden]){display:none}
+/* on Profile the + flips into the pencil; once it has landed the pencil is drawn on the front face, so opening a
+   screen from Profile does not flip it back: the pencil changes into Done exactly like + does on the book screen */
+#plus .bf i.pn svg{fill:currentColor;stroke:none}
 /* leaving plays the entry backwards */
 .sh.out,.cvx.out{pointer-events:none}
 .sh.out{animation:fo .26s ease-in forwards}
@@ -516,7 +552,7 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
       <label class="iw"><input id="q" type="search" placeholder="Search shelf" data-tp="searchShelf" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search your shelf" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
       <button class="sx" id="sx" type="button" aria-label="Search"><svg viewBox="0 0 24 24" id="sxi"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></button>
     </div>
-    <nav class="pnav" id="pnav" aria-label="Profile"><button type="button" style="--i:0;--o:2" data-sec="stats" data-ta="pStats" aria-label="stats"><svg viewBox="0 0 24 24"><path d="M5 19.5V11M10 19.5V5M15 19.5v-7M20 19.5V8.5"/></svg></button><button type="button" style="--i:1;--o:1" data-sec="goals" data-ta="pGoals" aria-label="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9"/></svg></button><button type="button" style="--i:2;--o:0" data-sec="feed" data-ta="pFeed" aria-label="feed"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button><button type="button" style="--i:3;--o:1" data-sec="badges" data-ta="pBadges" aria-label="badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14l-1.6 6.5L12 18l4.8 2.5-1.6-6.5"/></svg></button></nav><button class="wh" id="plus" aria-label="Add a book"><span class="pf pfa"><span class="bf" id="plf" aria-hidden="true"><i class="on"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><i></i></span></span><span class="pf pfb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span></button>
+    <nav class="pnav" id="pnav" aria-label="Profile"><button type="button" style="--i:0;--o:2" data-sec="me" data-ta="pMe" aria-label="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 19.5c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></button><button type="button" style="--i:1;--o:1" data-sec="stats" data-ta="pStats" aria-label="stats"><svg viewBox="0 0 24 24"><path d="M5 19.5V11M10 19.5V5M15 19.5v-7M20 19.5V8.5"/></svg></button><button type="button" style="--i:2;--o:0" data-sec="feed" data-ta="pFeed" aria-label="feed"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg></button><button type="button" style="--i:3;--o:1" data-sec="badges" data-ta="pBadges" aria-label="badges"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14l-1.6 6.5L12 18l4.8 2.5-1.6-6.5"/></svg></button></nav><button class="wh" id="plus" aria-label="Add a book"><span class="pf pfa"><span class="bf" id="plf" aria-hidden="true"><i class="on"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><i></i></span></span><span class="pf pfb"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span></button>
     <div class="dd" id="res" role="listbox" hidden></div>
   </div>
 <div class="sh csh" id="csh" hidden>
@@ -553,6 +589,17 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
     <button class="pri" id="gDone" data-t="doneBtn">Done</button>
   </div>
 </div>
+<div class="sh" id="prsh" hidden>
+  <div class="sb" role="dialog" aria-label="Edit profile">
+    <div class="grab"></div>
+    <div class="ehd"><button class="ecv pav" id="prAv" type="button" data-ta="changePhoto" aria-label="Change photo"><span class="av" id="prAvI"></span><i class="pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></i></button>
+      <div class="eft"><input id="prN" class="etx" type="text" maxlength="40" autocomplete="off" spellcheck="false" data-tp="profName" placeholder="Your name"><p class="meta" id="prS"></p></div></div>
+    <label class="eds"><span data-t="bioL">About you</span><textarea id="prB" rows="3" maxlength="160" data-tp="bioPh" placeholder="A line about you and your reading"></textarea></label>
+    <div class="lnks"><button class="lnk" id="prRm" hidden data-t="removePhoto">Remove photo</button></div>
+    <button class="pri" id="prDone" data-t="doneBtn">Done</button>
+  </div>
+</div>
+<input type="file" id="prF" accept="image/*" hidden>
 <div class="sh" id="psh" hidden>
   <div class="sb" role="dialog">
     <div class="grab"></div>
@@ -609,7 +656,7 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.22.1';
+const VERSION='1.23.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -622,7 +669,7 @@ const L10N={
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',bgT:'Background',fluid:'Fluid',solidT:'Solid',autoC:'From books',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
-  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',pStats:'Stats',pGoals:'Goals',pFeed:'Feed',pBadges:'Badges',pNotes:'Notes',editProf:'Edit profile',profName:'Your name',goalSoon:'Coming soon: monthly goals and reading streaks.',fAdded:'Added',fDone:'Finished',feedEmpty:'Nothing here yet.',bFirst:'First book',b5:'5 books',b10:'10 books',b1k:'1,000 pages',b5k:'5,000 pages',bGoal:'Goal reached',bNote:'First note',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
+  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',pMe:'Profile',bioL:'About you',bioPh:'A line about you and your reading',removePhoto:'Remove photo',changePhoto:'Change photo',joined:d=>'Joined '+d,pStats:'Stats',pGoals:'Goals',pFeed:'Feed',pBadges:'Badges',pNotes:'Notes',editProf:'Edit profile',profName:'Your name',goalSoon:'Coming soon: monthly goals and reading streaks.',fAdded:'Added',fDone:'Finished',feedEmpty:'Nothing here yet.',bFirst:'First book',b5:'5 books',b10:'10 books',b1k:'1,000 pages',b5k:'5,000 pages',bGoal:'Goal reached',bNote:'First note',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books',
   notesH:'Notes',kNote:'Note',kThought:'Thought',kQuote:'Quote',notePh:'Write a note or a thought…',quotePh:'Type or paste the passage…',pageL:'Page',pageS:p=>'p. '+p,addNote:'Add note',photoQuote:'Quote from photo',
   noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Highlight the passage',ocrHint:'Press and drag over the lines you want to quote.',useQuote:'Use as quote',tipH:'Before you shoot',tipTx:'Photograph only that page, straight on and without glare or reflections. Flat, well-lit pages read best.',tipGo:'Take the photo',tipNever:"Don't show again",ocrSel:n=>`${n} word${n>1?'s':''} highlighted`,retake:'Retake',
@@ -638,7 +685,7 @@ const L10N={
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',bgT:'Arka plan',fluid:'Akışkan',solidT:'Düz',autoC:'Kitaplardan',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
-  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',pStats:'İstatistik',pGoals:'Hedefler',pFeed:'Akış',pBadges:'Rozetler',pNotes:'Not',editProf:'Profili düzenle',profName:'Adın',goalSoon:'Yakında: aylık hedefler ve okuma serisi.',fAdded:'Rafa ekledin',fDone:'Bitirdin',feedEmpty:'Henüz bir şey yok.',bFirst:'İlk kitap',b5:'5 kitap',b10:'10 kitap',b1k:'1.000 sayfa',b5k:'5.000 sayfa',bGoal:'Hedef tamam',bNote:'İlk not',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
+  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',pMe:'Profil',bioL:'Hakkında',bioPh:'Kendinden ve okumalarından bir satır',removePhoto:'Fotoğrafı kaldır',changePhoto:'Fotoğrafı değiştir',joined:d=>'Katılım: '+d,pStats:'İstatistik',pGoals:'Hedefler',pFeed:'Akış',pBadges:'Rozetler',pNotes:'Not',editProf:'Profili düzenle',profName:'Adın',goalSoon:'Yakında: aylık hedefler ve okuma serisi.',fAdded:'Rafa ekledin',fDone:'Bitirdin',feedEmpty:'Henüz bir şey yok.',bFirst:'İlk kitap',b5:'5 kitap',b10:'10 kitap',b1k:'1.000 sayfa',b5k:'5.000 sayfa',bGoal:'Hedef tamam',bNote:'İlk not',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster',
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
   noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı işaretle',ocrHint:'Basılı tut ve alıntılamak istediğin satırların üzerinden geç.',useQuote:'Alıntı olarak kullan',tipH:'Çekmeden önce',tipTx:'Sadece o sayfayı, karşıdan düz ve yansımasız çek. Düz duran, iyi aydınlanmış sayfa en iyi okunur.',tipGo:'Fotoğraf çek',tipNever:'Bir daha gösterme',ocrSel:n=>`${n} kelime işaretlendi`,retake:'Yeniden çek',
@@ -807,8 +854,8 @@ function showInfo(){
 $('#edit').onclick=()=>openSheet();
 $('#plus').onclick=()=>{if(BM){const x=$(BM.R[2]);if(x&&!x.disabled)x.click();return}if(PAGE==='prof')editProf();else openAdd('')};
 let pnLock=0;const pnCur=x=>document.querySelectorAll('#pnav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.sec===x));
-document.querySelectorAll('#pnav button').forEach(b=>b.onclick=()=>{const P=$('#prof'),el=$('#ps-'+b.dataset.sec);pnLock=Date.now();pnCur(b.dataset.sec);if(el)P.scrollTo({top:Math.max(0,el.offsetTop-90),behavior:'smooth'})});
-$('#prof').addEventListener('scroll',()=>{if(Date.now()-pnLock<900)return;const P=$('#prof');let cur='stats';for(const x of ['stats','goals','feed','badges']){const el=$('#ps-'+x);if(el&&el.offsetTop-140<=P.scrollTop)cur=x}pnCur(cur)},{passive:true});
+document.querySelectorAll('#pnav button').forEach(b=>b.onclick=()=>pqSet(b.dataset.sec));
+$('#prof').addEventListener('click',e=>{if(e.target.closest('button'))return;const c=e.target.closest('.pq');if(!c)return;if(!c.classList.contains('on')||!PQ)pqSet(c.dataset.q);else if(e.target.closest('.qf .qh'))pqSet('')});
 $('#flt').onclick=()=>{FL=null;saveSH();shape='';render(activeId)};
 
 /* ---------- book data: Open Library + Google Books (free, no key) ---------- */
@@ -886,7 +933,7 @@ let resTap=0;res.addEventListener('pointerdown',()=>resTap=Date.now());res.addEv
 function exitSrch(){document.body.classList.remove('srch');res.hidden=true;window.scrollTo(0,0)}
 q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===q||Date.now()-resTap<700)return;exitSrch()},150));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sp,#res'))res.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#csh').hidden)closeCsh();else if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!$('#prof').hidden)goPage('main');else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#csh').hidden)closeCsh();else if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#prsh').hidden)$('#prsh').hidden=true;else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!$('#prof').hidden)goPage('main');else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
 q.addEventListener('input',()=>{setIcon();const term=q.value.trim();if(!term){dd('');return}shelfSearch(term)});
 /* the search bar looks through the books already on your shelf */
 function thumbHTML(b){const c=okCol(b.color)?b.color:hue(b.title);return `<span class="sw sh2" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}">${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" onerror="this.remove()">`:esc(String(b.title).trim()[0]||'')}</span>`}
@@ -1291,10 +1338,13 @@ function renderLib(){
 function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';render(bookId||null)}
 /* pages, in swipe order (the loop wraps): shelf · single book · profile */
 const PAGES=['dash','lib','main','prof'];let PAGE='main';
+let PQ='';
+function pqSet(x){PQ=PQ===x?'':x;pqApply()}
+function pqApply(){const G=$('#pqg');if(G){G.classList.toggle('ex',!!PQ);G.querySelectorAll('.pq').forEach(c=>{const on=c.dataset.q===PQ;c.classList.toggle('on',on);c.querySelector('.qc').inert=on;c.querySelector('.qf').inert=!on})}pnCur(PQ)}
 const pgEl=n=>n==='main'?$('.app'):$('#'+n);
 /* anim: fade the page in (tab tap, logo). A swipe brings the page in by itself, so no fade then,
    and the page that the finger already pulled in is left as it is (no re-render, no restarted fade). */
-function pgShow(n,anim){if(n==='main')return;closeDD();q.blur();if(n==='lib')FACE={};const P=$('#'+n);P.hidden=false;P.scrollTop=0;if(n==='lib')renderLib();else if(n==='dash')renderDash();else renderProf();
+function pgShow(n,anim){if(n==='main')return;closeDD();q.blur();if(n==='lib')FACE={};const P=$('#'+n);P.hidden=false;P.scrollTop=0;if(n==='lib')renderLib();else if(n==='dash')renderDash();else{PQ='';renderProf()}
   if(anim){P.classList.remove('ain');void P.offsetWidth;P.classList.add('ain');P.addEventListener('animationend',()=>P.classList.remove('ain'),{once:true})}}
 function goPage(n,shown){if(n!=='main'&&!books.length)return;if(PAGE==='lib'&&n!=='lib')dEnd(true);
   if(!shown&&n!==PAGE)pgShow(n,true);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;if(n!=='dash')$('#dash').hidden=true;if(n==='dash'&&PAGE!=='dash')DPREV=PAGE;PAGE=n;pgDots()}
@@ -1311,14 +1361,43 @@ function renderProf(){const all=stat(books),cy=new Date().getFullYear(),dn=books
   ev.sort((a,b)=>b.at-a.at);
   const feed=ev.slice(0,12).map(e=>`<div class="pfe"><span>${esc(e.tx)}</span><b>${esc(e.b.title)}</b><small>${esc(fmt(e.at))}</small></div>`).join('')||`<p class="lsub">${esc(t('feedEmpty'))}</p>`;
   const bd=[['bFirst',dn.length>=1],['b5',dn.length>=5],['b10',dn.length>=10],['b1k',pg>=1000],['b5k',pg>=5000],['bGoal',goal>0&&yr>=goal],['bNote',nAll>=1]];
-  $('#prof').innerHTML=`<h2>${esc(name||t('tabProf'))}</h2>
-  <h3 class="dsh" id="ps-stats">${esc(t('pStats'))}</h3><div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(pg.toLocaleString(loc),t('readPagesL'))+c(all.pct+'%',t('pShelf'))+c(nAll,t('pNotes'))}</div>
-  <h3 class="dsh" id="ps-goals">${esc(t('pGoals'))}</h3><div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${goal?yr+' / '+goal:yr}</b></div>${goal?bar(yr/goal*100):''}<button type="button" class="pgl" id="pGoal">${esc(goal?t('goalN',goal):t('setGoal'))}</button></div><p class="lsub pgs">${esc(t('goalSoon'))}</p>
-  <h3 class="dsh" id="ps-feed">${esc(t('pFeed'))}</h3><div class="pfd">${feed}</div>
-  <h3 class="dsh" id="ps-badges">${esc(t('pBadges'))}</h3><div class="pbd">${bd.map(([k,on])=>`<div class="${on?'on':''}"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14l-1.6 6.5L12 18l4.8 2.5-1.6-6.5"/></svg><span>${esc(t(k))}</span></div>`).join('')}</div>`;
+  const P=profGet(),earned=bd.filter(x=>x[1]).length,since=books.reduce((a,b)=>b.added&&b.added<a?b.added:a,Date.now()),
+    BS='<svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.8 14l-1.6 6.5L12 18l4.8 2.5-1.6-6.5"/></svg>',
+    ic=k=>$('#pnav [data-sec='+k+'] svg').outerHTML,hd=(k,l)=>`<h3 class="qh"><span>${esc(t(l))}</span>${ic(k)}</h3>`,
+    fh=(l)=>`<h3 class="qh" role="button"><span>${esc(t(l))}</span><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></h3>`,
+    nm=esc(name||t('tabProf')),bio=esc(P.bio||''),feedS=ev.slice(0,5).map(e=>`<div><b>${esc(e.b.title)}</b><span>${esc(e.tx)} · ${esc(fmt(e.at))}</span></div>`).join('')||`<span class="lsub" style="margin:0">${esc(t('feedEmpty'))}</span>`;
+  const feedF=ev.slice(0,40).map(e=>`<div class="pfe"><span>${esc(e.tx)}</span><b>${esc(e.b.title)}</b><small>${esc(fmt(e.at))}</small></div>`).join('')||`<p class="lsub" style="margin:0">${esc(t('feedEmpty'))}</p>`;
+  $('#prof').innerHTML=`<div class="pqg" id="pqg">
+  <section class="pq" data-q="me"><div class="qc qme">${avH(58)}<b>${nm}</b>${bio?`<p>${bio}</p>`:''}<small>${esc(t('joined',fmt(since)))}</small></div>
+    <div class="qf qfme">${fh('pMe')}${avH(116)}<b>${nm}</b>${bio?`<p>${bio}</p>`:''}<small>${esc(t('joined',fmt(since)))}</small><button type="button" class="pgl" id="pEd">${esc(t('editProf'))}</button><div class="pst">${c(books.length,t('pBooks'))+c(dn.length,t('done'))+c(nAll,t('pNotes'))}</div></div></section>
+  <section class="pq" data-q="stats"><div class="qc">${hd('stats','pStats')}<div class="qst">${c(books.length,t('pBooks'))+c(dn.length,t('done'))+c(pg.toLocaleString(loc),t('readPagesL'))}</div>${goal?`<div class="qst" style="margin-top:auto"><span>${esc(t('pYear',cy))} · ${yr} / ${goal}</span>${bar(yr/goal*100)}</div>`:''}</div>
+    <div class="qf">${fh('pStats')}<div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(pg.toLocaleString(loc),t('readPagesL'))+c(all.pct+'%',t('pShelf'))+c(nAll,t('pNotes'))}</div>
+    <h3 class="dsh" style="margin:0 0 8px">${esc(t('pGoals'))}</h3><div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${goal?yr+' / '+goal:yr}</b></div>${goal?bar(yr/goal*100):''}<button type="button" class="pgl" id="pGoal">${esc(goal?t('goalN',goal):t('setGoal'))}</button></div><p class="lsub pgs">${esc(t('goalSoon'))}</p></div></section>
+  <section class="pq" data-q="feed"><div class="qc">${hd('feed','pFeed')}<div class="qfd">${feedS}</div></div><div class="qf">${fh('pFeed')}<div class="pfd">${feedF}</div></div></section>
+  <section class="pq" data-q="badges"><div class="qc">${hd('badges','pBadges')}<div class="qbn">${earned}<small> / ${bd.length}</small></div><div class="qbi">${bd.slice().sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,on])=>`<i class="${on?'on':''}">${BS}</i>`).join('')}</div></div>
+    <div class="qf">${fh('pBadges')}<div class="pbd">${bd.map(([k,on])=>`<div class="${on?'on':''}">${BS}<span>${esc(t(k))}</span></div>`).join('')}</div></div></section></div>`;
   $('#pGoal').onclick=async()=>{const n=await ask(t('goalTitle',cy),'','number',SH.goal[cy]||'');if(n===null)return;const v=Math.max(0,Math.min(999,parseInt(n,10)||0));if(v)SH.goal[cy]=v;else delete SH.goal[cy];saveSH();renderProf()};
-  document.querySelectorAll('#pnav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.sec==='stats'))}
-async function editProf(){let cur='';try{cur=localStorage.getItem('shelf-name')||''}catch(e){}const n=await ask(t('profName'),'','text',cur);if(n===null)return;try{localStorage.setItem('shelf-name',n.slice(0,40))}catch(e){}renderProf()}
+  $('#pEd').onclick=()=>editProf();
+  const G=$('#pqg');G.classList.add('nt');pqApply();void G.offsetWidth;G.classList.remove('nt')}
+/* profile: name (shelf-name, as before) + photo and a line about you (bookorbis-prof), kept on this phone */
+function profGet(){try{const j=JSON.parse(localStorage.getItem('bookorbis-prof')||'{}');return{bio:typeof j.bio==='string'?j.bio.slice(0,160):'',photo:typeof j.photo==='string'&&/^data:image\//.test(j.photo)?j.photo:''}}catch(e){return{bio:'',photo:''}}}
+function profPut(p){try{localStorage.setItem('bookorbis-prof',JSON.stringify(p));return true}catch(e){toast(t('photoErr'));return false}}
+function avH(sz){const P=profGet();let n='';try{n=localStorage.getItem('shelf-name')||''}catch(e){}
+  return `<span class="av" style="--s:${sz}px">${P.photo?`<img src="${P.photo}" alt="">`:esc((n.trim()[0]||'·').toLocaleUpperCase(LANG==='tr'?'tr':'en'))}</span>`}
+function paintPrsh(){let n='';try{n=localStorage.getItem('shelf-name')||''}catch(e){}const P=profGet(),I=$('#prN');if(document.activeElement!==I)I.value=n;if(document.activeElement!==$('#prB'))$('#prB').value=P.bio;
+  $('#prAvI').outerHTML=avH(78).replace('class="av"','class="av" id="prAvI"');$('#prRm').hidden=!P.photo;$('#prS').textContent=t('joined',fmt(books.reduce((a,b)=>b.added&&b.added<a?b.added:a,Date.now())))}
+function editProf(){paintPrsh();$('#prsh').hidden=false}
+$('#prN').addEventListener('input',e=>{try{localStorage.setItem('shelf-name',e.target.value.slice(0,40))}catch(x){}renderProf();$('#prAvI').outerHTML=avH(78).replace('class="av"','class="av" id="prAvI"')});
+$('#prN').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#prB').addEventListener('input',e=>{const P=profGet();P.bio=e.target.value.slice(0,160);profPut(P);renderProf()});
+$('#prAv').onclick=()=>$('#prF').click();
+$('#prRm').onclick=()=>{const P=profGet();P.photo='';profPut(P);paintPrsh();renderProf()};
+$('#prDone').onclick=()=>{$('#prsh').hidden=true};
+$('#prsh').addEventListener('click',e=>{if(e.target===$('#prsh'))$('#prsh').hidden=true});
+$('#prF').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const img=await createImageBitmap(f),m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=Math.min(360,m);
+    const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,c.width,c.height);
+    const P=profGet();P.photo=c.toDataURL('image/jpeg',.85);if(profPut(P)){paintPrsh();renderProf()}}catch(err){toast(t('photoErr'))}});
 function renderDash(){const all=stat(books),cy=new Date().getFullYear(),dn=books.filter(b=>b.status==='done'),rd=books.filter(b=>b.status==='reading'),
   yr=dn.filter(b=>b.finished&&new Date(b.finished).getFullYear()===cy).length,goal=+SH.goal[cy]||0,
   pg=Math.round(books.reduce((a,b)=>a+(b.status==='done'?(b.pages||0):b.status==='reading'?(b.pages||0)*(b.progress||0)/100:0),0));
@@ -1406,7 +1485,7 @@ const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
    which slides in from the side the finger comes from. Over the cover track or a shelf row the swipe
    only takes over once that row can't scroll further that way. The page follows the finger and snaps. */
 const PG={s:null};
-const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
+const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&$('#prsh').hidden&&!document.body.classList.contains('srch');
 function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
   [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
 function pgClear(){document.body.classList.remove('swp','swm');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
@@ -1425,9 +1504,13 @@ function pgEnd(){const s=PG.s;PG.s=null;if(!s||!s.go)return;const W=innerWidth,d
   pgSet(done?s.dir*W:0,true,s);
   setTimeout(()=>{pgClear();goPage(done?s.to:s.from,true)},330)}
 document.addEventListener('touchend',pgEnd);document.addEventListener('touchcancel',pgEnd);
+/* the pencil on Profile: the + flips into it when Profile comes in; once it has landed, the front face takes over the
+   pencil with no visible change (flat), so a sheet opened from Profile morphs pencil -> Done without flipping back */
+function plusFlat(on){const P=$('#plus');clearTimeout(plusFlat.t);if(P.classList.contains('flat')===on){if(!on&&PAGE==='prof')plusFlat.t=setTimeout(()=>{if(PAGE==='prof'&&!BM)plusFlat(true)},600);return}
+  P.style.transition='flex .5s cubic-bezier(.2,.8,.2,1)';P.classList.toggle('flat',on);if(!BM)face($('#plf'),on?BI.pen:BI.plus,true);void P.offsetWidth;P.style.transition=''}
 function pgDots(){document.querySelectorAll('#ptabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.pg===PAGE));
   document.querySelectorAll('#ptabs [aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
-  document.body.classList.toggle('on-lib',PAGE==='lib');{const was=document.body.classList.contains('on-prof');document.body.classList.toggle('on-prof',PAGE==='prof');if(was&&PAGE!=='prof'){const sp=$('#sp');sp.classList.remove('set');clearTimeout(pgDots.t);pgDots.t=setTimeout(()=>sp.classList.add('set'),440)}}document.body.classList.toggle('on-dash',PAGE==='dash')}
+  document.body.classList.toggle('on-lib',PAGE==='lib');{const was=document.body.classList.contains('on-prof');if(PAGE!=='prof'||!was)plusFlat(false);document.body.classList.toggle('on-prof',PAGE==='prof');if(was&&PAGE!=='prof'){const sp=$('#sp');sp.classList.remove('set');clearTimeout(pgDots.t);pgDots.t=setTimeout(()=>sp.classList.add('set'),440)}}document.body.classList.toggle('on-dash',PAGE==='dash')}
 $('#brand').onclick=()=>{if(quiet())goPage('dash')};
 document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{if(quiet())goPage(b.dataset.pg)});
 /* tabs sit at the screen's centre, or just right of the wordmark on phones too narrow for that */
@@ -1480,7 +1563,9 @@ $('#nPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 let BM=null;
 const BI={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',cam:'<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg>',
-  re:'<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.7h3.7"/></svg>'};
+  re:'<svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.7h3.7"/></svg>',pen:'<svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>'};
+$('#plf').children[0]._h=BI.plus;
+const restFace=()=>PAGE==='prof'&&$('#plus').classList.contains('flat')?BI.pen:BI.plus;
 function barCfg(){const on=s=>!$(s).hidden,D=(k,b)=>({m:'one',R:[BI.ok,t(k),b]});
   if(on('#ocr'))return{m:'pair',rg:1.4,L:[BI.re,t('retake'),'#oRe'],R:[BI.ok,t('useQuote'),'#oGo']};
   if(on('#tsh'))return{m:'one',R:[BI.cam,t('tipGo'),'#tipGo']};
@@ -1488,20 +1573,23 @@ function barCfg(){const on=s=>!$(s).hidden,D=(k,b)=>({m:'one',R:[BI.ok,t(k),b]})
   if(on('#csh'))return D('doneBtn','#cshDone');
   if(on('#cvs'))return D('useCover','#cvUse');
   if(on('#gsh'))return D('doneBtn','#gDone');
+  if(on('#prsh'))return D('doneBtn','#prDone');
   if(on('#menu'))return D('doneBtn','#menuDone');
   if(!sheet.hidden)return D('doneBtn','#done');
   if(on('#nts'))return composing()?{m:'cx',L:[BI.x,'','#nCam'],R:[BI.ok,t('save'),'#nAdd']}:{m:'pair',L:[BI.cam,t('photoQuote'),'#nCam'],R:[BI.plus,t('addNote'),'#nAdd']};
   return null}
-function face(el,h){const[a,b]=el.children,cur=a.classList.contains('on')?a:b.classList.contains('on')?b:null;if(cur?cur.innerHTML===h:!h)return;
-  const nx=cur===a?b:a;if(cur){cur.classList.remove('on');cur.classList.add('out')}
-  if(h){nx.style.transition='none';nx.classList.remove('on','out');nx.innerHTML=h;void nx.offsetWidth;nx.style.transition='';nx.classList.add('on')}}
+function face(el,h,inst){const[a,b]=el.children,cur=a.classList.contains('on')?a:b.classList.contains('on')?b:null;if(cur?cur._h===h:!h)return;
+  const nx=cur===a?b:a;if(inst){a.style.transition=b.style.transition='none'}
+  if(cur){cur.classList.remove('on');cur.classList.add('out')}
+  if(h){nx.style.transition='none';nx.classList.remove('on','out');nx.innerHTML=h;nx._h=h;nx.classList.toggle('pn',h===BI.pen);void nx.offsetWidth;if(!inst)nx.style.transition='';nx.classList.add('on')}
+  if(inst){void el.offsetWidth;a.style.transition=b.style.transition=''}}
 const lab=(x,full)=>x[0]+(x[1]?`<span>${esc(x[1])}</span>`:'');
 function syncBar(){const c=barCfg(),B=document.body,P=$('#plus'),S=$('#sp');BM=c;
   if(c){if(!B.dataset.bm){closeDD();if(B.classList.contains('srch'))exitSrch();if(document.activeElement===q)q.blur()}
     B.dataset.bm=c.m;$('#bot').style.setProperty('--rg',c.rg||1);face($('#spf'),c.L?lab(c.L):'');face($('#plf'),lab(c.R));
     B.classList.toggle('bdis',!!$(c.R[2]).disabled);P.setAttribute('aria-label',c.R[1]);
     if(c.L){S.setAttribute('role','button');S.setAttribute('aria-label',c.L[1]||t('cancel'))}else{S.removeAttribute('role');S.removeAttribute('aria-label')}}
-  else{delete B.dataset.bm;B.classList.remove('bdis');face($('#spf'),'');face($('#plf'),BI.plus);P.setAttribute('aria-label',t('addBook'));S.removeAttribute('role');S.removeAttribute('aria-label')}
+  else{delete B.dataset.bm;B.classList.remove('bdis');face($('#spf'),'');face($('#plf'),restFace());P.setAttribute('aria-label',t('addBook'));S.removeAttribute('role');S.removeAttribute('aria-label')}
   const ae=document.activeElement;if(ae&&ae.matches('input,textarea')&&!ae.offsetParent)ae.blur()}
 $('#sp').addEventListener('click',e=>{if(!BM||!BM.L)return;e.preventDefault();e.stopPropagation();$(BM.L[2]).click()},true);
 /* keep the keyboard (and so the bar) where it is until the tap lands */
@@ -1514,7 +1602,7 @@ function softHide(el,ms,start,end){let tm=0,cl=false;
       cl=true;el.classList.add('out');start&&start();tm=setTimeout(()=>{cl=false;el.classList.remove('out');HID.set.call(el,true);end&&end();syncBar()},ms)}
     else{if(cl){clearTimeout(tm);cl=false;el.classList.remove('out')}HID.set.call(el,false)}
     syncBar()}})}
-['#sheet','#csh','#menu','#gsh','#psh','#tsh'].forEach(s=>softHide($(s),260));
+['#sheet','#csh','#menu','#gsh','#psh','#tsh','#prsh'].forEach(s=>softHide($(s),260));
 ['#nts','#cvs'].forEach(s=>softHide($(s),250));
 softHide($('#ocr'),0);
 {const A=$('#adp');softHide(A,560,()=>{const I=$('#aq');clearTimeout(A._m);A.querySelector('.p1').textContent=I.value||I.placeholder;A.querySelector('.p2').textContent=t('searchShelf');A.classList.remove('flip','morph');void A.offsetWidth;A.classList.add('morph')},()=>A.classList.remove('morph'))}
