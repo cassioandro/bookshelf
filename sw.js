@@ -1,5 +1,5 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v41';
+const V = 'bookshelf-v42';
 const OCR = 'bookshelf-ocr';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';

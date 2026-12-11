@@ -355,6 +355,7 @@ body.srch .stage{visibility:hidden}
 .ncam{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:var(--ink)}
 .nadd{background:#fff;color:#111;font-weight:600}.nadd svg{stroke-width:2.4}
 .nsh{z-index:62}
+.tip{display:flex;gap:16px;align-items:center}.tip svg{flex:none;width:52px;height:52px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}.tip p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--mute)}.tip h3{font-size:24px}
 .ntx{width:100%;min-height:150px;max-height:44vh;font:300 17px/1.5 'Inter Tight',sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:14px;padding:12px 14px;outline:none;resize:none}
 .ntx.q{font:italic 400 19px/1.45 Newsreader,Georgia,serif}
 .ntx:focus,.npg input:focus{box-shadow:inset 0 0 0 1.5px var(--faint)}
@@ -500,6 +501,15 @@ body.srch .stage{visibility:hidden}
   <p class="omsg" id="oMsg"></p>
   <div class="obt"><button class="ncam" id="oRe" type="button" data-t="retake">Retake</button><button class="pri" id="oGo" type="button" data-t="useQuote" disabled>Use as quote</button></div>
 </div>
+<div class="sh nsh" id="tsh" hidden>
+  <div class="sb" role="dialog" aria-labelledby="tipH">
+    <div class="grab"></div>
+    <div class="tip"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="2"/><path d="M17 15h14M17 20h14M17 25h14M17 30h9"/><path d="M3 11V3h8M37 3h8v8M45 37v8h-8M11 45H3v-8"/></svg>
+      <div><h3 id="tipH" data-t="tipH">Before you shoot</h3><p data-t="tipTx">Shoot only that page, straight on and without glare.</p></div></div>
+    <button class="pri" id="tipGo" type="button" data-t="tipGo">Take the photo</button>
+    <button class="lnk" id="tipNo" type="button" data-t="tipNever" style="text-align:center">Don't show again</button>
+  </div>
+</div>
 <input type="file" id="nfile" accept="image/*" hidden>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="bkfile" accept="application/json,.json,text/plain" hidden>
@@ -507,7 +517,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.18.0';
+const VERSION='1.18.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -523,7 +533,7 @@ const L10N={
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books',
   notesH:'Notes',kNote:'Note',kThought:'Thought',kQuote:'Quote',notePh:'Write a note or a thought…',quotePh:'Type or paste the passage…',pageL:'Page',pageS:p=>'p. '+p,addNote:'Add note',photoQuote:'Quote from photo',
-  noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Highlight the passage',ocrHint:'Press and drag over the lines you want to quote.',useQuote:'Use as quote',ocrSel:n=>`${n} word${n>1?'s':''} highlighted`,retake:'Retake',
+  noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Highlight the passage',ocrHint:'Press and drag over the lines you want to quote.',useQuote:'Use as quote',tipH:'Before you shoot',tipTx:'Photograph only that page, straight on and without glare or reflections. Flat, well-lit pages read best.',tipGo:'Take the photo',tipNever:"Don't show again",ocrSel:n=>`${n} word${n>1?'s':''} highlighted`,retake:'Retake',
   ocrLoad:'Getting the text reader ready (first time only, about 5 MB)…',ocrRun:p=>`Reading the text… ${p}%`,ocrNone:'No text found in this photo. Try a closer, sharper one.',ocrErr:'The text reader could not load. Check the connection and try again.',ocrCheck:'Check the text, then save.',notesAdded:n=>`Added ${n} note${n>1?'s':''}.`},
  tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',ready:'Başlamaya hazır',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
@@ -539,7 +549,7 @@ const L10N={
   setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster',
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
-  noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı işaretle',ocrHint:'Basılı tut ve alıntılamak istediğin satırların üzerinden geç.',useQuote:'Alıntı olarak kullan',ocrSel:n=>`${n} kelime işaretlendi`,retake:'Yeniden çek',
+  noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı işaretle',ocrHint:'Basılı tut ve alıntılamak istediğin satırların üzerinden geç.',useQuote:'Alıntı olarak kullan',tipH:'Çekmeden önce',tipTx:'Sadece o sayfayı, karşıdan düz ve yansımasız çek. Düz duran, iyi aydınlanmış sayfa en iyi okunur.',tipGo:'Fotoğraf çek',tipNever:'Bir daha gösterme',ocrSel:n=>`${n} kelime işaretlendi`,retake:'Yeniden çek',
   ocrLoad:'Metin okuyucu hazırlanıyor (yalnızca ilk sefer, yaklaşık 5 MB)…',ocrRun:p=>`Metin okunuyor… %${p}`,ocrNone:'Bu fotoğrafta metin bulunamadı. Daha yakından, net bir fotoğraf dene.',ocrErr:'Metin okuyucu yüklenemedi. Bağlantını kontrol edip tekrar dene.',ocrCheck:'Metni kontrol et, sonra kaydet.',notesAdded:n=>`${n} not eklendi.`}};
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
@@ -1272,7 +1282,7 @@ const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
    which slides in from the side the finger comes from. Over the cover track or a shelf row the swipe
    only takes over once that row can't scroll further that way. The page follows the finger and snaps. */
 const PG={s:null};
-const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#nts').hidden&&$('#nsh').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
+const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#nsh').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
 function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
   [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
 function pgClear(){document.body.classList.remove('swp','swm');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
@@ -1405,7 +1415,12 @@ async function readPage(){const run=++oRun;oBusy=true;oW=[];oL=[];oSel=null;pain
   catch(e){stop(t('ocrNone'))}}
 function openOcr(c){oImg=c;$('#ocr').hidden=false;$('#oCv').width=0;$('#oLp').hidden=true;requestAnimationFrame(()=>{layoutOcr();readPage()})}
 function closeOcr(){oRun++;oBusy=false;$('#ocr').hidden=true;$('#ocr').classList.remove('busy');oImg=null;oW=[];oL=[];oSel=null;$('#oHl').innerHTML='';$('#oLp').hidden=true;const C=$('#oCv');C.width=C.height=0}
-$('#nCam').onclick=()=>$('#nfile').click();
+/* a short tip before the camera, until the user turns it off */
+const TIPK='bookorbis-phototip-off';
+$('#nCam').onclick=()=>{let off=false;try{off=localStorage.getItem(TIPK)==='1'}catch(e){}if(off)$('#nfile').click();else $('#tsh').hidden=false};
+$('#tipGo').onclick=()=>{$('#tsh').hidden=true;$('#nfile').click()};
+$('#tipNo').onclick=()=>{try{localStorage.setItem(TIPK,'1')}catch(e){}$('#tsh').hidden=true;$('#nfile').click()};
+$('#tsh').addEventListener('click',e=>{if(e.target===$('#tsh'))$('#tsh').hidden=true});
 $('#oRe').onclick=()=>{closeOcr();$('#nfile').click()};
 $('#oX').onclick=closeOcr;
 $('#nfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!nid)return;try{openOcr(await loadImg(f))}catch(x){toast(t('photoErr'))}});
