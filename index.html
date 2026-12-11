@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .rb i{position:absolute;inset:0;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--rl) var(--p),transparent var(--p)),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rl) 75%,transparent) 0 1.5px,transparent 1.5px 5px);box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .rb span{position:absolute;top:10px;left:clamp(14px,var(--p),calc(100% - 14px));transform:translateX(-50%);font:600 11px/1 'Inter Tight',sans-serif;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
 .card.on .rb span{opacity:1}
-.swap{color:rgba(255,255,255,.62)!important}.swap svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.swap{color:rgba(255,255,255,.72)!important;width:66px!important;height:66px!important}.swap svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));width:42px;height:42px;fill:currentColor;stroke:none}
 .cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34vh)}
 .cvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 16px 0 24px}
 .cvh h3{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
@@ -225,10 +225,10 @@ button.pill{cursor:pointer}
 .sb h3{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
 .ehd{display:flex;gap:14px;align-items:flex-start}
 .ecv{flex:none;width:78px;display:grid;gap:6px;justify-items:center;color:var(--mute);font-size:11px;text-align:center}
-.ecv{position:relative}.ecv img{width:78px;height:117px;object-fit:cover;border-radius:4px;background:var(--c,rgba(255,255,255,.1));box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.ecv .pen{position:absolute;left:50%;top:58.5px;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.5);color:#111;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ecv .pen svg{width:20px;height:20px}
-.ecv .pen svg,.cbt svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ecv{position:relative;padding:0;border:0;background:none}.ecv img{width:78px;height:117px;object-fit:cover;border-radius:4px;background:var(--c,rgba(255,255,255,.1));box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ecv .pen{position:absolute;left:50%;top:58.5px;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center;color:rgba(255,255,255,.72)}
+.cbt svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ecv .pen svg{width:36px;height:36px;fill:currentColor;stroke:none;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5))}
 .csh{z-index:61}.chd{display:flex;gap:14px;align-items:center}.chd img{width:64px;height:96px;object-fit:cover;border-radius:4px;background:var(--c,rgba(255,255,255,.1));flex:none}
 .cbtns{display:grid;gap:8px}.cbt{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--ink);font-size:16px;text-align:left}
 .cbt svg{width:20px;height:20px}.cbt.dng{color:#ff8a7a}
@@ -236,9 +236,9 @@ button.pill{cursor:pointer}
 .etx{width:100%;font:300 24px/1.15 'Inter Tight',sans-serif;letter-spacing:-.01em;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:8px 12px;outline:none}
 .etx.eau{font-size:16px;color:var(--mute)}
 .eds{position:relative;display:grid;gap:6px;font-size:13px;color:var(--mute)}
-.dclr{position:absolute;right:6px;top:24px;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:var(--ink)}
-.dclr svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}.dclr[hidden]{display:none}
-.eds textarea{padding-right:40px!important}
+.dclr{position:absolute;right:4px;top:28px;z-index:1;width:32px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center}
+.dclr svg{width:18px;height:18px}.dclr svg circle{fill:rgba(255,255,255,.38)}.dclr svg path{stroke:#1c1c1e;stroke-width:2.2;fill:none;stroke-linecap:round}.dclr[hidden]{display:none}
+.eds textarea{padding-right:36px!important}
 .eds textarea{width:100%;font:300 15px/1.45 'Inter Tight',sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:10px 12px 0;outline:none;resize:none;height:calc(3 * 1.45em + 10px);overflow:hidden;transition:height .2s;-webkit-mask-image:linear-gradient(#000 calc(100% - 1.2em),rgba(0,0,0,.35));mask-image:linear-gradient(#000 calc(100% - 1.2em),rgba(0,0,0,.35))}
 .eds textarea:focus{box-shadow:inset 0 0 0 1.5px var(--faint);overflow:auto;padding-bottom:10px;-webkit-mask-image:none;mask-image:none}.etx:focus{box-shadow:inset 0 0 0 1.5px var(--faint)}
 .meta{color:var(--mute);font-size:15px;margin:4px 0 0}
@@ -333,9 +333,9 @@ body.srch .stage{visibility:hidden}
 <div class="sh" id="sheet" hidden>
   <div class="sb" role="dialog" aria-label="Edit reading">
     <div class="grab"></div>
-    <div class="ehd"><button class="ecv" id="eCv" type="button" data-ta="editCover" aria-label="Edit cover"><img id="eCvI" alt=""><i class="pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></i></button>
+    <div class="ehd"><button class="ecv" id="eCv" type="button" data-ta="editCover" aria-label="Edit cover"><img id="eCvI" alt=""><i class="pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></i></button>
       <div class="eft"><input id="eT" class="etx" type="text" autocomplete="off" spellcheck="false" data-tp="titleL" placeholder="Title"><input id="eA" class="etx eau" type="text" autocomplete="off" spellcheck="false" data-tp="authorL" placeholder="Author"><p class="meta" id="eY"></p></div></div>
-    <label class="eds"><span data-t="descL">Description</span><button class="dclr" id="eDx" type="button" data-ta="clearDesc" aria-label="Clear description"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button><textarea id="eD" rows="3" data-tp="descPh" placeholder="No description yet"></textarea></label>
+    <label class="eds"><span data-t="descL">Description</span><button class="dclr" id="eDx" type="button" data-ta="clearDesc" aria-label="Clear description"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"/></svg></button><textarea id="eD" rows="3" data-tp="descPh" placeholder="No description yet"></textarea></label>
     <div class="seg" role="radiogroup" aria-label="Status"><button role="radio" data-s="want" data-t="want">Want to read</button><button role="radio" data-s="reading" data-t="reading">Reading</button><button role="radio" data-s="done" data-t="done">Finished</button></div>
     <div id="pw" style="display:grid;gap:12px"><div class="pp"><label><span data-t="lastPage">Last page</span><input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span data-t="of">of</span><label><span data-t="totalPages">Total pages</span><input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span data-t="progress">Progress</span><button type="button" class="pvb" id="pv">0%</button></div><div class="pbw" id="pbw"><div class="bar"><i id="pb"></i></div><b class="knob" id="pk"></b></div></div>
     <div class="dts" id="dt"><label id="dS"><span data-t="startedL">Started</span><input type="date" id="sD"></label><label id="dF"><span data-t="finishedL">Finished</span><input type="date" id="fD"></label></div>
@@ -406,7 +406,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.13.0';
+const VERSION='1.13.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -467,7 +467,7 @@ function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');books=(A
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(books));return true}catch(e){toast(t('full'));return false}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
-const SWAP=()=>'<button class="swap" type="button" aria-label="'+t('editBook')+'"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></button>';
+const SWAP=()=>'<button class="swap" type="button" aria-label="'+t('editBook')+'"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>';
 /* a cover keeps its own shape (square, wide, narrow): it fits inside the 2:3 slot and stands on the slot's bottom edge */
 function fitCv(im){const w=im.naturalWidth,h=im.naturalHeight,c=im.closest('.card');if(!w||!h||!c)return;
   const r=w/h;im.style.aspectRatio=w+'/'+h;im.classList.toggle('tall',r<2/3);c.classList.add('fit');c.style.setProperty('--bw',r<2/3?(r*150).toFixed(2)+'%':'100%')}
