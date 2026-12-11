@@ -143,6 +143,21 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .shelf.lift{opacity:.35}
 .spine.lift{opacity:.25}
 .ghost{position:fixed;z-index:70;pointer-events:none;transform:rotate(-3deg) scale(1.06);box-shadow:0 18px 30px -10px rgba(0,0,0,.45)}
+#dhint{position:fixed;inset:0;z-index:90;background:rgba(5,6,12,.55);opacity:0;transition:opacity .26s ease;-webkit-tap-highlight-color:transparent}
+#dhint.in{opacity:1}
+.dh-p{position:fixed;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.92);color:#111;font:600 14px/1.2 'Inter Tight',sans-serif;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);animation:dhp 2.8s cubic-bezier(.45,0,.2,1) infinite}
+.dh-b{position:fixed;border-radius:4px;background:rgba(255,255,255,.28);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 14px 30px -10px rgba(0,0,0,.6);animation:dhb 2.8s cubic-bezier(.45,0,.2,1) 1.4s infinite}
+.dh-f{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(255,255,255,.9);animation:dhf 2.8s cubic-bezier(.45,0,.2,1) infinite}
+.dh-f2{animation:dhf2 2.8s cubic-bezier(.45,0,.2,1) 1.4s infinite;opacity:0}
+@keyframes dhf{0%{opacity:0;transform:scale(1.4)}10%{opacity:1;transform:scale(1)}18%{transform:scale(.82)}55%{transform:translateY(var(--dy)) scale(.82)}68%{opacity:1;transform:translateY(var(--dy)) scale(1)}80%,100%{opacity:0;transform:translateY(var(--dy)) scale(1.2)}}
+@keyframes dhp{0%,18%{transform:none;opacity:.0}20%{opacity:1;transform:scale(1.06)}55%{opacity:1;transform:translateY(var(--dy)) scale(1.06)}68%{opacity:1;transform:translateY(var(--dy))}80%,100%{opacity:0;transform:translateY(var(--dy))}}
+@keyframes dhf2{0%{opacity:0;transform:scale(1.4)}10%{opacity:1;transform:scale(1)}18%{transform:scale(.82)}50%{opacity:1;transform:translateX(70px) scale(.82)}62%,100%{opacity:0;transform:translateX(70px) scale(1.2)}}
+@keyframes dhb{0%,18%{opacity:0;transform:none}20%{opacity:1;transform:translateY(-6px) rotate(-3deg)}50%{opacity:1;transform:translate(70px,-6px) rotate(-3deg)}62%,100%{opacity:0;transform:translate(70px,0)}}
+.dh-c{position:fixed;left:20px;right:20px;bottom:calc(120px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;padding:18px 20px 16px;border-radius:24px;background:rgba(20,22,32,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font:300 15px/1.4 'Inter Tight',sans-serif;transform:translateY(14px);transition:transform .34s cubic-bezier(.34,1.45,.55,1)}
+#dhint.in .dh-c{transform:none}
+.dh-c b{display:block;font-weight:600;font-size:17px;margin-bottom:6px}.dh-c p{margin:0 0 6px;opacity:.85}
+.dh-c button{margin-top:8px;border:0;border-radius:99px;background:#fff;color:#111;font:600 15px 'Inter Tight',sans-serif;padding:11px 22px;min-height:44px}
+@media(prefers-reduced-motion:reduce){.dh-p,.dh-b,.dh-f{animation:none}.dh-f2,.dh-b{display:none}}
 .gpill{position:fixed;z-index:70;pointer-events:none;padding:10px 16px;border-radius:99px;background:#fff;color:#111;font-size:14px;font-weight:600;transform:translate(-50%,-130%);white-space:nowrap}
 .addsh{display:block;margin:4px 22px 0;min-height:48px;width:calc(100% - 44px);border-radius:14px;border:1.5px dashed var(--faint);color:var(--mute);font-size:15px}
 .shelf{margin:0 0 24px}
@@ -916,7 +931,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.26.0';
+const VERSION='1.27.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -928,7 +943,7 @@ const L10N={
   nothingNew:'Nothing new to add.',added:n=>`Added ${n} book${n>1?'s':''}.`,clip:'Could not read the clipboard.',photoErr:'Could not read that photo.',found:'Details found.',
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',bgT:'Background',fluid:'Fluid',solidT:'Solid',autoC:'From books',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
-  byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
+  byGenre:'Genre',byAuthor:'Author',hintT:'Arrange your shelves',hintShelf:'Hold a shelf name, then drag it up or down to move the shelf.',hintBook:'Hold a book to move it along the shelf or onto another shelf.',hintAuBook:'Hold a book to move it along its shelf.',hintOk:'Got it',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',pMe:'Profile',bioL:'About you',bioPh:'A line about you and your reading',removePhoto:'Remove photo',changePhoto:'Change photo',joined:d=>'Joined '+d,pStats:'Stats',pGoals:'Goals',pFeed:'Feed',pBadges:'Badges',pNotes:'Notes',editProf:'Edit profile',profName:'Your name',goalSoon:'Coming soon: monthly goals and reading streaks.',fAdded:'Added',fDone:'Finished',feedEmpty:'Nothing here yet.',bFirst:'First book',b5:'5 books',b10:'10 books',b1k:'1,000 pages',b5k:'5,000 pages',bGoal:'Goal reached',bNote:'First note',dashT:'Home',wPick:'Add widgets',wHint:'Hold a widget on Home to move it, resize it or take it off.',wGoal:'Yearly goal',wRecent:'Recently finished',wNext:'Up next',wQuote:'A quote',wGoalD:'Books finished this year against your goal',wNowD:'Books you are reading, with progress',wStatsD:'Counts from your shelf',wRecentD:'Covers of the books you finished last',wNextD:'Books waiting to be started',wQuoteD:'A random quote from your notes',wNoGoal:'Tap to set a goal',wNoNow:'Nothing on the go right now',wNoRecent:'No finished books yet',wNoNext:'No books waiting',wNoQuote:'Quotes you save in a book’s notes show up here',wRemove:'Remove',wEmpty:'Home is empty. Add widgets with the button at the bottom left.',wMore:n=>'+'+n+' more',szS:'Small',szW:'Wide',szL:'Large',thisYearS:'This year',wSize:'Size',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books',
   notesH:'Notes',kNote:'Note',kThought:'Thought',kQuote:'Quote',notePh:'Write a note or a thought…',quotePh:'Type or paste the passage…',pageL:'Page',pageS:p=>'p. '+p,addNote:'Add note',photoQuote:'Quote from photo',
@@ -944,7 +959,7 @@ const L10N={
   nothingNew:'Eklenecek yeni kitap yok.',added:n=>`${n} kitap eklendi.`,clip:'Pano okunamadı.',photoErr:'Fotoğraf okunamadı.',found:'Bilgiler bulundu.',
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',bgT:'Arka plan',fluid:'Akışkan',solidT:'Düz',autoC:'Kitaplardan',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
-  byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
+  byGenre:'Tür',byAuthor:'Yazar',hintT:'Raflarını düzenle',hintShelf:'Raf adına basılı tut, yukarı ya da aşağı sürükleyerek rafın yerini değiştir.',hintBook:'Kitaba basılı tut; raf içinde ya da başka bir rafa taşı.',hintAuBook:'Kitaba basılı tut; raf içinde yerini değiştir.',hintOk:'Anladım',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
   setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',pMe:'Profil',bioL:'Hakkında',bioPh:'Kendinden ve okumalarından bir satır',removePhoto:'Fotoğrafı kaldır',changePhoto:'Fotoğrafı değiştir',joined:d=>'Katılım: '+d,pStats:'İstatistik',pGoals:'Hedefler',pFeed:'Akış',pBadges:'Rozetler',pNotes:'Not',editProf:'Profili düzenle',profName:'Adın',goalSoon:'Yakında: aylık hedefler ve okuma serisi.',fAdded:'Rafa ekledin',fDone:'Bitirdin',feedEmpty:'Henüz bir şey yok.',bFirst:'İlk kitap',b5:'5 kitap',b10:'10 kitap',b1k:'1.000 sayfa',b5k:'5.000 sayfa',bGoal:'Hedef tamam',bNote:'İlk not',dashT:'Ana sayfa',wPick:'Widget ekle',wHint:'Ana sayfada bir widget’a basılı tut: yerini, boyutunu değiştir ya da kaldır.',wGoal:'Yıllık hedef',wRecent:'Son bitirdiklerim',wNext:'Sıradakiler',wQuote:'Bir alıntı',wGoalD:'Bu yıl bitirdiklerin ve hedefin',wNowD:'Okuduğun kitaplar ve ilerlemen',wStatsD:'Rafından sayılar',wRecentD:'En son bitirdiğin kitapların kapakları',wNextD:'Başlamayı bekleyen kitaplar',wQuoteD:'Notlarından rastgele bir alıntı',wNoGoal:'Hedef koymak için dokun',wNoNow:'Şu an okuduğun kitap yok',wNoRecent:'Henüz bitirilen kitap yok',wNoNext:'Bekleyen kitap yok',wNoQuote:'Kitap notlarına kaydettiğin alıntılar burada görünür',wRemove:'Kaldır',wEmpty:'Ana sayfa boş. Sol alttaki tuşla widget ekle.',wMore:n=>'+'+n+' kitap daha',szS:'Küçük',szW:'Geniş',szL:'Büyük',thisYearS:'Bu yıl',wSize:'Boyut',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster',
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
@@ -1570,8 +1585,8 @@ $('#gDone').onclick=closeGenre;
 $('#gsh').addEventListener('click',e=>{if(e.target===$('#gsh'))closeGenre()});
 const sortKey=x=>String(x).replace(/^(the|a|an)\s+/i,'');
 const byTitle=(a,b)=>sortKey(a.title).localeCompare(sortKey(b.title),'tr',{sensitivity:'base'});
-let SH={order:[],custom:{},view:'genre',goal:{}},FL=null;
-function loadSH(){try{const j=JSON.parse(localStorage.getItem('shelf-ui')||'{}');SH.order=Array.isArray(j.order)?j.order.filter(x=>typeof x==='string'):[];SH.custom=j.custom&&typeof j.custom==='object'?j.custom:{};
+let SH={order:[],aorder:[],custom:{},view:'genre',goal:{}},FL=null;
+function loadSH(){try{const j=JSON.parse(localStorage.getItem('shelf-ui')||'{}');SH.order=Array.isArray(j.order)?j.order.filter(x=>typeof x==='string'):[];SH.aorder=Array.isArray(j.aorder)?j.aorder.filter(x=>typeof x==='string').slice(0,2000):[];SH.custom=j.custom&&typeof j.custom==='object'?j.custom:{};
   SH.view=['genre','au','yr','az'].includes(j.view)?j.view:'genre';SH.goal=j.goal&&typeof j.goal==='object'?j.goal:{};FL=j.fl&&typeof j.fl.v==='string'&&typeof j.fl.id==='string'?{v:j.fl.v,id:j.fl.id}:null}catch(e){}
   for(const k of Object.keys(SH.custom))if(!/^c[a-z0-9]+$/.test(k)||!SH.custom[k]||typeof SH.custom[k].name!=='string')delete SH.custom[k];else SH.custom[k]={name:SH.custom[k].name.slice(0,30)};
   SH.order=SH.order.filter(id=>CATN[id]||SH.custom[id]);for(const id of [...GEN,'oth',...Object.keys(SH.custom)])if(!SH.order.includes(id))SH.order.push(id)}
@@ -1587,7 +1602,12 @@ function groupsFor(v){
     return out}
   if(v==='au'){const m=new Map(),last=n=>norm(String(n).trim().split(/\s+/).pop());
     books.forEach(b=>{const a=String(b.author||'').split(/\s*[,;&/]\s*|\s+and\s+|\s+ve\s+/)[0].trim(),k=norm(a);if(!m.has(k))m.set(k,{id:'A:'+k,name:a||t('unknownAuthor'),books:[]});m.get(k).books.push(b)});
-    return[...m.values()].sort((a,b)=>a.id==='A:'?1:b.id==='A:'?-1:last(a.name).localeCompare(last(b.name),'tr')||a.name.localeCompare(b.name,'tr'))}
+    const az=[...m.values()].sort((a,b)=>a.id==='A:'?1:b.id==='A:'?-1:last(a.name).localeCompare(last(b.name),'tr')||a.name.localeCompare(b.name,'tr'));
+    if(!SH.aorder.length)return az;
+    /* the order the user dragged; an author not in it yet goes right after its alphabetical neighbour */
+    const byId=new Map(az.map(g=>[g.id,g])),out=SH.aorder.filter(id=>byId.has(id)).map(id=>byId.get(id));
+    az.forEach((g,i)=>{if(out.includes(g))return;let k=i-1;while(k>=0&&!out.includes(az[k]))k--;out.splice(k<0?0:out.indexOf(az[k])+1,0,g)});
+    return out}
   if(v==='az'){const m=new Map();books.forEach(b=>{const c=(sortKey(b.title).trim()[0]||'#').toLocaleUpperCase('tr'),k=/\p{L}/u.test(c)?c:'#';if(!m.has(k))m.set(k,[]);m.get(k).push(b)});
     return[...m.keys()].sort((a,b)=>a==='#'?1:b==='#'?-1:a.localeCompare(b,'tr')).map(k=>({id:'L'+k,name:k,books:m.get(k)}))}
   const m=new Map(SH.order.map(id=>[id,[]]));books.forEach(b=>{const id=shelfOf(b);if(!m.has(id))m.set(id,[]);m.get(id).push(b)});
@@ -1618,7 +1638,7 @@ function renderLib(){
     const extra=(g.custom?`<button type="button" class="sdel">${esc(t('delShelf'))}</button>`:'')+(cur?`<button type="button" class="sgoal">${esc(goal?t('goalN',goal):t('setGoal'))}</button>`:'');
     h+=`<section class="shelf${g.books.length?'':' empty'}" data-sid="${esc(g.id)}"><h3><span class="nm">${esc(g.name)}</span>${extra}<span class="ct">${right}</span></h3>${g.books.length||goal?bar:''}<div class="row">${g.books.length?(f=>g.books.map(b=>spineHTML(b,f.has(b.id))).join(''))(faceOut(g)):`<span class="emp">${esc(t('emptyShelf'))}</span>`}</div><div class="plank"></div></section>`}
   if(v==='genre')h+=`<button type="button" class="addsh" id="addSh">+ ${esc(t('addShelf'))}</button>`;
-  L.innerHTML=h;L.scrollTop=top;
+  L.innerHTML=h;L.scrollTop=top;dragHint();
   L.querySelectorAll('.lseg button').forEach(el=>el.onclick=()=>{SH.view=el.dataset.v;saveSH();renderLib();L.scrollTop=0});
   L.querySelectorAll('.spine').forEach(el=>el.onclick=()=>{if(Date.now()-justDragged<500)return;openShelf(v,el.closest('.shelf').dataset.sid,el.dataset.id)});
   L.querySelectorAll('.shelf h3').forEach(el=>el.onclick=e=>{if(e.target.closest('button')||Date.now()-justDragged<500)return;const sec=el.closest('.shelf');if(!sec.classList.contains('empty'))openShelf(v,sec.dataset.sid)});
@@ -1697,10 +1717,25 @@ function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#p
   $('#pOk').onclick=()=>done(I.value.trim()||null);$('#pNo').onclick=()=>done(null);I.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(I.value.trim()||null)}}})}
 $('#psh').addEventListener('click',e=>{if(e.target===$('#psh'))$('#pNo').click()});
 function moveBook(id,sid){const b=books.find(x=>x.id===id);if(!b)return;if(SH.custom[sid])save(id,{tags:[sid,...(b.tags||[]).filter(x=>x!==sid)]});else if(CATN[sid])save(id,{cat:sid,tags:[]})}
+/* first visit to the genre / author shelves: a ghost layer acts out the drag once, tap to dismiss */
+const HK='bookorbis-draghint-v1';
+function dragHint(){const v=SH.view;if(PAGE!=='lib'||(v!=='genre'&&v!=='au')||$('#dhint')||drag)return;
+  let seen={};try{seen=JSON.parse(localStorage.getItem(HK)||'{}')||{}}catch(e){}if(seen[v])return;
+  const L=$('#lib'),secs=[...L.querySelectorAll('.shelf:not(.empty)')];if(secs.length<2)return;
+  const h3=secs[0].querySelector('h3'),nm=h3.querySelector('.nm'),r=nm.getBoundingClientRect(),r2=secs[1].getBoundingClientRect();
+  if(r.top<40||r.bottom>innerHeight-180)return;
+  const sp=secs[0].querySelector('.spine'),sr=sp&&sp.getBoundingClientRect(),dy=Math.max(90,Math.min(r2.bottom-r.top-20,220));
+  const d=document.createElement('div');d.id='dhint';d.setAttribute('role','dialog');d.setAttribute('aria-label',t('hintT'));
+  d.innerHTML=`<div class="dh-p" style="left:${r.left-14}px;top:${r.top-9}px;--dy:${dy}px">${esc(nm.textContent)}</div><i class="dh-f" style="left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dy:${dy}px"></i>`+
+    (v==='genre'&&sr?`<div class="dh-b" style="left:${sr.left}px;top:${sr.top}px;width:${sr.width}px;height:${sr.height}px"></div><i class="dh-f dh-f2" style="left:${sr.left+sr.width/2}px;top:${sr.top+sr.height*.6}px"></i>`:'')+
+    `<div class="dh-c"><b>${esc(t('hintT'))}</b><p>${esc(t('hintShelf'))}</p>${v==='genre'?`<p>${esc(t('hintBook'))}</p>`:`<p>${esc(t('hintAuBook'))}</p>`}<button type="button">${esc(t('hintOk'))}</button></div>`;
+  document.body.append(d);requestAnimationFrame(()=>d.classList.add('in'));
+  const close=()=>{seen[v]=1;try{localStorage.setItem(HK,JSON.stringify(seen))}catch(e){}d.classList.remove('in');setTimeout(()=>d.remove(),260)};
+  d.addEventListener('click',close);d.addEventListener('touchmove',e=>e.preventDefault(),{passive:false})}
 /* drag: hold a book to move it to another shelf, hold a shelf name to reorder shelves */
 let lp=null,drag=null,justDragged=0,asRaf=0;
 const pt=e=>{const o=e.touches?(e.touches[0]||e.changedTouches[0]):e;return{x:o.clientX,y:o.clientY}};
-function lpStart(e){if(SH.view==='az')return;const el=e.target.closest(SH.view==='genre'?'.spine,.shelf h3':'.spine');if(!el||e.target.closest('h3 button'))return;const p=pt(e);
+function lpStart(e){if(SH.view==='az')return;const el=e.target.closest(SH.view==='genre'||SH.view==='au'?'.spine,.shelf h3':'.spine');if(!el||e.target.closest('h3 button'))return;const p=pt(e);
   cancelLP();lp={x:p.x,y:p.y,el,kind:el.classList.contains('spine')?'book':'shelf'};lp.tm=setTimeout(()=>{if(lp)beginDrag(p)},380)}
 function cancelLP(){if(lp){clearTimeout(lp.tm);lp=null}}
 function beginDrag(p){const{el,kind}=lp;lp=null;
@@ -1725,7 +1760,7 @@ function dMove(p){if(!drag)return;drag.p=p;const L=$('#lib');
 function asLoop(){if(!drag)return;if(drag.vy){$('#lib').scrollTop+=drag.vy;dMove(drag.p)}if(drag.vx&&drag.row){drag.row.scrollLeft+=drag.vx;dMove(drag.p)}asRaf=requestAnimationFrame(asLoop)}
 function dEnd(cancel){cancelLP();if(!drag)return;const d=drag;drag=null;cancelAnimationFrame(asRaf);d.g.remove();d.el.classList.remove('lift');justDragged=Date.now();
   $('#lib').querySelectorAll('.sins,.send,.drop').forEach(x=>x.classList.remove('sins','send','drop'));
-  if(!cancel&&d.tgt){if(d.kind==='book'){if(d.tgt!==d.from)moveBook(d.id,d.tgt);if(d.before!==d.id)reorder(d.id,d.before,d.ids);shape=''}else{const o=SH.order.filter(x=>x!==d.id);let i=d.tgt==='__end'?o.length:o.indexOf(d.tgt);if(i<0)i=o.length;o.splice(i,0,d.id);SH.order=o;saveSH()}}
+  if(!cancel&&d.tgt){if(d.kind==='book'){if(d.tgt!==d.from)moveBook(d.id,d.tgt);if(d.before!==d.id)reorder(d.id,d.before,d.ids);shape=''}else{const au=SH.view==='au',o=(au?groupsFor('au').map(g=>g.id):SH.order).filter(x=>x!==d.id);let i=d.tgt==='__end'?o.length:o.indexOf(d.tgt);if(i<0)i=o.length;o.splice(i,0,d.id);if(au)SH.aorder=o;else SH.order=o;saveSH()}}
   if(!$('#lib').hidden)renderLib()}
 {const L=$('#lib');
   L.addEventListener('touchstart',e=>{if(e.touches.length===1)lpStart(e);else{cancelLP();dEnd(true)}},{passive:true});
@@ -1792,7 +1827,7 @@ document.addEventListener('touchend',pgEnd);document.addEventListener('touchcanc
    pencil with no visible change (flat), so a sheet opened from Profile morphs pencil -> Done without flipping back */
 function plusFlat(on){const P=$('#plus');clearTimeout(plusFlat.t);if(P.classList.contains('flat')===on){if(!on&&PAGE==='prof')plusFlat.t=setTimeout(()=>{if(PAGE==='prof'&&!BM)plusFlat(true)},600);return}
   P.style.transition='flex .5s cubic-bezier(.2,.8,.2,1)';P.classList.toggle('flat',on);if(!BM)face($('#plf'),on?BI.pen:BI.plus,true);void P.offsetWidth;P.style.transition=''}
-function pgDots(){document.querySelectorAll('#ptabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.pg===PAGE));
+function pgDots(){if(PAGE==='lib')setTimeout(dragHint,450);document.querySelectorAll('#ptabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.pg===PAGE));
   document.querySelectorAll('#ptabs [aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
   document.body.classList.toggle('on-lib',PAGE==='lib');{const was=document.body.classList.contains('on-prof');if(PAGE!=='prof'||!was)plusFlat(false);document.body.classList.toggle('on-prof',PAGE==='prof');if(was&&PAGE!=='prof'){const sp=$('#sp');sp.classList.remove('set');clearTimeout(pgDots.t);pgDots.t=setTimeout(()=>sp.classList.add('set'),440)}}document.body.classList.toggle('on-dash',PAGE==='dash')}
 $('#brand').onclick=()=>{if(quiet())goPage('dash')};
