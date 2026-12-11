@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .cva{display:grid;gap:4px;padding:18px 24px 0}
 .cva .lnk{text-align:center}
 .pri:disabled{opacity:.4;cursor:default}
-.lib{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.14);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(var(--st) + 20px) 0 calc(30px + env(safe-area-inset-bottom));animation:lin .28s ease-out}
+.lib,.prof{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.14);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(var(--st) + 66px) 0 calc(30px + env(safe-area-inset-bottom));animation:lin .28s ease-out}
 @keyframes lin{from{opacity:0;transform:scale(1.04)}}
 .lib h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
 .lib .lsub{margin:0 22px 20px;font-size:13px;color:var(--mute)}
@@ -152,15 +152,26 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .spine.face .fg i{width:32%;height:1px;opacity:.6}.spine.face .fg b{writing-mode:horizontal-tb;font:600 15px/1.05 Newsreader,Georgia,serif;max-height:none;white-space:normal;overflow-wrap:anywhere}
 .spine.face .fg small{writing-mode:horizontal-tb;font-size:9px;max-height:none}
 .spine.face u{position:absolute;left:0;bottom:0;height:3px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.5)}
+/* the top bar (logo, page tabs, menu) stays put on every page; the pages slide under it */
+.mb,.tl,.ptabs{z-index:52}
+body.on-lib .flt,body.on-prof .flt{visibility:hidden}
+.tl .flt{position:absolute;left:0;top:46px;min-height:30px;font-size:12px}
+.ptabs{position:fixed;left:50%;top:calc(var(--st) + 10px);transform:translateX(-50%);height:40px;display:flex;align-items:center;gap:2px}
+.ptabs button{width:30px;height:30px;display:grid;place-items:center;border-radius:99px;color:var(--ink);opacity:.45;transition:opacity .2s,background .2s}
+.ptabs button[aria-current="page"]{opacity:1;background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.ptabs svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:384px){.ptabs{left:auto;right:60px;transform:none}}
+body.srch .ptabs,body:has(.sh:not([hidden])) .ptabs{display:none}
 /* swiping between pages: both stay visible while the finger moves */
-body.swp:has(#lib:not([hidden])) :is(.app,.mb,.tl,#edit){visibility:visible!important}
-.lib.swp{animation:none}
-.pdots{position:fixed;left:50%;top:calc(var(--st) + 26px);z-index:56;display:flex;gap:7px;transform:translateX(-50%);pointer-events:none}
-.pdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .25s,width .25s}
-.pdots[data-p="0"] i:first-child,.pdots[data-p="1"] i:last-child{background:#fff;width:16px;border-radius:3px}
-body.srch .pdots,body:has(.sh:not([hidden])) .pdots{display:none}
-/* the shelf sits on the same moving colour field as the slide */
-body:has(#lib:not([hidden])) :is(.app,.mb,.tl,#edit){visibility:hidden!important}
+body.swp :is(.app,#edit){visibility:visible!important}
+:is(.lib,.prof).swp{animation:none}
+/* the shelf and the profile sit on the same moving colour field as the slide */
+body:is(.on-lib,.on-prof):not(.swp) :is(.app,#edit){visibility:hidden!important}
+.prof h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 22px 18px}
+.pst{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 22px 18px}
+.pst div{padding:14px 14px 12px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.pst b{display:block;font:300 30px/1 'Inter Tight',sans-serif}.pst span{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.prof .lsub{margin:0 22px;font-size:13px;color:var(--mute)}
 .gen{display:flex;flex-direction:column;justify-content:space-between;padding:14% 12% 12%;font-family:Newsreader,Georgia,serif}
 .gen i{display:block;width:32%;height:1px;background:currentColor;opacity:.6}
 .gen b{font-weight:600;font-size:calc(var(--cw)*.12);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance}
@@ -353,14 +364,15 @@ body.srch .stage{visibility:hidden}
   <button class="cx scx" id="scX" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="lib" id="lib" hidden aria-label="All books"></div>
-<div class="pdots" id="pdots" data-p="1" aria-hidden="true"><i></i><i></i></div>
+<div class="prof" id="prof" hidden></div>
+<nav class="ptabs" id="ptabs"><button type="button" data-pg="lib" data-ta="tabLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4.5 4.5v15M8.5 4.5v15M12.5 7v12.5M16.2 6.6l3.6 12.4M3 19.5h18"/></svg></button><button type="button" data-pg="main" data-ta="tabOne" aria-label="Book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 8h6"/></svg></button><button type="button" data-pg="prof" data-ta="tabProf" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.8 3.9-5.8 7.5-5.8s6.6 2 7.5 5.8"/></svg></button></nav>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="bkfile" accept="application/json,.json,text/plain" hidden>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.10.1';
+const VERSION='1.11.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -373,7 +385,7 @@ const L10N={
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
-  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
+  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',tabLib:'Library',tabOne:'Book',tabProf:'Profile',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books'},
  tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
@@ -386,7 +398,7 @@ const L10N={
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
-  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
+  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster'}};
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
@@ -595,7 +607,7 @@ let resTap=0;res.addEventListener('pointerdown',()=>resTap=Date.now());res.addEv
 function exitSrch(){document.body.classList.remove('srch');res.hidden=true;window.scrollTo(0,0)}
 q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===q||Date.now()-resTap<700)return;exitSrch()},150));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sp,#res'))res.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!$('#prof').hidden)goPage('main');else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
 q.addEventListener('input',()=>{setIcon();const term=q.value.trim();if(!term){dd('');return}shelfSearch(term)});
 /* the search bar looks through the books already on your shelf */
 function thumbHTML(b){const c=okCol(b.color)?b.color:hue(b.title);return `<span class="sw sh2" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}">${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" onerror="this.remove()">`:esc(String(b.title).trim()[0]||'')}</span>`}
@@ -941,8 +953,7 @@ function spineHTML(b,face){if(face)return faceHTML(b);const c=(b.pal&&b.pal[0])|
   return `<button class="spine" type="button" data-id="${esc(b.id)}" style="--w:${w}px;--h:${hh}px;--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}">${okCover(b.cover)?`<img class="sc" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}<b>${esc(b.title)}</b><span style="display:contents">${b.status==='reading'?`<u class="vp" style="--p:${Math.max(4,Math.min(100,b.progress||0))}%"></u>`:''}<small>${esc(String(b.author).split(/\s+/).pop()||'')}</small></span></button>`}
 function renderLib(){
   const v=SH.view,gs=groupsFor(v),all=stat(books),cy=new Date().getFullYear(),L=$('#lib'),top=L.scrollTop;
-  let h=`<div class="lhead"><h2>Bookorbis</h2><button class="lx" id="libX" type="button" aria-label="${esc(t('close'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="ovr"><div class="ovt"><span>${esc(t('readPagesL'))}</span><b>${all.pct}%</b></div>${barHTML(all)}</div>
+  let h=`<div class="ovr"><div class="ovt"><span>${esc(t('readPagesL'))}</span><b>${all.pct}%</b></div>${barHTML(all)}</div>
 <div class="lseg" role="radiogroup">${[['genre',t('byGenre')],['au',t('byAuthor')],['yr',t('byYear')],['az','A–Z']].map(([k,l])=>`<button type="button" role="radio" data-v="${k}" aria-checked="${v===k}">${esc(l)}</button>`).join('')}</div>`;
   if(v==='genre')gs.sort((a,b)=>(!a.books.length)-(!b.books.length));
   for(const g of gs){const cur=v==='yr'&&g.year===cy,fin=v==='yr'&&g.year!==undefined,n=g.books.length;if(!n&&!cur&&!g.custom)continue;
@@ -952,7 +963,6 @@ function renderLib(){
     h+=`<section class="shelf${g.books.length?'':' empty'}" data-sid="${esc(g.id)}"><h3><span class="nm">${esc(g.name)}</span>${extra}<span class="ct">${right}</span></h3>${g.books.length||goal?bar:''}<div class="row">${g.books.length?(fo=>g.books.map(b=>spineHTML(b,b.status==='reading'&&fo++<2)).join(''))(0):`<span class="emp">${esc(t('emptyShelf'))}</span>`}</div><div class="plank"></div></section>`}
   if(v==='genre')h+=`<button type="button" class="addsh" id="addSh">+ ${esc(t('addShelf'))}</button>`;
   L.innerHTML=h;L.scrollTop=top;
-  $('#libX').onclick=()=>toggleLib(false);
   L.querySelectorAll('.lseg button').forEach(el=>el.onclick=()=>{SH.view=el.dataset.v;saveSH();renderLib();L.scrollTop=0});
   L.querySelectorAll('.spine').forEach(el=>el.onclick=()=>{if(Date.now()-justDragged<500)return;openShelf(v,el.closest('.shelf').dataset.sid,el.dataset.id)});
   L.querySelectorAll('.shelf h3').forEach(el=>el.onclick=e=>{if(e.target.closest('button')||Date.now()-justDragged<500)return;const sec=el.closest('.shelf');if(!sec.classList.contains('empty'))openShelf(v,sec.dataset.sid)});
@@ -963,8 +973,18 @@ function renderLib(){
   const A=$('#addSh');if(A)A.onclick=async()=>{const n=await ask(t('newShelf'),t('shelfName'),'text','');if(!n)return;newShelf(n);renderLib();L.scrollTop=L.scrollHeight};
 }
 function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';render(bookId||null)}
-function toggleLib(open){const L=$('#lib');if(open===undefined)open=L.hidden;if(open&&!books.length)return;
-  if(open){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}else{L.hidden=true;dEnd(true)}pgDots()}
+/* pages, in swipe order (the loop wraps): shelf · single book · profile */
+const PAGES=['lib','main','prof'];let PAGE='main';
+const pgEl=n=>n==='main'?$('.app'):$('#'+n);
+function pgShow(n){if(n==='lib'){closeDD();q.blur();const L=$('#lib');L.hidden=false;L.scrollTop=0;renderLib()}else if(n==='prof'){closeDD();q.blur();const P=$('#prof');P.hidden=false;P.scrollTop=0;renderProf()}}
+function goPage(n){if(n!=='main'&&!books.length)return;if(PAGE==='lib'&&n!=='lib')dEnd(true);
+  pgShow(n);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;PAGE=n;pgDots()}
+function toggleLib(open){if(open===undefined)open=PAGE!=='lib';if(open)goPage('lib');else if(PAGE==='lib')goPage('main')}
+function renderProf(){const all=stat(books),cy=new Date().getFullYear(),dn=books.filter(b=>b.status==='done'),rd=books.filter(b=>b.status==='reading'),
+  yr=dn.filter(b=>b.finished&&new Date(b.finished).getFullYear()===cy).length,goal=+SH.goal[cy]||0,
+  pg=Math.round(books.reduce((a,b)=>a+(b.status==='done'?(b.pages||0):b.status==='reading'?(b.pages||0)*(b.progress||0)/100:0),0));
+  const c=(v,l)=>`<div><b>${v}</b><span>${esc(l)}</span></div>`;
+  $('#prof').innerHTML=`<h2>${esc(t('tabProf'))}</h2><div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(goal?yr+'/'+goal:yr,t('pYear',cy))+c(pg.toLocaleString(LANG==='tr'?'tr-TR':'en-GB'),t('readPagesL'))+c(all.pct+'%',t('pShelf'))}</div><p class="lsub">${esc(t('pSoon'))}</p>`}
 function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#pT').textContent=title;const num=type==='number';I.type='text';I.inputMode=num?'numeric':'text';if(num)I.setAttribute('pattern','[0-9]*');else I.removeAttribute('pattern');I.placeholder=ph||'';I.value=val??'';$('#psh').hidden=false;
   const sel=()=>{try{I.focus({preventScroll:true});I.select()}catch(e){}};sel();setTimeout(()=>{if(document.activeElement!==I)sel()},60);
   const done=x=>{$('#psh').hidden=true;$('#pOk').onclick=$('#pNo').onclick=I.onkeydown=null;res(x)};
@@ -1040,32 +1060,33 @@ track.addEventListener('contextmenu',e=>e.preventDefault());
 $('#brand').onclick=()=>toggleLib(true);
 let pz=null;
 const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-/* swipe between the pages, like Instagram, in a loop: a swipe either way goes to the next page,
+/* swipe between the pages, like Instagram, in a loop: a swipe either way goes to the neighbouring page,
    which slides in from the side the finger comes from. Over the cover track or a shelf row the swipe
    only takes over once that row can't scroll further that way. The page follows the finger and snaps. */
 const PG={s:null};
 const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
-function pgSet(dx,anim,s=PG.s){const L=$('#lib'),W=innerWidth;const tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
-  const o=dx-s.dir*W,lx=s.shelf?dx:o,mx=s.shelf?o:dx;L.style.transition=tr;L.style.transform=`translateX(${lx}px)`;
-  document.querySelectorAll('.app,.tl,.mb').forEach(el=>{el.style.transition=tr;el.style.transform=`translateX(${mx}px)`})}
-function pgClear(){const L=$('#lib');L.style.transition=L.style.transform='';L.classList.remove('swp');document.body.classList.remove('swp');
-  document.querySelectorAll('.app,.tl,.mb').forEach(el=>{el.style.transition=el.style.transform=''})}
-document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!books.length||!quiet())return;const t=e.touches[0],L=$('#lib');
+function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
+  [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
+function pgClear(){document.body.classList.remove('swp');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
+document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!books.length||!quiet())return;const t=e.touches[0];
   if(e.target.closest('input,textarea,.sb,.pbw,#sp,#res'))return;
-  PG.s={x:t.clientX,y:t.clientY,t:Date.now(),shelf:!L.hidden,go:false,row:e.target.closest('.row'),trk:e.target.closest('.track')}},{passive:true});
+  PG.s={x:t.clientX,y:t.clientY,t:Date.now(),from:PAGE,go:false,row:e.target.closest('.row'),trk:e.target.closest('.track')}},{passive:true});
 document.addEventListener('touchmove',e=>{const s=PG.s;if(!s||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
   if(!s.go){if(Math.abs(dx)<12&&Math.abs(dy)<12)return;
     if(Math.abs(dx)<Math.abs(dy)*1.4||!quiet()){PG.s=null;return}
     const sc=s.row||s.trk;if(sc&&(dx>0?sc.scrollLeft>2:sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)){PG.s=null;return}
-    s.go=true;s.x0=dx;s.dir=dx>0?1:-1;const L=$('#lib');document.body.classList.add('swp');L.classList.add('swp');
-    if(!s.shelf){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}}
+    s.go=true;s.x0=dx;s.dir=dx>0?1:-1;const N=PAGES.length;s.to=PAGES[(PAGES.indexOf(PAGE)-s.dir+N)%N];
+    document.body.classList.add('swp');pgEl(s.from).classList.add('swp');pgEl(s.to).classList.add('swp');pgShow(s.to)}
   e.preventDefault();const W=innerWidth;let d=dx-s.x0;d=s.dir>0?Math.max(0,Math.min(W,d)):Math.max(-W,Math.min(0,d));s.d=d;pgSet(d,false)},{passive:false});
 function pgEnd(){const s=PG.s;PG.s=null;if(!s||!s.go)return;const W=innerWidth,d=s.d||0,v=Math.abs(d)/Math.max(1,Date.now()-s.t);
   const done=Math.abs(d)>W*.28||(v>.45&&Math.abs(d)>40);justDragged=Date.now();
   pgSet(done?s.dir*W:0,true,s);
-  setTimeout(()=>{if(s.shelf){if(done)toggleLib(false)}else if(!done){$('#lib').hidden=true}pgClear();pgDots()},330)}
+  setTimeout(()=>{pgClear();goPage(done?s.to:s.from)},330)}
 document.addEventListener('touchend',pgEnd);document.addEventListener('touchcancel',pgEnd);
-function pgDots(){const D=$('#pdots');if(D)D.dataset.p=$('#lib').hidden?'1':'0'}
+function pgDots(){document.querySelectorAll('#ptabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.pg===PAGE));
+  document.querySelectorAll('#ptabs [aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
+  document.body.classList.toggle('on-lib',PAGE==='lib');document.body.classList.toggle('on-prof',PAGE==='prof')}
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{if(quiet())goPage(b.dataset.pg)});
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 
 /* ---------- backup / restore ---------- */
@@ -1096,7 +1117,7 @@ function applyLang(){document.documentElement.lang=LANG;
   document.querySelectorAll('[data-tp]').forEach(el=>el.placeholder=t(el.dataset.tp));
   document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-checked',String(el.dataset.lang===LANG)));
   $('#ver').textContent=t('version',VERSION);$('#del').textContent=t(delArm?'delConfirm':'del');
-  shape='';render(activeId);if(!sheet.hidden&&eid)paintSheet();if(!$('#lib').hidden)renderLib();if(res.innerHTML)closeDD()}
+  shape='';render(activeId);if(!sheet.hidden&&eid)paintSheet();if(!$('#lib').hidden)renderLib();if(!$('#prof').hidden)renderProf();if(res.innerHTML)closeDD()}
 document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{LANG=el.dataset.lang;try{localStorage.setItem('shelf-lang',LANG)}catch(e){}applyLang()});
 $('#menuBtn').onclick=()=>{closeDD();$('#menu').hidden=false};
 $('#menuDone').onclick=()=>$('#menu').hidden=true;
