@@ -204,8 +204,8 @@ button.pill{cursor:pointer}
 /* bookshelf logo next to the menu: opens the shelf */
 .tl{position:fixed;top:calc(var(--st) + 10px);left:14px;right:66px;z-index:30;display:flex;align-items:center;gap:8px;pointer-events:none}
 .tl>*{pointer-events:auto}
-.brand{flex:none;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 15px 0 12px;border-radius:99px;color:var(--ink);font:600 15px/1 'Inter Tight',sans-serif;letter-spacing:.02em;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.24);cursor:pointer}
-.brand svg{width:13px;height:16px;fill:currentColor;opacity:.92}
+.brand{flex:none;height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 15px 0 7px;border-radius:99px;color:var(--ink);font:600 15px/1 'Inter Tight',sans-serif;letter-spacing:.02em;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.24);cursor:pointer}
+.brand img{width:26px;height:26px;display:block;flex:none}
 /* covers are pictures: no text selection, no callout, no Live Text */
 .track,.card,.card *,.spine,.spine *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .card img{-webkit-user-drag:none}
@@ -248,7 +248,7 @@ body.srch .stage{visibility:hidden}
 <script src="splash/splash.js"></script>
 <div class="bg" aria-hidden="true"><canvas id="fx"></canvas><div class="cvl" id="cvl"><img alt=""><img alt=""><img alt=""></div><i class="b4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b5"></i></div>
 <button class="mb" id="menuBtn" type="button" data-ta="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div class="tl"><button class="brand" id="brand" type="button" aria-label="Bookorbis"><svg viewBox="0 0 13 16" aria-hidden="true"><path d="M1.6 0h9.8A1.6 1.6 0 0 1 13 1.6V16l-6.5-3.9L0 16V1.6A1.6 1.6 0 0 1 1.6 0z"/></svg>bookorbis</button><button class="flt" id="flt" type="button" hidden><span id="fltT"></span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="tl"><button class="brand" id="brand" type="button" aria-label="Bookorbis"><img src="splash/logo.webp" alt="" aria-hidden="true">bookorbis</button><button class="flt" id="flt" type="button" hidden><span id="fltT"></span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="app">
   <main class="stage" id="stage">
     <div class="track" id="track" aria-label="Books" tabindex="0"></div>
@@ -333,7 +333,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.8.2';
+const VERSION='1.8.3';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
