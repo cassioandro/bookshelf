@@ -291,11 +291,26 @@ button.pill{cursor:pointer}
 /* add a book: search online or scan a barcode */
 .adp .cvh{padding-bottom:14px}
 .adp{padding-bottom:0;bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%)}
-.adp .arow{order:3;padding:18px 16px max(26px,env(safe-area-inset-bottom));gap:12px}
-.adp:focus-within .arow{padding-bottom:12px}
+.adp{animation:none;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.adp::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);animation:afade .22s ease-out}
+.adp .cvh,.adp .al{animation:afade .22s ease-out}@keyframes afade{from{opacity:0}}
+body:has(#adp:not([hidden])) :is(.bot,.dbot){visibility:hidden}
+.adp .arow{order:3;padding:18px 16px var(--abot,max(26px,env(safe-area-inset-bottom)));gap:12px}
+.adp.kb .arow{padding-bottom:10px}
+.sp.aq{position:relative}.phm{position:absolute;left:18px;right:8px;top:50%;height:1.3em;margin-top:-.65em;pointer-events:none;display:none}
+.phm i{position:absolute;inset:0;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;will-change:opacity,transform,filter}
+.adp.morph .phm{display:block}.adp.morph #aq::placeholder{color:transparent}
+.phm .p1{color:var(--faint);animation:pout .42s ease-in both}.phm .p2{color:var(--faint);animation:pin .42s .14s ease-out both}
+@keyframes pout{to{opacity:0;filter:blur(5px);transform:translateY(-35%) scale(.96)}}
+@keyframes pin{from{opacity:0;filter:blur(5px);transform:translateY(35%) scale(.96)}}
+.scb{position:relative;background:none!important;box-shadow:none!important;transform-style:preserve-3d}
+.scb .fc{position:absolute;inset:0;border-radius:50%;background:#fff;display:grid;place-items:center;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.scb .fb{transform:rotateY(180deg)}.scb .ff svg{stroke-width:2.6;width:24px;height:24px}
+.adp .scb{transform:perspective(500px) rotateY(180deg)}
+.adp.flip .scb{animation:sflip .55s cubic-bezier(.35,.1,.25,1) both}@keyframes sflip{from{transform:perspective(500px) rotateY(0)}to{transform:perspective(500px) rotateY(180deg)}}
 .adp .al{order:2;display:flex;flex-direction:column;padding:10px 0 0}.adp .al>:first-child{margin-top:auto}
 .arow{display:flex;gap:10px;align-items:center;padding:0 16px}
-.sp.aq{flex:1;height:66px;padding:0 24px}
+.sp.aq{flex:1;height:66px;padding:0 4px 0 18px}
 #aq{width:100%;font:inherit;letter-spacing:inherit;color:var(--ink);caret-color:var(--ink);background:transparent;border:0;outline:none;padding:0;-webkit-appearance:none;appearance:none;border-radius:0}
 #aq::placeholder{color:var(--faint);opacity:1}
 #aq::-webkit-search-cancel-button{display:none}
@@ -450,7 +465,7 @@ body.srch .stage{visibility:hidden}
 </div>
 <div class="cvx adp" id="adp" hidden role="dialog" aria-label="Add a book">
   <div class="cvh"><div><h3 data-t="addBook">Add a book</h3></div><button class="cx" id="adX" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="arow"><label class="sp aq"><input id="aq" type="search" placeholder="Title, author or ISBN" data-tp="addPh" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Title, author or ISBN"></label><button class="scb" id="scanBtn" type="button" data-ta="scan" aria-label="Scan barcode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M7 9v6M10 9v6M12.5 9v6M15 9v6M17 9v6"/></svg></button></div>
+  <div class="arow"><label class="sp aq"><span class="phm" aria-hidden="true"><i class="p1"></i><i class="p2"></i></span><input id="aq" type="search" placeholder="Title, author or ISBN" data-tp="addPh" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Title, author or ISBN"></label><button class="scb" id="scanBtn" type="button" data-ta="scan" aria-label="Scan barcode"><span class="fc ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="fc fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M7 9v6M10 9v6M12.5 9v6M15 9v6M17 9v6"/></svg></span></button></div>
   <div class="al" id="ares"></div>
 </div>
 <div class="scn" id="scn" hidden role="dialog" aria-label="Scan barcode">
@@ -490,7 +505,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.17.0';
+const VERSION='1.17.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -747,8 +762,14 @@ function shelfSearch(term){const n=norm(term),list=books.filter(b=>norm(b.title+
     exitSrch();if(el.dataset.online){openAdd(tm);return}
     const id=el.dataset.id;if(FL&&!visible().some(b=>b.id===id)){FL=null;saveSH()}shape='';render(id)})}
 /* add panel: search online (or type an ISBN), or scan a barcode */
-function openAdd(term){closeDD();q.blur();exitSrch();const I=$('#aq');I.value=term||'';$('#adp').hidden=false;ad('');if(term)runAdd();setTimeout(()=>{try{I.focus({preventScroll:true})}catch(e){}},60)}
-if(window.visualViewport){const vv=visualViewport,vf=()=>{const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px')};vv.addEventListener('resize',vf);vv.addEventListener('scroll',vf);vf()}
+function openAdd(term){closeDD();q.blur();exitSrch();const I=$('#aq'),A=$('#adp');I.value=term||'';abotFit();A.hidden=false;
+  A.classList.remove('flip','morph');void A.offsetWidth;A.classList.add('flip');if(!term){A.querySelector('.p1').textContent=t('searchShelf');A.querySelector('.p2').textContent=I.placeholder;A.classList.add('morph');clearTimeout(A._m);A._m=setTimeout(()=>A.classList.remove('morph'),620)}
+  ad('');if(term)runAdd();setTimeout(()=>{try{I.focus({preventScroll:true})}catch(e){}},60)}
+/* the add bar sits exactly where the shelf search bar is: measure it (it keeps its layout even when the page above hides it) */
+function abotFit(){const r=$('#sp').getBoundingClientRect(),vv=window.visualViewport,bot=vv?vv.offsetTop+vv.height:innerHeight;
+  if(r.height)document.documentElement.style.setProperty('--abot',Math.max(0,Math.round(bot-r.bottom))+'px');
+  $('#adp').classList.toggle('kb',!!vv&&innerHeight-vv.height>120)}
+if(window.visualViewport){const vv=visualViewport,vf=()=>{const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');$('#adp').classList.toggle('kb',innerHeight-vv.height>120)};vv.addEventListener('resize',vf);vv.addEventListener('scroll',vf);vf()}
 function closeAdd(){$('#adp').hidden=true;qCtl?.abort();clearTimeout(qTimer);qSeq++;$('#aq').blur()}
 function runAdd(){clearTimeout(qTimer);const term=$('#aq').value.trim();if(term.length<2){qCtl?.abort();qSeq++;ad('');return}
   if(!$('#ares').querySelector('.r'))ad(`<p class="hint dots">${esc(t('searching'))}</p>`);qTimer=setTimeout(()=>suggest(term),300)}
