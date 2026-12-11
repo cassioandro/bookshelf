@@ -936,7 +936,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.28.0';
+const VERSION='1.28.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1089,7 +1089,8 @@ if(BGS.solid)$('.bg').classList.add('solid');
 function paintBgMenu(){document.querySelectorAll('[data-bgs]').forEach(x=>x.setAttribute('aria-checked',String((x.dataset.bgs==='1')===BGS.solid)));
   $('#bgSw').innerHTML=['auto',...Object.keys(BGP)].map(k=>`<button class="bsw" type="button" role="radio" data-bgc="${k}" aria-checked="${BGS.c===k}" aria-label="${k==='auto'?esc(t('autoC')):k}" style="background:${k==='auto'?'conic-gradient(#c8502a,#d49a2a,#4f7a4a,#1f7a80,#1f3fb0,#7a3a6e,#c8502a)':`linear-gradient(135deg,${BGP[k][0]},${BGP[k][1]} 55%,${BGP[k][2]})`}"></button>`).join('')}
 function applyBG(){try{localStorage.setItem('bookorbis-bg',JSON.stringify(BGS))}catch(e){}$('.bg').classList.toggle('solid',BGS.solid);paintBgMenu();tint(PAGE==='main'||!activeId?vis[active]:books.find(x=>x.id===activeId)||vis[active])}
-function tint(b){const R=document.documentElement.style;
+/* a book's colours belong to the book page only; Home, Library and Profile go back to the general theme */
+function tint(b){const R=document.documentElement.style;let pg='main';try{pg=PAGE}catch(e){}if(pg!=='main')b=null;
   const bc=document.body.classList.contains('auon')?'klein':BGS.c;/* the sign-in screen is always Klein blue */
   if(bc!=='auto'){const P=BGP[bc];cvMode(null);['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i]));glTarget=P.map(rgb01);return}
   if(b&&b.pal&&b.pal.length){const P=b.pal,n=P.length;cvMode(null);
@@ -1665,7 +1666,7 @@ const pgEl=n=>n==='main'?$('.app'):$('#'+n);
 function pgShow(n,anim){if(n==='main')return;closeDD();q.blur();if(n==='lib')FACE={};const P=$('#'+n);P.hidden=false;P.scrollTop=0;if(n==='lib')renderLib();else if(n==='dash')renderDash();else{PQ='';renderProf()}
   if(anim){P.classList.remove('ain');void P.offsetWidth;P.classList.add('ain');P.addEventListener('animationend',()=>P.classList.remove('ain'),{once:true})}}
 function goPage(n,shown){if(n!=='main'&&!books.length)return;if(n!=='dash'&&HE.on)hwExit();if(PAGE==='lib'&&n!=='lib')dEnd(true);
-  if(!shown&&n!==PAGE)pgShow(n,true);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;if(n!=='dash')$('#dash').hidden=true;if(n==='dash'&&PAGE!=='dash')DPREV=PAGE;PAGE=n;pgDots()}
+  if(!shown&&n!==PAGE)pgShow(n,true);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;if(n!=='dash')$('#dash').hidden=true;if(n==='dash'&&PAGE!=='dash')DPREV=PAGE;const was=PAGE;PAGE=n;pgDots();if((was==='main')!==(n==='main'))tint(n==='main'?vis[active]:null)}
 let DPREV='main';
 function toggleLib(open){if(open===undefined)open=PAGE!=='lib';if(open)goPage('lib');else if(PAGE==='lib')goPage('main')}
 /* achievements: round badges drawn in the BookOrbis logo's language (Klein-blue disc, white orbit rings
