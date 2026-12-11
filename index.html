@@ -90,7 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .rb span{position:absolute;top:16px;left:clamp(14px,var(--p),calc(100% - 14px));transform:translateX(-50%);font:600 11px/1 'Inter Tight',sans-serif;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
 .card.on .rb span{opacity:1}
 .rb span.fin{left:auto;right:0;transform:none;white-space:nowrap}.rb span.rdy{left:0;transform:none;white-space:nowrap}
-.swap{color:rgba(255,255,255,.72)!important;width:66px!important;height:66px!important}.swap svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));width:42px;height:42px;fill:currentColor;stroke:none}
+.swap{width:54px!important;height:54px!important;right:10px!important;bottom:10px!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}.swap svg{width:54px;height:54px;display:block}
 .cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34vh)}
 .cvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 16px 0 24px}
 .cvh h3{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
@@ -182,6 +182,9 @@ body:is(.on-lib,.on-prof,.on-dash):not(.swm) :is(.app,#edit){visibility:hidden!i
 .dbar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.dbar i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.78)}
 .dsh{margin:0 22px 8px;font:500 12px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .dnl{margin:0 4px 20px}.dnow span small{display:block;color:var(--mute);font-size:13px;margin:2px 0 7px}.dnow span b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dnow em{font-style:normal;font-size:13px;color:var(--mute);border:0!important;background:none!important;padding:0!important}
+.dbot{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:12px;padding:18px 16px max(26px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+#dash{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.dsp{justify-content:space-between;padding:0 22px 0 24px!important;color:var(--faint)}.dsp svg{width:24px;height:24px;stroke:var(--mute);fill:none;stroke-width:1.6;stroke-linecap:round}
 .prof .lsub{margin:0 22px;font-size:13px;color:var(--mute)}
 .gen{display:flex;flex-direction:column;justify-content:space-between;padding:14% 12% 12%;font-family:Newsreader,Georgia,serif}
 .gen i{display:block;width:32%;height:1px;background:currentColor;opacity:.6}
@@ -204,8 +207,8 @@ button.pill{cursor:pointer}
 .sum.wait{opacity:.7}
 .bot{position:relative;z-index:20;flex:none;display:flex;align-items:center;gap:12px;padding:18px 16px max(26px,env(safe-area-inset-bottom))}
 .gl,.wh{flex:none}
-#plus svg{stroke-width:2.6}
-.wk{flex:none;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}.wk svg{width:66px;height:66px;display:block}
+#plus svg,.dpl svg{stroke-width:2.6}
+.wk{display:none!important;flex:none;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}.wk svg{width:66px;height:66px;display:block}
 .flt{flex:0 1 auto;max-width:100%;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 14px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;color:var(--ink);white-space:nowrap}
 .flt span{overflow:hidden;text-overflow:ellipsis}
 .flt svg{flex:none;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;opacity:.7}
@@ -287,12 +290,16 @@ button.pill{cursor:pointer}
 .row.send::after{content:'';flex:none;width:4px;height:150px;background:#fff;border-radius:2px}
 /* add a book: search online or scan a barcode */
 .adp .cvh{padding-bottom:14px}
+.adp{padding-bottom:0;bottom:auto;top:var(--vvt,0px);height:var(--vvh,100%)}
+.adp .arow{order:3;padding:18px 16px max(26px,env(safe-area-inset-bottom));gap:12px}
+.adp:focus-within .arow{padding-bottom:12px}
+.adp .al{order:2;display:flex;flex-direction:column;padding:10px 0 0}.adp .al>:first-child{margin-top:auto}
 .arow{display:flex;gap:10px;align-items:center;padding:0 16px}
-.sp.aq{flex:1;height:58px;padding:0 18px}
+.sp.aq{flex:1;height:66px;padding:0 24px}
 #aq{width:100%;font:inherit;letter-spacing:inherit;color:var(--ink);caret-color:var(--ink);background:transparent;border:0;outline:none;padding:0;-webkit-appearance:none;appearance:none;border-radius:0}
 #aq::placeholder{color:var(--faint);opacity:1}
 #aq::-webkit-search-cancel-button{display:none}
-.scb{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
+.scb{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
 .scb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .al{flex:1;overflow:auto;overscroll-behavior:contain;padding:10px 0 20px}
 .al .hint{padding:14px 24px}
@@ -455,7 +462,7 @@ body.srch .stage{visibility:hidden}
 <div class="lib" id="lib" hidden aria-label="All books"></div>
 <div class="prof" id="prof" hidden></div>
 <div class="prof" id="dash" hidden></div>
-<nav class="ptabs" id="ptabs"><button type="button" data-pg="lib" data-ta="tabLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4.5 4.5v15M8.5 4.5v15M12.5 7v12.5M16.2 6.6l3.6 12.4M3 19.5h18"/></svg></button><button type="button" data-pg="main" data-ta="tabOne" aria-label="Book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 8h6"/></svg></button><button type="button" data-pg="prof" data-ta="tabProf" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.8 3.9-5.8 7.5-5.8s6.6 2 7.5 5.8"/></svg></button></nav>
+<nav class="ptabs" id="ptabs"><button type="button" data-pg="dash" data-ta="tabHome" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg></button><button type="button" data-pg="lib" data-ta="tabLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4.5 4.5v15M8.5 4.5v15M12.5 7v12.5M16.2 6.6l3.6 12.4M3 19.5h18"/></svg></button><button type="button" data-pg="main" data-ta="tabOne" aria-label="Book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 8h6"/></svg></button><button type="button" data-pg="prof" data-ta="tabProf" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.8 3.9-5.8 7.5-5.8s6.6 2 7.5 5.8"/></svg></button></nav>
 <div class="cvx nts" id="nts" hidden role="dialog" aria-label="Notes">
   <div class="cvh nhd"><div class="nbk"><img id="ntI" alt=""><div><h3 data-t="notesH">Notes</h3><p class="meta" id="ntM"></p></div></div><button class="cx" id="ntX" type="button" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="nl" id="ntL"></div>
@@ -483,7 +490,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.16.0';
+const VERSION='1.17.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -496,7 +503,7 @@ const L10N={
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
-  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',dashT:'Overview',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
+  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books',
   notesH:'Notes',kNote:'Note',kThought:'Thought',kQuote:'Quote',notePh:'Write a note or a thought…',quotePh:'Type or paste the passage…',pageL:'Page',pageS:p=>'p. '+p,addNote:'Add note',photoQuote:'Quote from photo',
   noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Select the passage',ocrHint:'Drag the frame over the lines you want to quote.',readText:'Read text',retake:'Retake',
@@ -512,7 +519,7 @@ const L10N={
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
-  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',dashT:'Özet',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
+  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster',
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
   noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı seç',ocrHint:'Çerçeveyi alıntılamak istediğin satırların üzerine getir.',readText:'Metni oku',retake:'Yeniden çek',
@@ -550,7 +557,7 @@ function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');books=(A
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(books));return true}catch(e){toast(t('full'));return false}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
-const SWAP=()=>'<button class="swap" type="button" aria-label="'+t('editBook')+'"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>';
+const SWAP=k=>'<button class="swap" type="button" aria-label="'+t('editBook')+'"><svg viewBox="0 0 54 54" aria-hidden="true"><defs><mask id="pk'+k+'" maskUnits="userSpaceOnUse" x="0" y="0" width="54" height="54"><rect width="54" height="54" fill="#fff"/><path transform="translate(12.6 12.6) scale(1.2)" fill="#000" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></mask></defs><circle cx="27" cy="27" r="27" fill="#fff" mask="url(#pk'+k+')"/></svg></button>';
 /* a cover keeps its own shape (square, wide, narrow): it fits inside the 2:3 slot and stands on the slot's bottom edge */
 function fitCv(im){const w=im.naturalWidth,h=im.naturalHeight,c=im.closest('.card');if(!w||!h||!c)return;
   const r=w/h;im.style.aspectRatio=w+'/'+h;im.classList.toggle('tall',r<2/3);c.classList.add('fit');c.style.setProperty('--bw',r<2/3?(r*150).toFixed(2)+'%':'100%')}
@@ -563,7 +570,7 @@ function paintBars(){[...track.children].forEach((el,i)=>{const b=vis[i];if(!b)r
 function coverHTML(b){
   const c=okCol(b.color)?b.color:hue(b.title);
   const gen=`<div class="gen" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}"><i></i><b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>`;
-  return gen+rbHTML(b)+(okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onload="fitCv(this)" onerror="this.remove()">`:'');
+  return gen+rbHTML(b)+(okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onload="fitCv(this)" onerror="this.remove()">`:'')+SWAP(esc(b.id).replace(/[^\w-]/g,''));
 }
 
 /* ---------- shelf ---------- */
@@ -741,6 +748,7 @@ function shelfSearch(term){const n=norm(term),list=books.filter(b=>norm(b.title+
     const id=el.dataset.id;if(FL&&!visible().some(b=>b.id===id)){FL=null;saveSH()}shape='';render(id)})}
 /* add panel: search online (or type an ISBN), or scan a barcode */
 function openAdd(term){closeDD();q.blur();exitSrch();const I=$('#aq');I.value=term||'';$('#adp').hidden=false;ad('');if(term)runAdd();setTimeout(()=>{try{I.focus({preventScroll:true})}catch(e){}},60)}
+if(window.visualViewport){const vv=visualViewport,vf=()=>{const r=document.documentElement.style;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px')};vv.addEventListener('resize',vf);vv.addEventListener('scroll',vf);vf()}
 function closeAdd(){$('#adp').hidden=true;qCtl?.abort();clearTimeout(qTimer);qSeq++;$('#aq').blur()}
 function runAdd(){clearTimeout(qTimer);const term=$('#aq').value.trim();if(term.length<2){qCtl?.abort();qSeq++;ad('');return}
   if(!$('#ares').querySelector('.r'))ad(`<p class="hint dots">${esc(t('searching'))}</p>`);qTimer=setTimeout(()=>suggest(term),300)}
@@ -1126,7 +1134,7 @@ function renderLib(){
 }
 function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';render(bookId||null)}
 /* pages, in swipe order (the loop wraps): shelf · single book · profile */
-const PAGES=['lib','main','prof'];let PAGE='main';
+const PAGES=['dash','lib','main','prof'];let PAGE='main';
 const pgEl=n=>n==='main'?$('.app'):$('#'+n);
 /* anim: fade the page in (tab tap, logo). A swipe brings the page in by itself, so no fade then,
    and the page that the finger already pulled in is left as it is (no re-render, no restarted fade). */
@@ -1148,7 +1156,8 @@ function renderDash(){const all=stat(books),cy=new Date().getFullYear(),dn=books
   const bar=v=>`<div class="dbar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
   const gl=goal?`<div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${yr} / ${goal}</b></div>${bar(yr/goal*100)}</div>`:`<div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${yr}</b></div></div>`;
   const now=rd.slice().sort((a,b)=>(b.touched||b.added||0)-(a.touched||a.added||0)).map(b=>{const p=Math.round(b.progress||0);return `<button class="r dnow" data-id="${esc(b.id)}">${thumbHTML(b)}<span><b>${esc(b.title)}</b><small>${esc(b.author||'')}</small>${bar(p)}</span><em>${p}%</em></button>`}).join('');
-  $('#dash').innerHTML=`<h2>${esc(t('dashT'))}</h2>${gl}${now?`<h3 class="dsh">${esc(t('nowReading'))}</h3><div class="dnl">${now}</div>`:''}<h3 class="dsh">${esc(t('statsT'))}</h3><div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(pg.toLocaleString(LANG==='tr'?'tr-TR':'en-GB'),t('readPagesL'))+c(all.pct+'%',t('pShelf'))}</div>`;
+  $('#dash').innerHTML=`<h2>${esc(t('dashT'))}</h2>${gl}${now?`<h3 class="dsh">${esc(t('nowReading'))}</h3><div class="dnl">${now}</div>`:''}<h3 class="dsh">${esc(t('statsT'))}</h3><div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(pg.toLocaleString(LANG==='tr'?'tr-TR':'en-GB'),t('readPagesL'))+c(all.pct+'%',t('pShelf'))}</div><div class="dbot"><button class="sp dsp" type="button"><span>${esc(t('searchShelf'))}</span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></button><button class="wh dpl" type="button" aria-label="${esc(t('addBook'))}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+  $('#dash').querySelector('.dpl').onclick=()=>openAdd();$('#dash').querySelector('.dsp').onclick=()=>{goPage('main');document.body.classList.add('srch');q.focus({preventScroll:true})};
   $('#dash').querySelectorAll('.dnow').forEach(el=>el.onclick=()=>{const id=el.dataset.id;if(FL&&!visible().some(b=>b.id===id)){FL=null;saveSH()}goPage('main');shape='';render(id)})}
 function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#pT').textContent=title;const num=type==='number';I.type='text';I.inputMode=num?'numeric':'text';if(num)I.setAttribute('pattern','[0-9]*');else I.removeAttribute('pattern');I.placeholder=ph||'';I.value=val??'';$('#psh').hidden=false;
   const sel=()=>{try{I.focus({preventScroll:true});I.select()}catch(e){}};sel();setTimeout(()=>{if(document.activeElement!==I)sel()},60);
@@ -1232,7 +1241,7 @@ const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#nts').hidden&&$('#nsh').hidden&&$(
 function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
   [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
 function pgClear(){document.body.classList.remove('swp','swm');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
-document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!books.length||!quiet()||PAGE==='dash')return;const t=e.touches[0];
+document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!books.length||!quiet())return;const t=e.touches[0];
   if(e.target.closest('input,textarea,.sb,.pbw,#sp,#res'))return;
   PG.s={x:t.clientX,y:t.clientY,t:Date.now(),from:PAGE,go:false,row:e.target.closest('.row'),trk:e.target.closest('.track')}},{passive:true});
 document.addEventListener('touchmove',e=>{const s=PG.s;if(!s||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
@@ -1250,7 +1259,7 @@ document.addEventListener('touchend',pgEnd);document.addEventListener('touchcanc
 function pgDots(){document.querySelectorAll('#ptabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.pg===PAGE));
   document.querySelectorAll('#ptabs [aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
   document.body.classList.toggle('on-lib',PAGE==='lib');document.body.classList.toggle('on-prof',PAGE==='prof');document.body.classList.toggle('on-dash',PAGE==='dash')}
-$('#brand').onclick=()=>{if(quiet())goPage(PAGE==='dash'?DPREV:'dash')};
+$('#brand').onclick=()=>{if(quiet())goPage('dash')};
 document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{if(quiet())goPage(b.dataset.pg)});
 /* tabs sit at the screen's centre, or just right of the wordmark on phones too narrow for that */
 function placeTabs(){const T=$('#ptabs'),B=$('#brand').getBoundingClientRect(),w=T.offsetWidth;if(!w||!B.width)return;T.style.left=Math.max(innerWidth/2,B.right+8+w/2)+'px'}
