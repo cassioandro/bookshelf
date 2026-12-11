@@ -348,7 +348,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.3';
+const VERSION='1.9.4';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -526,10 +526,10 @@ async function olSearch(t,signal){
   return(j.docs||[]).map(d=>({title:d.title,author:(d.author_name||[])[0]||'',year:d.first_publish_year||null,cover:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`:'',thumb:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-S.jpg`:'',pages:d.number_of_pages_median||null,ol:d.key||'',subs:(d.subject||[]).slice(0,60)}));
 }
 const gbHi=(id,w)=>`https://books.google.com/books/publisher/content/images/frontcover/${id}?fife=w${w}-h${Math.round(w*1.5)}&source=gbs_api`;
-function gbMap(it){const v=it.volumeInfo||{},img=v.imageLinks||{};return{hi:it.id&&(img.thumbnail||img.smallThumbnail)?gbHi(it.id,900):'',title:v.title+(v.subtitle&&v.title.length<18?': '+v.subtitle:''),author:(v.authors||[])[0]||'',year:parseInt(v.publishedDate)||null,cover:httpsify(img.thumbnail||img.smallThumbnail),thumb:httpsify(img.smallThumbnail||img.thumbnail),pages:v.pageCount||null,desc:v.description||'',cats:v.categories||[]}}
+function gbMap(it){const v=it.volumeInfo||{},img=v.imageLinks||{};return{hi:it.id&&(img.thumbnail||img.smallThumbnail)?gbHi(it.id,900):'',title:v.title+(v.subtitle&&v.title.length<18?': '+v.subtitle:''),author:(v.authors||[])[0]||'',year:parseInt(v.publishedDate)||null,cover:httpsify(img.thumbnail||img.smallThumbnail),thumb:httpsify(img.smallThumbnail||img.thumbnail),pages:v.pageCount||null,desc:v.description||'',cats:v.categories||[],gid:it.id||''}}
 async function gbSearch(t,signal){const j=await getJSON(`${GB}?q=${encodeURIComponent(t)}&maxResults=10&printType=books`,signal);return(j.items||[]).map(gbMap).filter(x=>x.title)}
 function oneLine(d){d=String(d||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();if(!d)return'';
-  const m=d.match(/^.{25,}?[.!?](?=\s+[A-Z"“]|$)/);let s=m?m[0]:d;if(s.length>200)s=s.slice(0,197).replace(/\s+\S*$/,'')+'…';return s}
+  const m=d.match(/^.{25,}?[.!?](?=\s+[\p{Lu}"“]|$)/u);let s=m?m[0]:d;if(s.length>200)s=s.slice(0,197).replace(/\s+\S*$/,'')+'…';return s}
 function genreOf(cats){for(const c of cats||[]){const parts=String(c).split('/').map(s=>s.trim()).filter(p=>p&&!/^general$/i.test(p));const g=parts[parts.length-1];if(g)return g.split(/\s+/).slice(0,3).join(' ')}return''}
 function coverInfo(src){return new Promise(done=>{if(!src)return done(null);const im=new Image();let ok=false;if(!src.startsWith('data:'))im.crossOrigin='anonymous';
   im.onload=()=>{try{const W=32,Hh=48,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,Hh);const d=x.getImageData(0,0,W,Hh).data;
@@ -644,17 +644,29 @@ function add(x){
   books.unshift(b);persist();if(FL){FL=null;saveSH()}shape='';render(b.id);
   enrich(b.id,x);
 }
+let gbOff=0;/* keyless Google Books often answers 429 (daily quota): pause it for 10 min instead of asking again for every book */
+async function gbJSON(url){if(Date.now()<gbOff)throw new Error('gb paused');try{return await getJSON(url)}catch(e){if(/http 429|http 403/.test(e.message))gbOff=Date.now()+6e5;throw e}}
+async function gbDesc(id){if(!id)return'';try{const v=(await gbJSON(`${GB}/${encodeURIComponent(id)}`)).volumeInfo||{};return v.description||''}catch(e){return''}}
+async function olKeyFor(title,author){try{const j=await getJSON(`${OL}/search.json?title=${encodeURIComponent(title)}${author?'&author='+encodeURIComponent(author):''}&limit=5&fields=key,title`);
+  const tn=norm(title).slice(0,10),d=(j.docs||[]).find(d=>{const t=norm(d.title);return t.includes(tn)||tn.includes(t.slice(0,10))});return d?d.key:''}catch(e){return''}}
+const olDesc=w=>{const d=w&&w.description;return typeof d==='string'?d:(d&&d.value)||''};
 async function gbFind(qq,title){
-  try{const items=(await getJSON(`${GB}?q=${encodeURIComponent(qq)}&maxResults=8&printType=books`)).items||[];const tn=norm(title).slice(0,10);
+  try{const items=(await gbJSON(`${GB}?q=${encodeURIComponent(qq)}&maxResults=8&printType=books`)).items||[];const tn=norm(title).slice(0,10);
     return items.map(it=>({...gbMap(it),lang:(it.volumeInfo||{}).language||''})).filter(v=>{const t=norm(v.title);return t.includes(tn)||tn.includes(t.slice(0,10))})}catch(e){return[]}}
 async function olWork(key){let w=await getJSON(OL+key+'.json');if(w&&w.type&&w.type.key==='/type/redirect'&&w.location)w=await getJSON(OL+w.location+'.json');return w}
 async function wikiLine(title,author){
   const langs=/[çğıöşüÇĞİÖŞÜ]/.test(title+author)?['tr','en']:['en','tr'],tn=norm(title).slice(0,12),an=norm(String(author).split(/\s+/).pop()||'');
+  const bookish=/novel|book|memoir|novella|collection|essay|poem|play|non-?fiction|treatise|roman|kitab|eser|öykü|deneme|şiir/i;
+  for(const L of langs){for(const tt of [title,title+(L==='tr'?' (roman)':' (novel)')]){try{
+    const r=await getJSON(`https://${L}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(tt.replace(/ /g,'_'))}`);
+    const d=(r.description||'')+' '+String(r.extract||'').slice(0,300);
+    if(r.type==='standard'&&r.extract&&(bookish.test(d)||(an&&norm(d).includes(an))))return r.extract;
+  }catch(e){}}}
   for(const L of langs){try{
     const j=await getJSON(`https://${L}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=4&gsrsearch=${encodeURIComponent((title+' '+author).trim())}&prop=extracts%7Cdescription&exintro=1&explaintext=1&exsentences=2`);
     const pages=Object.values((j.query||{}).pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
     const p=pages.find(p=>{const t=norm(p.title),d=(p.description||'')+' '+String(p.extract||'').slice(0,300);
-      return(t.includes(tn)||tn.includes(t.slice(0,8)))&&(/novel|book|memoir|novella|collection|essay|poem|play|non-?fiction|treatise|roman|kitab|eser|öykü|deneme|şiir/i.test(d)||(an&&norm(d).includes(an)))});
+      return(t.includes(tn)||tn.includes(t.slice(0,8)))&&(bookish.test(d)||(an&&norm(d).includes(an)))});
     if(p&&p.extract)return p.extract;
   }catch(e){}}
   return'';
@@ -668,10 +680,13 @@ async function enrich(id,x){
     const best=m.find(v=>v.desc&&/^en/.test(v.lang))||m.find(v=>v.desc)||m[0];
     if(best){desc=desc||best.desc||'';if(!cats.length)cats=(m.find(v=>v.cats.length)||best).cats;gbCover=best.cover;pages=best.pages}
     hiList=m.map(v=>v.hi).filter(Boolean).slice(0,2);
+    /* search results often leave the description out: ask for the volumes themselves */
+    for(const v of m.slice(0,3)){if(desc)break;desc=await gbDesc(v.gid)}
   }
-  if(!desc&&b0.ol){try{const w=await olWork(b0.ol);desc=typeof w.description==='string'?w.description:(w.description&&w.description.value)||'';
+  let olKey=b0.ol;if(!desc&&!olKey){olKey=await olKeyFor(b0.title,b0.author);if(olKey)patch.ol=olKey}
+  if(!desc&&olKey){try{const w=await olWork(olKey);desc=olDesc(w);
     if(!cats.length&&Array.isArray(w.subjects))cats=w.subjects.filter(s=>!/fiction in english|accessible|protected|large type|^fiction$/i.test(s)).slice(0,1)}catch(e){}}
-  let subs=[...(b0.subs||[])];if(subs.length<3&&b0.ol){try{const w=await olWork(b0.ol);subs=subs.concat(w.subjects||[])}catch(e){}}
+  let subs=[...(b0.subs||[])];if(subs.length<3&&olKey){try{const w=await olWork(olKey);subs=subs.concat(w.subjects||[])}catch(e){}}
   subs=[...new Set(subs.concat(cats||[]))].slice(0,60);patch.subs=subs;patch.subsAt=Date.now();
   if(!desc)desc=await wikiLine(b0.title,b0.author);
   const s=oneLine(desc);if(s)patch.summary=s;
@@ -1024,7 +1039,8 @@ $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidd
 
 /* ---------- start ---------- */
 load();loadSH();
-books.filter(b=>b.pending||(!b.summary&&(!b.tried||Date.now()-b.tried>864e5))).slice(0,20).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*500));
+const DESC_V=Date.UTC(2026,11,11);/* books looked up before the v1.9.4 sources are retried at once */
+books.filter(b=>b.pending||(!b.summary&&(!b.tried||b.tried<DESC_V||Date.now()-b.tried>864e5))).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*700));
 books.filter(b=>okCover(b.cover)&&!b.palTried&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>paletteFor(b.id),800+i*250));
 books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&!b.sharp&&!b.pending).slice(0,12).forEach((b,i)=>setTimeout(()=>sharpen(b.id),1500+i*700));
 books.filter(b=>!b.subsAt&&!b.pending).slice(0,25).forEach((b,i)=>setTimeout(()=>fetchSubs(b.id),2500+i*600));
