@@ -348,7 +348,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.3';
+const VERSION='1.9.4';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1039,7 +1039,7 @@ $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidd
 
 /* ---------- start ---------- */
 load();loadSH();
-const DESC_V=Date.UTC(2026,11,11);/* books looked up before the v1.9.3 sources are retried at once */
+const DESC_V=Date.UTC(2026,11,11);/* books looked up before the v1.9.4 sources are retried at once */
 books.filter(b=>b.pending||(!b.summary&&(!b.tried||b.tried<DESC_V||Date.now()-b.tried>864e5))).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*700));
 books.filter(b=>okCover(b.cover)&&!b.palTried&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>paletteFor(b.id),800+i*250));
 books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&!b.sharp&&!b.pending).slice(0,12).forEach((b,i)=>setTimeout(()=>sharpen(b.id),1500+i*700));
