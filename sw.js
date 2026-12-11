@@ -1,8 +1,8 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v13';
+const V = 'bookshelf-v14';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './splash/splash.js', './splash/logo.webp'];
 
 self.addEventListener('install', e => {
