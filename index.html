@@ -458,7 +458,7 @@ body.on-prof #plus.flat{transform:perspective(500px) rotateY(0)}
 html body.bdis #plus .pfa{opacity:.45}
 html body[data-bm].kbu .bot{transform:translateY(calc(-1 * var(--kbo,0px)));padding-bottom:10px}
 /* the screens' own bottom buttons are gone: the shared bar does their job */
-#done,#cshDone,#menuDone,#prDone,#gDone,#pOk,#pNo,#tipGo,#cvUse,.nbar,.obt{display:none!important}
+#done,#cshDone,#menuDone,#prDone,#gDone,#wshDone,#hwDone,#pOk,#pNo,#tipGo,#cvUse,.nbar,.obt{display:none!important}
 .sh .sb{padding-bottom:calc(98px + max(26px,env(safe-area-inset-bottom)))}
 .nts,#cvs,.ocr{padding-bottom:calc(92px + max(26px,env(safe-area-inset-bottom)))}
 body.kbu .sh{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
@@ -512,6 +512,70 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
 .adp.out::before,.adp.out .cvh,.adp.out .al{animation:fo .3s ease-in forwards}
 .adp.out #aq{color:transparent;caret-color:transparent}
 @media (prefers-reduced-motion:reduce){.sh.out,.sh.out .sb,.cvx.out,.adp.out .scb{animation:none}}
+/* ---------- Home widgets: a 2-column grid; hold one to move / resize / remove it ---------- */
+.hw{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:74px;grid-auto-flow:row dense;gap:12px;margin:0 22px}
+.wg{position:relative;grid-row:span 2;min-width:0;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:14px 16px;overflow:hidden;text-align:left;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:box-shadow .25s}
+.wg.w{grid-column:span 2}.wg.l{grid-column:span 2;grid-row:span 4}
+.wg .wt{margin:0 0 10px;font:500 11.5px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg .wm{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.wgo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 14px}.wgo span{color:var(--mute);font-size:15px}
+.wgo b{font:300 40px/1 'Inter Tight',sans-serif;letter-spacing:-.02em;white-space:nowrap}.wgo b i{font-style:normal;color:var(--mute)}
+.wg.s .wgo{display:block;margin:2px 0 12px}.wg.s .wgo span{display:block;margin-bottom:8px;font-size:13px}.wg.s .wgo b{font-size:34px}
+.wr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:5px 0;text-align:left;color:inherit}
+.wr .sw,.wc .sw{width:30px;height:45px;border-radius:2px;display:grid;place-items:center;font:600 13px Newsreader,serif;overflow:hidden;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.wr .sw img,.wc .sw img{width:100%;height:100%;object-fit:cover;display:block}
+.wr b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr small{display:block;color:var(--mute);font-size:12.5px;margin:1px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr em{font-style:normal;font-size:12.5px;color:var(--mute)}.wr .dbar{height:4px}
+.wmore{display:block;margin-top:4px;font-size:12.5px;color:var(--mute)}
+.wc{display:flex;gap:10px;flex-wrap:wrap;align-content:flex-start;height:calc(100% - 22px);overflow:hidden}
+.wc button{flex:none;padding:0}.wc .sw{width:50px;height:75px;font-size:20px}
+.wg.s .wc .sw{width:52px;height:78px}
+.w1{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:end;width:100%;text-align:left;color:inherit;padding:0}
+.w1 .sw{width:52px;height:78px;border-radius:2px;display:grid;place-items:center;font:600 20px Newsreader,serif;overflow:hidden;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}.w1 .sw img{width:100%;height:100%;object-fit:cover;display:block}
+.wg.s .w1{grid-template-columns:40px minmax(0,1fr);gap:10px}.wg.s .w1 .sw{width:40px;height:60px;font-size:16px}.w1 b{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:14px;line-height:1.25}.w1 em{display:block;margin-top:4px;font-style:normal;font-size:12.5px;color:var(--mute)}
+.wn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}.wg.l .wn{grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:4px}
+.wn b{display:block;font:300 30px/1 'Inter Tight',sans-serif;letter-spacing:-.02em}.wn span{display:block;margin-top:5px;font-size:12px;color:var(--mute)}
+.wg.l .wn b{font-size:38px}
+.wg.s .wn{grid-template-columns:1fr}.wg.s .wn b{font-size:40px}
+.wq{margin:2px 0 0;font:italic 400 19px/1.32 Newsreader,Georgia,serif;display:-webkit-box;-webkit-line-clamp:var(--ql,3);-webkit-box-orient:vertical;overflow:hidden}
+.wg.s .wq{--ql:4;font-size:16px}.wg.l .wq{--ql:9;font-size:22px}
+.wqb{display:block;margin-top:8px;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hwe{margin:6px 22px;color:var(--mute);font-size:15px}
+/* edit mode */
+.wx{position:absolute;left:8px;top:8px;z-index:3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#111;box-shadow:0 4px 10px -3px rgba(0,0,0,.5);transform:scale(0);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.34,1.5,.55,1),opacity .15s}
+.wx svg{width:14px;height:14px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
+#dash.wed .wx{transform:none;opacity:1;pointer-events:auto}
+.wg .wt{transition:padding .28s cubic-bezier(.34,1.5,.55,1)}#dash.wed .wg .wt{padding-left:26px}
+#dash.wed .wg{animation:wjig .26s ease-in-out infinite alternate}
+#dash.wed .wg:nth-child(3n){animation-delay:-.13s}#dash.wed .wg:nth-child(3n+1){animation-duration:.3s}
+@keyframes wjig{from{transform:rotate(-.7deg) scale(.96)}to{transform:rotate(.7deg) scale(.96)}}
+#dash.wed .wg.sel{animation:none;transform:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 0 0 3px #fff,0 18px 34px -12px rgba(0,0,0,.7);z-index:2}
+#dash.wed .wg>:not(.wx,.wsz){pointer-events:none}
+#dash.wed .wg{touch-action:none}
+.wg.ph{opacity:.18}
+.wgh{position:fixed;z-index:85;pointer-events:none;margin:0;box-shadow:0 34px 60px -16px rgba(0,0,0,.75);animation:none!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.wsz{position:absolute;right:8px;top:8px;z-index:3;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(30,28,27,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);animation:wszin .28s cubic-bezier(.34,1.5,.55,1)}
+@keyframes wszin{from{transform:scale(.4);opacity:0}}
+.wsz button{width:38px;height:30px;border-radius:99px;display:grid;place-items:center;color:var(--ink)}
+.wsz button[aria-pressed=true]{background:#fff;color:#111}
+.wsz svg{width:22px;height:15px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){#dash.wed .wg{animation:none}}
+/* the left mirror of "+": only on Home; the search pill gives it room */
+#wadd{flex:0 0 0px;width:0;min-width:0;margin-right:-12px;overflow:visible;padding:0;transform:scale(.2);opacity:0;pointer-events:none;transition:flex .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.34,1.4,.55,1),opacity .2s}
+#wadd svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:none;opacity:1;pointer-events:auto;transition:flex .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),margin .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.34,1.4,.55,1) .08s,opacity .2s .08s}
+
+/* the widget picker */
+.wpl{display:grid;gap:8px;margin-top:16px}
+.wpi{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;gap:14px;align-items:center;width:100%;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);text-align:left;color:var(--ink)}
+.wpi>i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.wpi>i svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wpi b{display:block;font-weight:500;font-size:16px}.wpi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.wpi>em{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;transition:background .2s,color .2s,transform .3s cubic-bezier(.34,1.5,.55,1)}
+.wpi>em svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wpi[aria-pressed=true]>em{background:rgba(255,255,255,.16);color:#fff;transform:rotate(360deg)}
+.wpn{margin:6px 0 0;color:var(--mute);font-size:13.5px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -547,6 +611,7 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
 </div>
   <div class="bot" id="bot">
     <button class="wk" id="edit" type="button" data-ta="editBook" aria-label="Edit book"><svg viewBox="0 0 66 66" aria-hidden="true"><defs><mask id="pkm" maskUnits="userSpaceOnUse" x="0" y="0" width="66" height="66"><rect width="66" height="66" fill="#fff"/><path transform="translate(16.2 16.2) scale(1.4)" fill="#000" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></mask></defs><circle cx="33" cy="33" r="33" fill="#fff" mask="url(#pkm)"/></svg></button>
+    <button class="wh" id="wadd" type="button" aria-label="Add widgets" data-ta="wPick"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></button>
     <div class="sp" id="sp">
       <span class="bf" id="spf" aria-hidden="true"><i></i><i></i></span>
       <label class="iw"><input id="q" type="search" placeholder="Search shelf" data-tp="searchShelf" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search your shelf" aria-controls="res"><span class="caret" aria-hidden="true"></span></label>
@@ -600,6 +665,15 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
   </div>
 </div>
 <input type="file" id="prF" accept="image/*" hidden>
+<div class="sh" id="wsh" hidden>
+  <div class="sb" role="dialog" aria-label="Widgets">
+    <div class="grab"></div>
+    <div><h3 data-t="wPick">Add widgets</h3><p class="wpn" data-t="wHint">Hold a widget on Home to move it, resize it or take it off.</p></div>
+    <div class="wpl" id="wpl"></div>
+    <button class="pri" id="wshDone" data-t="doneBtn">Done</button>
+  </div>
+</div>
+<button id="hwDone" type="button" hidden>Done</button>
 <div class="sh" id="psh" hidden>
   <div class="sb" role="dialog">
     <div class="grab"></div>
@@ -656,7 +730,7 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.23.0';
+const VERSION='1.24.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -669,7 +743,7 @@ const L10N={
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',bgT:'Background',fluid:'Fluid',solidT:'Solid',autoC:'From books',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
-  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',pMe:'Profile',bioL:'About you',bioPh:'A line about you and your reading',removePhoto:'Remove photo',changePhoto:'Change photo',joined:d=>'Joined '+d,pStats:'Stats',pGoals:'Goals',pFeed:'Feed',pBadges:'Badges',pNotes:'Notes',editProf:'Edit profile',profName:'Your name',goalSoon:'Coming soon: monthly goals and reading streaks.',fAdded:'Added',fDone:'Finished',feedEmpty:'Nothing here yet.',bFirst:'First book',b5:'5 books',b10:'10 books',b1k:'1,000 pages',b5k:'5,000 pages',bGoal:'Goal reached',bNote:'First note',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
+  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',pMe:'Profile',bioL:'About you',bioPh:'A line about you and your reading',removePhoto:'Remove photo',changePhoto:'Change photo',joined:d=>'Joined '+d,pStats:'Stats',pGoals:'Goals',pFeed:'Feed',pBadges:'Badges',pNotes:'Notes',editProf:'Edit profile',profName:'Your name',goalSoon:'Coming soon: monthly goals and reading streaks.',fAdded:'Added',fDone:'Finished',feedEmpty:'Nothing here yet.',bFirst:'First book',b5:'5 books',b10:'10 books',b1k:'1,000 pages',b5k:'5,000 pages',bGoal:'Goal reached',bNote:'First note',dashT:'Home',wPick:'Add widgets',wHint:'Hold a widget on Home to move it, resize it or take it off.',wGoal:'Yearly goal',wRecent:'Recently finished',wNext:'Up next',wQuote:'A quote',wGoalD:'Books finished this year against your goal',wNowD:'Books you are reading, with progress',wStatsD:'Counts from your shelf',wRecentD:'Covers of the books you finished last',wNextD:'Books waiting to be started',wQuoteD:'A random quote from your notes',wNoGoal:'Tap to set a goal',wNoNow:'Nothing on the go right now',wNoRecent:'No finished books yet',wNoNext:'No books waiting',wNoQuote:'Quotes you save in a book’s notes show up here',wRemove:'Remove',wEmpty:'Home is empty. Add widgets with the button at the bottom left.',wMore:n=>'+'+n+' more',szS:'Small',szW:'Wide',szL:'Large',thisYearS:'This year',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books',
   notesH:'Notes',kNote:'Note',kThought:'Thought',kQuote:'Quote',notePh:'Write a note or a thought…',quotePh:'Type or paste the passage…',pageL:'Page',pageS:p=>'p. '+p,addNote:'Add note',photoQuote:'Quote from photo',
   noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Highlight the passage',ocrHint:'Press and drag over the lines you want to quote.',useQuote:'Use as quote',tipH:'Before you shoot',tipTx:'Photograph only that page, straight on and without glare or reflections. Flat, well-lit pages read best.',tipGo:'Take the photo',tipNever:"Don't show again",ocrSel:n=>`${n} word${n>1?'s':''} highlighted`,retake:'Retake',
@@ -685,7 +759,7 @@ const L10N={
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',bgT:'Arka plan',fluid:'Akışkan',solidT:'Düz',autoC:'Kitaplardan',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
-  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',pMe:'Profil',bioL:'Hakkında',bioPh:'Kendinden ve okumalarından bir satır',removePhoto:'Fotoğrafı kaldır',changePhoto:'Fotoğrafı değiştir',joined:d=>'Katılım: '+d,pStats:'İstatistik',pGoals:'Hedefler',pFeed:'Akış',pBadges:'Rozetler',pNotes:'Not',editProf:'Profili düzenle',profName:'Adın',goalSoon:'Yakında: aylık hedefler ve okuma serisi.',fAdded:'Rafa ekledin',fDone:'Bitirdin',feedEmpty:'Henüz bir şey yok.',bFirst:'İlk kitap',b5:'5 kitap',b10:'10 kitap',b1k:'1.000 sayfa',b5k:'5.000 sayfa',bGoal:'Hedef tamam',bNote:'İlk not',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
+  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',pMe:'Profil',bioL:'Hakkında',bioPh:'Kendinden ve okumalarından bir satır',removePhoto:'Fotoğrafı kaldır',changePhoto:'Fotoğrafı değiştir',joined:d=>'Katılım: '+d,pStats:'İstatistik',pGoals:'Hedefler',pFeed:'Akış',pBadges:'Rozetler',pNotes:'Not',editProf:'Profili düzenle',profName:'Adın',goalSoon:'Yakında: aylık hedefler ve okuma serisi.',fAdded:'Rafa ekledin',fDone:'Bitirdin',feedEmpty:'Henüz bir şey yok.',bFirst:'İlk kitap',b5:'5 kitap',b10:'10 kitap',b1k:'1.000 sayfa',b5k:'5.000 sayfa',bGoal:'Hedef tamam',bNote:'İlk not',dashT:'Ana sayfa',wPick:'Widget ekle',wHint:'Ana sayfada bir widget’a basılı tut: yerini, boyutunu değiştir ya da kaldır.',wGoal:'Yıllık hedef',wRecent:'Son bitirdiklerim',wNext:'Sıradakiler',wQuote:'Bir alıntı',wGoalD:'Bu yıl bitirdiklerin ve hedefin',wNowD:'Okuduğun kitaplar ve ilerlemen',wStatsD:'Rafından sayılar',wRecentD:'En son bitirdiğin kitapların kapakları',wNextD:'Başlamayı bekleyen kitaplar',wQuoteD:'Notlarından rastgele bir alıntı',wNoGoal:'Hedef koymak için dokun',wNoNow:'Şu an okuduğun kitap yok',wNoRecent:'Henüz bitirilen kitap yok',wNoNext:'Bekleyen kitap yok',wNoQuote:'Kitap notlarına kaydettiğin alıntılar burada görünür',wRemove:'Kaldır',wEmpty:'Ana sayfa boş. Sol alttaki tuşla widget ekle.',wMore:n=>'+'+n+' kitap daha',szS:'Küçük',szW:'Geniş',szL:'Büyük',thisYearS:'Bu yıl',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster',
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
   noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı işaretle',ocrHint:'Basılı tut ve alıntılamak istediğin satırların üzerinden geç.',useQuote:'Alıntı olarak kullan',tipH:'Çekmeden önce',tipTx:'Sadece o sayfayı, karşıdan düz ve yansımasız çek. Düz duran, iyi aydınlanmış sayfa en iyi okunur.',tipGo:'Fotoğraf çek',tipNever:'Bir daha gösterme',ocrSel:n=>`${n} kelime işaretlendi`,retake:'Yeniden çek',
@@ -1346,7 +1420,7 @@ const pgEl=n=>n==='main'?$('.app'):$('#'+n);
    and the page that the finger already pulled in is left as it is (no re-render, no restarted fade). */
 function pgShow(n,anim){if(n==='main')return;closeDD();q.blur();if(n==='lib')FACE={};const P=$('#'+n);P.hidden=false;P.scrollTop=0;if(n==='lib')renderLib();else if(n==='dash')renderDash();else{PQ='';renderProf()}
   if(anim){P.classList.remove('ain');void P.offsetWidth;P.classList.add('ain');P.addEventListener('animationend',()=>P.classList.remove('ain'),{once:true})}}
-function goPage(n,shown){if(n!=='main'&&!books.length)return;if(PAGE==='lib'&&n!=='lib')dEnd(true);
+function goPage(n,shown){if(n!=='main'&&!books.length)return;if(n!=='dash'&&HE.on)hwExit();if(PAGE==='lib'&&n!=='lib')dEnd(true);
   if(!shown&&n!==PAGE)pgShow(n,true);if(n!=='lib')$('#lib').hidden=true;if(n!=='prof')$('#prof').hidden=true;if(n!=='dash')$('#dash').hidden=true;if(n==='dash'&&PAGE!=='dash')DPREV=PAGE;PAGE=n;pgDots()}
 let DPREV='main';
 function toggleLib(open){if(open===undefined)open=PAGE!=='lib';if(open)goPage('lib');else if(PAGE==='lib')goPage('main')}
@@ -1398,15 +1472,6 @@ $('#prF').addEventListener('change',async e=>{const f=e.target.files[0];e.target
   try{const img=await createImageBitmap(f),m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=Math.min(360,m);
     const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,c.width,c.height);
     const P=profGet();P.photo=c.toDataURL('image/jpeg',.85);if(profPut(P)){paintPrsh();renderProf()}}catch(err){toast(t('photoErr'))}});
-function renderDash(){const all=stat(books),cy=new Date().getFullYear(),dn=books.filter(b=>b.status==='done'),rd=books.filter(b=>b.status==='reading'),
-  yr=dn.filter(b=>b.finished&&new Date(b.finished).getFullYear()===cy).length,goal=+SH.goal[cy]||0,
-  pg=Math.round(books.reduce((a,b)=>a+(b.status==='done'?(b.pages||0):b.status==='reading'?(b.pages||0)*(b.progress||0)/100:0),0));
-  const c=(v,l)=>`<div><b>${v}</b><span>${esc(l)}</span></div>`;
-  const bar=v=>`<div class="dbar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
-  const gl=goal?`<div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${yr} / ${goal}</b></div>${bar(yr/goal*100)}</div>`:`<div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${yr}</b></div></div>`;
-  const now=rd.slice().sort((a,b)=>(b.touched||b.added||0)-(a.touched||a.added||0)).map(b=>{const p=Math.round(b.progress||0);return `<button class="r dnow" data-id="${esc(b.id)}">${thumbHTML(b)}<span><b>${esc(b.title)}</b><small>${esc(b.author||'')}</small>${bar(p)}</span><em>${p}%</em></button>`}).join('');
-  $('#dash').innerHTML=`<h2>${esc(t('dashT'))}</h2>${gl}${now?`<h3 class="dsh">${esc(t('nowReading'))}</h3><div class="dnl">${now}</div>`:''}<h3 class="dsh">${esc(t('statsT'))}</h3><div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(pg.toLocaleString(LANG==='tr'?'tr-TR':'en-GB'),t('readPagesL'))+c(all.pct+'%',t('pShelf'))}</div>`;
-    $('#dash').querySelectorAll('.dnow').forEach(el=>el.onclick=()=>{const id=el.dataset.id;if(FL&&!visible().some(b=>b.id===id)){FL=null;saveSH()}goPage('main');shape='';render(id)})}
 function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#pT').textContent=title;const num=type==='number';I.type='text';I.inputMode=num?'numeric':'text';if(num)I.setAttribute('pattern','[0-9]*');else I.removeAttribute('pattern');I.placeholder=ph||'';I.value=val??'';$('#psh').hidden=false;
   const sel=()=>{try{I.focus({preventScroll:true});I.select()}catch(e){}};sel();setTimeout(()=>{if(document.activeElement!==I)sel()},60);
   const done=x=>{$('#psh').hidden=true;$('#pOk').onclick=$('#pNo').onclick=I.onkeydown=null;res(x)};
@@ -1485,7 +1550,7 @@ const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
    which slides in from the side the finger comes from. Over the cover track or a shelf row the swipe
    only takes over once that row can't scroll further that way. The page follows the finger and snaps. */
 const PG={s:null};
-const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&$('#prsh').hidden&&!document.body.classList.contains('srch');
+const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#tsh').hidden&&$('#nts').hidden&&$('#ocr').hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#wsh').hidden&&$('#psh').hidden&&!HE.on&&$('#prsh').hidden&&!document.body.classList.contains('srch');
 function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
   [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
 function pgClear(){document.body.classList.remove('swp','swm');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
@@ -1518,6 +1583,115 @@ function placeTabs(){const T=$('#ptabs'),B=$('#brand').getBoundingClientRect(),w
 addEventListener('resize',placeTabs);placeTabs();document.fonts&&document.fonts.ready.then(placeTabs);
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 
+/* ---------- Home: widgets in a 2-column grid. Hold one to move it (drag), resize it (chips on it) or
+   take it off (−); the bar's + becomes Done meanwhile. The button left of the search pill picks widgets. ---------- */
+const HKEY='bookorbis-home-v1';
+const WIC={goal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9"/>',now:'<path d="M5 4.5h9.5a2 2 0 0 1 2 2V20l-5.75-3.5L5 20z"/>',stats:'<path d="M5 19.5V11M10 19.5V5M15 19.5v-7M20 19.5V8.5"/>',
+  recent:'<rect x="4" y="5" width="5" height="14" rx="1"/><rect x="10.5" y="5" width="5" height="14" rx="1"/><path d="M17.5 6.5l2.5.8-3.8 12-2.4-.8"/>',next:'<path d="M5 7h14M5 12h14M5 17h8"/><path d="M16 15l3 2-3 2"/>',quote:'<path d="M9.5 7.5c-2.8.6-4.5 2.8-4.5 5.6V17h5v-5H7.3c.1-1.4 1-2.4 2.6-2.8zM18.5 7.5c-2.8.6-4.5 2.8-4.5 5.6V17h5v-5h-2.7c.1-1.4 1-2.4 2.6-2.8z"/>'};
+const WG={goal:{n:'wGoal',d:'wGoalD',z:['s','w'],s:'w'},now:{n:'nowReading',d:'wNowD',z:['s','w','l'],s:'l'},stats:{n:'statsT',d:'wStatsD',z:['s','w','l'],s:'w'},
+  recent:{n:'wRecent',d:'wRecentD',z:['s','w','l'],s:'w'},next:{n:'wNext',d:'wNextD',z:['s','w','l'],s:'w'},quote:{n:'wQuote',d:'wQuoteD',z:['s','w','l'],s:'w'}};
+let HOME=null;
+function loadHome(){try{const a=JSON.parse(localStorage.getItem(HKEY)||'null');if(Array.isArray(a)){const seen=new Set();
+  HOME=a.filter(x=>x&&WG[x.k]&&!seen.has(x.k)&&seen.add(x.k)).map(x=>({k:x.k,s:WG[x.k].z.includes(x.s)?x.s:WG[x.k].s}));return}}catch(e){}
+  HOME=['goal','now','stats'].map(k=>({k,s:WG[k].s}))}
+function saveHome(){try{localStorage.setItem(HKEY,JSON.stringify(HOME))}catch(e){}}
+loadHome();
+const HE={on:false,sel:null};let WLP=null,WGH=null,WQ=null;
+const dbar=v=>`<div class="dbar"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
+function wData(){const cy=new Date().getFullYear(),dn=books.filter(b=>b.status==='done'),rd=books.filter(b=>b.status==='reading'),wt=books.filter(b=>b.status==='want'),
+  yr=dn.filter(b=>b.finished&&new Date(b.finished).getFullYear()===cy).length,
+  pg=Math.round(books.reduce((a,b)=>a+(b.status==='done'?(b.pages||0):b.status==='reading'?(b.pages||0)*(b.progress||0)/100:0),0));
+  const tm=b=>b.touched||b.added||0;
+  if(!WQ||!books.some(b=>b.id===WQ.b)){const all=[];for(const[id,L]of Object.entries(NOTES||{}))if(books.some(b=>b.id===id))L.forEach(n=>all.push({n,b:id}));
+    const qs=all.filter(x=>x.n.k==='quote'),pool=qs.length?qs:all;WQ=pool.length?pool[Math.floor(Math.random()*pool.length)]:null}
+  return{cy,yr,goal:+SH.goal[cy]||0,pg,dn,rd:rd.sort((a,b)=>tm(b)-tm(a)),wt:wt.sort((a,b)=>tm(b)-tm(a)),
+    fin:dn.slice().sort((a,b)=>(b.finished?+new Date(b.finished):0)-(a.finished?+new Date(a.finished):0)),pct:stat(books).pct}}
+function wBody(w,D){const s=w.s,L=s==='l',S=s==='s',num=v=>v.toLocaleString(LANG==='tr'?'tr-TR':'en-GB');
+  const row=(b,p)=>`<button class="wr" data-b="${esc(b.id)}">${thumbHTML(b)}<span><b>${esc(b.title)}</b><small>${esc(b.author||'')}</small>${p!=null?dbar(p):''}</span>${p!=null?`<em>${p}%</em>`:''}</button>`;
+  const one=(b,x)=>`<button class="w1" data-b="${esc(b.id)}">${thumbHTML(b)}<span><b>${esc(b.title)}</b>${x?`<em>${x}</em>`:''}</span></button>`;
+  const more=n=>n>0?`<span class="wmore">${esc(t('wMore',n))}</span>`:'';
+  const nm=(v,l)=>`<div><b>${v}</b><span>${esc(l)}</span></div>`;
+  switch(w.k){
+  case'goal':return`<div class="wgo"><span>${esc(t('pYear',D.cy))}</span><b>${D.yr}${D.goal?` <i>/ ${D.goal}</i>`:''}</b></div>${D.goal?dbar(D.yr/D.goal*100):`<span class="wm">${esc(t('wNoGoal'))}</span>`}`;
+  case'now':{if(!D.rd.length)return`<span class="wm">${esc(t('wNoNow'))}</span>`;const p=b=>Math.round(b.progress||0);
+    if(S)return one(D.rd[0],p(D.rd[0])+'%');const n=L?4:2;return D.rd.slice(0,n).map(b=>row(b,p(b))).join('')+more(D.rd.length-n)}
+  case'next':{if(!D.wt.length)return`<span class="wm">${esc(t('wNoNext'))}</span>`;
+    if(S)return one(D.wt[0],esc(D.wt[0].author||''));const n=L?4:2;return D.wt.slice(0,n).map(b=>row(b)).join('')+more(D.wt.length-n)}
+  case'recent':{if(!D.fin.length)return`<span class="wm">${esc(t('wNoRecent'))}</span>`;const n=S?2:L?10:5;
+    return`<div class="wc">${D.fin.slice(0,n).map(b=>`<button data-b="${esc(b.id)}" aria-label="${esc(b.title)}">${thumbHTML(b)}</button>`).join('')}</div>`}
+  case'stats':if(S)return`<div class="wn">${nm(books.length,t('pBooks'))}</div><span class="wm" style="margin-top:8px">${D.pct}% · ${esc(t('pShelf'))}</span>`;
+    return`<div class="wn">${nm(books.length,t('pBooks'))+nm(D.rd.length,t('reading'))+nm(D.dn.length,t('done'))+(L?nm(num(D.pg),t('readPagesL'))+nm(D.pct+'%',t('pShelf'))+nm(D.yr,t('thisYearS')):'')}</div>`;
+  case'quote':{const q=WQ;if(!q)return`<span class="wm">${esc(t('wNoQuote'))}</span>`;const b=books.find(x=>x.id===q.b);
+    return`<p class="wq">${esc(q.n.tx)}</p><span class="wqb">${esc(b?b.title:'')}${q.n.page?' · '+esc(String(q.n.page)):''}</span>`}}
+  return''}
+const WX='<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>';
+function wHTML(w,D){return`<div class="wg ${w.s}${HE.on&&HE.sel===w.k?' sel':''}" data-k="${w.k}"><button class="wx" type="button" data-wx="1" aria-label="${esc(t('wRemove'))}">${WX}</button><h4 class="wt">${esc(t(WG[w.k].n))}</h4>${wBody(w,D)}${HE.on&&HE.sel===w.k?szHTML(w):''}</div>`}
+function shapeSVG(k){const u=8,g=2,c=(i,j,w,h)=>`<rect x="${1+i*(u+g)}" y="${1+j*(u+g)/2}" width="${w*u+(w-1)*g}" height="${h*(u/2)+(h-1)*g/2+(h>1?(u/2):0)}" rx="1.4"/>`;
+  const gh=[[0,0],[1,0]].map(([i])=>`<rect x="${1+i*(u+g)}" y="1" width="${u}" height="13" rx="1.4" opacity=".22"/>`).join('');
+  const p={s:`<rect x="1" y="1" width="${u}" height="6" rx="1.4"/>`,w:`<rect x="1" y="1" width="${2*u+g}" height="6" rx="1.4"/>`,l:`<rect x="1" y="1" width="${2*u+g}" height="13" rx="1.4"/>`}[k];
+  return`<svg viewBox="0 0 20 15">${gh}${p}</svg>`}
+function szHTML(w){return`<div class="wsz">${WG[w.k].z.map(z=>`<button type="button" data-sz="${z}" aria-pressed="${w.s===z}" aria-label="${esc(t('sz'+z.toUpperCase()))}">${shapeSVG(z)}</button>`).join('')}</div>`}
+function renderDash(){const D=wData(),P=$('#dash');
+  P.innerHTML=`<h2>${esc(t('dashT'))}</h2><div class="hw" id="hw">${HOME.map(w=>wHTML(w,D)).join('')}</div>${HOME.length?'':`<p class="hwe">${esc(t('wEmpty'))}</p>`}`;
+  P.classList.toggle('wed',HE.on)}
+function hwFlip(fn){const hw=$('#hw'),els=[...hw.children],r0=new Map(els.map(el=>[el,el.getBoundingClientRect()]));fn();
+  [...$('#hw').children].forEach(el=>{const a=r0.get(el);if(!a||el.classList.contains('ph'))return;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
+    if(Math.abs(dx)+Math.abs(dy)+Math.abs(sx-1)+Math.abs(sy-1)<.5)return;el.animate([{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+function hwSel(k){HE.sel=k;$$w().forEach(el=>{const on=el.dataset.k===k;el.classList.toggle('sel',on);const z=el.querySelector('.wsz');if(on&&!z){const w=HOME.find(x=>x.k===k);el.insertAdjacentHTML('beforeend',szHTML(w))}else if(!on&&z)z.remove()})}
+const $$w=()=>[...document.querySelectorAll('#hw>.wg')];
+function hwEnter(k){HE.on=true;$('#dash').classList.add('wed');hwSel(k);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}syncBar()}
+function hwExit(){if(!HE.on)return;HE.on=false;HE.sel=null;$('#dash').classList.remove('wed');$$w().forEach(el=>{el.classList.remove('sel');const z=el.querySelector('.wsz');if(z){z.style.transition='transform .2s,opacity .2s';z.style.transform='scale(.4)';z.style.opacity='0';setTimeout(()=>z.remove(),200)}});syncBar()}
+$('#hwDone').onclick=hwExit;
+function hwSize(k,z){const w=HOME.find(x=>x.k===k);if(!w||w.s===z)return;w.s=z;saveHome();const D=wData();
+  hwFlip(()=>{const el=$$w().find(e=>e.dataset.k===k),tmp=document.createElement('div');tmp.innerHTML=wHTML(w,D);el.replaceWith(tmp.firstElementChild)})}
+function hwRemove(k){const el=$$w().find(e=>e.dataset.k===k);if(!el)return;HOME=HOME.filter(x=>x.k!==k);saveHome();if(HE.sel===k)HE.sel=null;
+  el.animate([{transform:'scale(.96)',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  setTimeout(()=>{hwFlip(()=>el.remove());if(!HOME.length){hwExit();renderDash()}},190)}
+function hwOrder(){HOME=$$w().map(el=>HOME.find(x=>x.k===el.dataset.k)).filter(Boolean);saveHome()}
+const dashEl=$('#dash');
+dashEl.addEventListener('contextmenu',e=>{if(e.target.closest('.wg'))e.preventDefault()});
+dashEl.addEventListener('pointerdown',e=>{const el=e.target.closest('#hw>.wg');if(!el||e.button>0)return;
+  if(HE.on&&e.target.closest('.wx,.wsz'))return;
+  WLP={el,k:el.dataset.k,sx:e.clientX,sy:e.clientY,pid:e.pointerId,armed:false,drag:false,fired:false};
+  if(HE.on){hwSel(WLP.k);WLP.armed=true;WLP.fired=true}
+  else WLP.t=setTimeout(()=>{if(!WLP||WLP.moved)return;WLP.armed=true;WLP.fired=true;PG.s=null;hwEnter(WLP.k)},430)});
+/* touch: once armed the finger is ours (no scroll, no page swipe), so the drag follows touchmove */
+function hwMove(x,y){if(!WLP)return;const dx=x-WLP.sx,dy=y-WLP.sy;
+  if(!WLP.armed){if(Math.hypot(dx,dy)>9){WLP.moved=true;clearTimeout(WLP.t)}return}
+  if(!WLP.drag&&Math.hypot(dx,dy)>6)hwDragStart();if(WLP.drag)hwDragMove(x,y)}
+dashEl.addEventListener('touchmove',e=>{if(!WLP)return;const t=e.touches[0];if(WLP.armed)e.preventDefault();WLP.tch=true;hwMove(t.clientX,t.clientY)},{passive:false});
+addEventListener('pointermove',e=>{if(!WLP||e.pointerId!==WLP.pid||e.pointerType==='touch')return;hwMove(e.clientX,e.clientY)});
+function hwDragStart(){const el=WLP.el,r=el.getBoundingClientRect();WLP.drag=true;WLP.r=r;
+  WGH=el.cloneNode(true);WGH.classList.add('wgh');WGH.classList.remove('sel');WGH.querySelectorAll('.wsz,.wx').forEach(x=>x.remove());
+  Object.assign(WGH.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(WGH);el.classList.add('ph');WLP.last=null;hwAuto()}
+function hwDragMove(x,y){WLP.x=x;WLP.y=y;WGH.style.transform=`translate(${x-WLP.sx}px,${y-WLP.sy}px) scale(1.05)`;
+  const tg=document.elementFromPoint(x,y),w=tg&&tg.closest&&tg.closest('#hw>.wg');
+  if(!w||w===WLP.el||w===WLP.last)return;WLP.last=w;
+  hwFlip(()=>{const all=$$w(),a=all.indexOf(WLP.el),b=all.indexOf(w);if(a<b)w.after(WLP.el);else w.before(WLP.el)})}
+function hwAuto(){if(!WLP||!WLP.drag)return;const y=WLP.y||0,H=innerHeight;let v=0;if(y&&y<140)v=-Math.min(14,(140-y)/5);else if(y>H-170)v=Math.min(14,(y-(H-170))/5);
+  if(v){dashEl.scrollTop+=v;if(WLP.x)hwDragMove(WLP.x,WLP.y)}requestAnimationFrame(hwAuto)}
+function hwEnd(){if(!WLP)return;clearTimeout(WLP.t);const L=WLP;WLP=null;
+  if(L.drag&&WGH){const g=WGH;WGH=null;const r=L.el.getBoundingClientRect();g.style.transition='transform .24s cubic-bezier(.2,.8,.2,1)';g.style.transform=`translate(${r.left-L.r.left}px,${r.top-L.r.top}px) scale(1)`;
+    setTimeout(()=>{g.remove();L.el.classList.remove('ph')},250);hwOrder()}
+  HE.just=L.fired;setTimeout(()=>HE.just=false,80)}
+addEventListener('pointerup',hwEnd);addEventListener('pointercancel',e=>{if(WLP&&WLP.armed&&e.pointerType==='touch')return;hwEnd()});addEventListener('touchend',hwEnd);addEventListener('touchcancel',hwEnd);
+dashEl.addEventListener('click',e=>{
+  if(HE.on){const x=e.target.closest('[data-wx]');if(x){hwRemove(x.closest('.wg').dataset.k);return}
+    const z=e.target.closest('[data-sz]');if(z){hwSize(z.closest('.wg').dataset.k,z.dataset.sz);return}
+    if(!HE.just&&!e.target.closest('.wg'))hwExit();return}
+  if(HE.just)return;
+  const b=e.target.closest('[data-b]');if(b){const id=b.dataset.b;if(FL&&!visible().some(x=>x.id===id)){FL=null;saveSH()}goPage('main');shape='';render(id);return}
+  const g=e.target.closest('.wg[data-k="goal"]');if(g){const cy=new Date().getFullYear();ask(t('goalTitle',cy),'','number',SH.goal[cy]||'').then(n=>{if(n===null)return;const v=Math.max(0,Math.min(999,parseInt(n,10)||0));if(v)SH.goal[cy]=v;else delete SH.goal[cy];saveSH();renderDash()});return}
+  const q=e.target.closest('.wg[data-k="quote"]');if(q&&WQ){const id=WQ.b;goPage('main');shape='';render(id);openNotes(id)}});
+/* the picker: every widget, tap to put it on Home or take it off */
+function paintWsh(){$('#wpl').innerHTML=Object.keys(WG).map(k=>{const on=HOME.some(x=>x.k===k);return`<button class="wpi" type="button" data-k="${k}" aria-pressed="${on}"><i><svg viewBox="0 0 24 24">${WIC[k]}</svg></i><span><b>${esc(t(WG[k].n))}</b><small>${esc(t(WG[k].d))}</small></span><em>${on?BI.ok:BI.plus}</em></button>`}).join('')}
+function openWsh(){if(HE.on)hwExit();paintWsh();$('#wsh').hidden=false;syncBar()}
+function closeWsh(){$('#wsh').hidden=true}
+$('#wadd').onclick=()=>{if(PAGE!=='dash')return;if(!$('#wsh').hidden)closeWsh();else openWsh()};
+$('#wshDone').onclick=closeWsh;
+$('#wsh').addEventListener('click',e=>{if(e.target===$('#wsh')){closeWsh();return}const x=e.target.closest('.wpi');if(!x)return;const k=x.dataset.k;
+  if(HOME.some(w=>w.k===k))HOME=HOME.filter(w=>w.k!==k);else HOME.push({k,s:WG[k].s});saveHome();WQ=null;paintWsh();renderDash();
+  const el=$$w().find(e=>e.dataset.k===k);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})});
 /* ---------- notes, thoughts and quotes (kept on this phone, separate from the book list) ---------- */
 const NKEY='bookorbis-notes-v1',KN={note:'kNote',thought:'kThought',quote:'kQuote'};
 let NOTES={};
@@ -1574,8 +1748,10 @@ function barCfg(){const on=s=>!$(s).hidden,D=(k,b)=>({m:'one',R:[BI.ok,t(k),b]})
   if(on('#cvs'))return D('useCover','#cvUse');
   if(on('#gsh'))return D('doneBtn','#gDone');
   if(on('#prsh'))return D('doneBtn','#prDone');
+  if(on('#wsh'))return D('doneBtn','#wshDone');
   if(on('#menu'))return D('doneBtn','#menuDone');
   if(!sheet.hidden)return D('doneBtn','#done');
+  if(HE.on&&PAGE==='dash')return D('doneBtn','#hwDone');
   if(on('#nts'))return composing()?{m:'cx',L:[BI.x,'','#nCam'],R:[BI.ok,t('save'),'#nAdd']}:{m:'pair',L:[BI.cam,t('photoQuote'),'#nCam'],R:[BI.plus,t('addNote'),'#nAdd']};
   return null}
 function face(el,h,inst){const[a,b]=el.children,cur=a.classList.contains('on')?a:b.classList.contains('on')?b:null;if(cur?cur._h===h:!h)return;
@@ -1602,7 +1778,7 @@ function softHide(el,ms,start,end){let tm=0,cl=false;
       cl=true;el.classList.add('out');start&&start();tm=setTimeout(()=>{cl=false;el.classList.remove('out');HID.set.call(el,true);end&&end();syncBar()},ms)}
     else{if(cl){clearTimeout(tm);cl=false;el.classList.remove('out')}HID.set.call(el,false)}
     syncBar()}})}
-['#sheet','#csh','#menu','#gsh','#psh','#tsh','#prsh'].forEach(s=>softHide($(s),260));
+['#sheet','#csh','#menu','#gsh','#wsh','#psh','#tsh','#prsh'].forEach(s=>softHide($(s),260));
 ['#nts','#cvs'].forEach(s=>softHide($(s),250));
 softHide($('#ocr'),0);
 {const A=$('#adp');softHide(A,560,()=>{const I=$('#aq');clearTimeout(A._m);A.querySelector('.p1').textContent=I.value||I.placeholder;A.querySelector('.p2').textContent=t('searchShelf');A.classList.remove('flip','morph');void A.offsetWidth;A.classList.add('morph')},()=>A.classList.remove('morph'))}
