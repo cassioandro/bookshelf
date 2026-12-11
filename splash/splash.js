@@ -39,7 +39,7 @@
 /* Opening screen: static BookOrbis logo for 1 s, then fades into the app. Tap to skip. */
 (function(){
   if (window.__bsSplash) return; window.__bsSplash = 1;
-  var css = '#bs-splash{position:fixed;inset:0;z-index:2147483000;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .3s ease}'
+  var css = '#bs-splash{position:fixed;inset:0;z-index:2147483000;background:#002FA7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .3s ease}'
     + '#bs-splash.bs-out{opacity:0;pointer-events:none}'
     + '#bs-splash img{width:min(42vw,180px);height:auto;aspect-ratio:1;display:block}'
     + '#bs-splash b{font:300 30px/1 "Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:.02em;color:#fff}';
