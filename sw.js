@@ -1,12 +1,12 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v24';
+const V = 'bookshelf-v25';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './splash/splash.js', './splash/logo.webp'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -22,10 +22,11 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // App files: network first so updates arrive, cache when offline.
+  // App files: network first so updates arrive, cache when offline. 'no-cache' asks the server
+  // every time (a cheap 304 when nothing changed) instead of reusing the browser's 10-minute copy.
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then(res => {
           if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(req, copy)); }
           return res;

@@ -372,7 +372,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.11.1';
+const VERSION='1.11.2';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1137,7 +1137,17 @@ books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&(b.sharpV||0)<SH
 books.filter(b=>!b.subsAt&&!b.pending).slice(0,25).forEach((b,i)=>setTimeout(()=>fetchSubs(b.id),2500+i*600));
 applyLang();
 addEventListener('storage',e=>{if(e.key===KEY){load();shape='';render(activeId)}});
-if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* updates: a home-screen app reopened from the background doesn't reload, so look for a new
+   version each time it comes back, and once the new one has taken over, reload into it
+   (right away if nothing is open, otherwise the next time the app is put away). */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+  const had=!!navigator.serviceWorker.controller;let fresh=false;
+  const idle=()=>sheet.hidden&&$('#adp').hidden&&$('#cvs').hidden&&$('#scn').hidden&&$('#psh').hidden&&$('#gsh').hidden&&!document.activeElement?.matches('input,textarea');
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||fresh)return;fresh=true;if(document.visibilityState==='visible'&&idle())location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(fresh)location.reload();return}
+    navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+}
 }
 </script>
 </body>
