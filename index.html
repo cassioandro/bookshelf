@@ -152,6 +152,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .spine.face .fg i{width:32%;height:1px;opacity:.6}.spine.face .fg b{writing-mode:horizontal-tb;font:600 15px/1.05 Newsreader,Georgia,serif;max-height:none;white-space:normal;overflow-wrap:anywhere}
 .spine.face .fg small{writing-mode:horizontal-tb;font-size:9px;max-height:none}
 .spine.face u{position:absolute;left:0;bottom:0;height:3px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.5)}
+/* swiping between pages: both stay visible while the finger moves */
+body.swp:has(#lib:not([hidden])) :is(.app,.mb,.tl,#edit){visibility:visible!important}
+.lib.swp{animation:none}
+.pdots{position:fixed;left:50%;top:calc(var(--st) + 26px);z-index:56;display:flex;gap:7px;transform:translateX(-50%);pointer-events:none}
+.pdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .25s,width .25s}
+.pdots[data-p="0"] i:first-child,.pdots[data-p="1"] i:last-child{background:#fff;width:16px;border-radius:3px}
+body.srch .pdots,body:has(.sh:not([hidden])) .pdots{display:none}
 /* the shelf sits on the same moving colour field as the slide */
 body:has(#lib:not([hidden])) :is(.app,.mb,.tl,#edit){visibility:hidden!important}
 .gen{display:flex;flex-direction:column;justify-content:space-between;padding:14% 12% 12%;font-family:Newsreader,Georgia,serif}
@@ -346,13 +353,14 @@ body.srch .stage{visibility:hidden}
   <button class="cx scx" id="scX" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div class="lib" id="lib" hidden aria-label="All books"></div>
+<div class="pdots" id="pdots" data-p="1" aria-hidden="true"><i></i><i></i></div>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="bkfile" accept="application/json,.json,text/plain" hidden>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.8';
+const VERSION='1.9.9';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -831,7 +839,7 @@ $('#cvDone').onclick=closeCovers;
 $('#cvUse').onclick=()=>{const u=cAlts[cIdx],id=cid,b=books.find(x=>x.id===id);closeCovers();if(!u||!b||u===b.cover)return;save(id,{cover:u,pal:null,palTried:false});paletteFor(id)};
 $('#cvPhoto').onclick=()=>{eid=cid;closeCovers();$('#file').click()};
 
-/* ---------- shelf view: pinch to open, one shelf per main category, A to Z ---------- */
+/* ---------- shelf view: swipe right (or tap the logo) to open, one shelf per main category, A to Z ---------- */
 const GEN=['sf','fan','mys','hor','poe','fic','bio','his','phi','art','soc','sci'],FICT=['sf','fan','mys','hor','poe'],NONF=['bio','his','phi','art','soc','sci'];
 const GRE={sf:/science fiction|sci-?fi|life on other planets|interplanetary|outer space|space (ships?|flight|warfare)|galax|space opera|cyberpunk|steampunk|dystop|utopi|time travel|\baliens?\b|robots?\b|speculative|new weird|weird fiction|bilim ?kurgu/,
   fan:/fantasy|fantastik|\bmagic|dragons?\b|wizards?\b|sword and sorcery|mythical|fairy tales?|imaginary wars/,
@@ -937,7 +945,7 @@ function renderLib(){
 }
 function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';render(bookId||null)}
 function toggleLib(open){const L=$('#lib');if(open===undefined)open=L.hidden;if(open&&!books.length)return;
-  if(open){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}else{L.hidden=true;dEnd(true)}}
+  if(open){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}else{L.hidden=true;dEnd(true)}pgDots()}
 function ask(title,ph,type,val){return new Promise(res=>{const I=$('#pIn');$('#pT').textContent=title;const num=type==='number';I.type='text';I.inputMode=num?'numeric':'text';if(num)I.setAttribute('pattern','[0-9]*');else I.removeAttribute('pattern');I.placeholder=ph||'';I.value=val??'';$('#psh').hidden=false;
   const sel=()=>{try{I.focus({preventScroll:true});I.select()}catch(e){}};sel();setTimeout(()=>{if(document.activeElement!==I)sel()},60);
   const done=x=>{$('#psh').hidden=true;$('#pOk').onclick=$('#pNo').onclick=I.onkeydown=null;res(x)};
@@ -1013,9 +1021,33 @@ track.addEventListener('contextmenu',e=>e.preventDefault());
 $('#brand').onclick=()=>toggleLib(true);
 let pz=null;
 const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-document.addEventListener('touchstart',e=>{if(e.touches.length===2&&!drag&&sheet.hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden)pz={d:tdist(e.touches)||1,done:false}},{passive:true});
-document.addEventListener('touchmove',e=>{if(pz&&!pz.done&&e.touches.length===2&&Math.abs(tdist(e.touches)/pz.d-1)>.18){pz.done=true;toggleLib()}},{passive:true});
-document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
+/* swipe between the two pages, like Instagram: the shelf sits to the left of the slide.
+   On the slide, swipe right anywhere below the covers, or past the first cover; on the shelf, swipe left
+   anywhere outside a shelf row, or past the end of a row. The page follows the finger and snaps. */
+const PG={s:null};
+const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
+function pgSet(dx,anim,s=PG.s){const L=$('#lib'),W=innerWidth;const tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
+  const lx=s.shelf?dx:dx-W,mx=s.shelf?dx+W:dx;L.style.transition=tr;L.style.transform=`translateX(${lx}px)`;
+  document.querySelectorAll('.app,.tl,.mb').forEach(el=>{el.style.transition=tr;el.style.transform=`translateX(${mx}px)`})}
+function pgClear(){const L=$('#lib');L.style.transition=L.style.transform='';L.classList.remove('swp');document.body.classList.remove('swp');
+  document.querySelectorAll('.app,.tl,.mb').forEach(el=>{el.style.transition=el.style.transform=''})}
+document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!books.length||!quiet())return;const t=e.touches[0],L=$('#lib');
+  if(e.target.closest('input,textarea,.sb,.pbw,#sp,#res'))return;
+  PG.s={x:t.clientX,y:t.clientY,t:Date.now(),shelf:!L.hidden,go:false,row:e.target.closest('.row'),trk:e.target.closest('.track')}},{passive:true});
+document.addEventListener('touchmove',e=>{const s=PG.s;if(!s||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+  if(!s.go){if(Math.abs(dx)<12&&Math.abs(dy)<12)return;
+    if(Math.abs(dx)<Math.abs(dy)*1.4||!quiet()){PG.s=null;return}
+    if(s.shelf){if(dx>0){PG.s=null;return}if(s.row&&s.row.scrollLeft+s.row.clientWidth<s.row.scrollWidth-2){PG.s=null;return}}
+    else{if(dx<0){PG.s=null;return}if(s.trk&&track.scrollLeft>2){PG.s=null;return}}
+    s.go=true;s.x0=dx;const L=$('#lib');document.body.classList.add('swp');L.classList.add('swp');
+    if(!s.shelf){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}}
+  e.preventDefault();const W=innerWidth;let d=dx-s.x0;d=s.shelf?Math.max(-W,Math.min(0,d)):Math.max(0,Math.min(W,d));s.d=d;pgSet(d,false)},{passive:false});
+function pgEnd(){const s=PG.s;PG.s=null;if(!s||!s.go)return;const W=innerWidth,d=s.d||0,v=Math.abs(d)/Math.max(1,Date.now()-s.t);
+  const done=Math.abs(d)>W*.28||(v>.45&&Math.abs(d)>40);justDragged=Date.now();
+  pgSet(done?(s.shelf?-W:W):0,true,s);
+  setTimeout(()=>{if(s.shelf){if(done)toggleLib(false)}else if(!done){$('#lib').hidden=true}pgClear();pgDots()},330)}
+document.addEventListener('touchend',pgEnd);document.addEventListener('touchcancel',pgEnd);
+function pgDots(){const D=$('#pdots');if(D)D.dataset.p=$('#lib').hidden?'1':'0'}
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 
 /* ---------- backup / restore ---------- */
