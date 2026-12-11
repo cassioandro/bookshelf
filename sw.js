@@ -1,9 +1,9 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v8';
+const V = 'bookshelf-v9';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
-  './splash/splash.js', './splash/base.webp', './splash/Z.webp', './splash/T.webp', './splash/U.webp', './splash/L0.webp', './splash/L1.webp', './splash/L2.webp', './splash/L3.webp', './splash/L4.webp', './splash/L5.webp', './splash/L6.webp', './splash/L7.webp', './splash/L8.webp'];
+  './splash/splash.js', './splash/logo.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
