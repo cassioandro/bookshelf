@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity 1s}
 .cvl{position:absolute;inset:0;opacity:0;transition:opacity 1s}
 .cvl.on{opacity:1}
-.cvl img{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;object-fit:cover;filter:blur(48px) saturate(1.1);opacity:.8;will-change:transform;animation:var(--a) ease-in-out infinite alternate}
+.cvl img{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;object-fit:cover;filter:blur(30px) saturate(1.1);opacity:.8;will-change:transform;animation:var(--a) ease-in-out infinite alternate}
 /* first layer is a still full-bleed base, so the blurred image's edge never drifts into view as a dark band */.cvl img:nth-child(1){left:-30%;top:-30%;width:160%;height:160%;margin:0;opacity:1;animation:none}.cvl img:nth-child(2){--a:m2 14s;opacity:.6}.cvl img:nth-child(3){--a:m4 19s;opacity:.5}
 .bg.webgl i{display:none}
 .bg{transition:background-color 1s}
@@ -936,7 +936,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.28.1';
+const VERSION='1.29.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1081,16 +1081,24 @@ const H=(h,s,l)=>`hsl(${((h%360)+360)%360} ${Math.max(0,Math.min(100,s))}% ${Mat
 function hsl2rgb(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0),f(8),f(4)]}
 let glTarget=null,cvSrc='';
 const rgb01=hex=>{const n=parseInt(hex.slice(1),16);return[(n>>16)/255,((n>>8)&255)/255,(n&255)/255]};
-function cvMode(src){const L=$('#cvl');if(src){if(src!==cvSrc){cvSrc=src;L.querySelectorAll('img').forEach(i=>i.src=src)}L.classList.add('on');$('#fx').style.opacity=0}else{L.classList.remove('on');$('#fx').style.opacity=1}}
+/* the background only shows the cover heavily blurred, so it gets a 48px copy: far less for the GPU to hold and blur than a 1200px cover */
+const cvTiny=new Map();
+function tinyCover(src,done){if(cvTiny.has(src))return done(cvTiny.get(src));const im=new Image();if(!/^(data|blob):/.test(src))im.crossOrigin='anonymous';
+  im.onload=()=>{let u=src;try{const c=document.createElement('canvas'),k=48/Math.max(im.naturalWidth,im.naturalHeight);c.width=Math.max(4,Math.round(im.naturalWidth*k));c.height=Math.max(4,Math.round(im.naturalHeight*k));
+    const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.8)}catch(e){}cvTiny.set(src,u);done(u)};
+  im.onerror=()=>done(src);im.src=src}
+function cvMode(src){const L=$('#cvl');if(src){if(src!==cvSrc){cvSrc=src;tinyCover(src,u=>{if(cvSrc===src)L.querySelectorAll('img').forEach(i=>i.src=u)})}L.classList.add('on');$('#fx').style.opacity=0}else{L.classList.remove('on');$('#fx').style.opacity=1}}
 const BGP={klein:['#0a2fa8','#3a5bd0','#091a5c','#8fa6ff','#2a1d8a'],sunset:['#ff6a3d','#ffb347','#a3184e','#ffd6a5','#7a1f5c'],forest:['#1f6040','#5b8a4f','#0e2f22','#b4d49a','#2f8f5b'],
   lagoon:['#0f7a80','#22b8b0','#08394a','#a6ece4','#3a6fd5'],rose:['#c4587a','#f2a0b8','#5c1f3a','#ffd6e0','#8e3a6e'],graphite:['#2c2c31','#55555f','#121214','#9a9aa6','#3a3a42']};
 let BGS={c:'auto',solid:false};try{const j=JSON.parse(localStorage.getItem('bookorbis-bg')||'null');if(j&&(j.c==='auto'||BGP[j.c]))BGS={c:j.c,solid:!!j.solid}}catch(e){}
+/* old/weak phones start on Solid unless the user already picked */
+try{if(!localStorage.getItem('bookorbis-bg')&&((navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)))BGS.solid=true}catch(e){}
 if(BGS.solid)$('.bg').classList.add('solid');
 function paintBgMenu(){document.querySelectorAll('[data-bgs]').forEach(x=>x.setAttribute('aria-checked',String((x.dataset.bgs==='1')===BGS.solid)));
   $('#bgSw').innerHTML=['auto',...Object.keys(BGP)].map(k=>`<button class="bsw" type="button" role="radio" data-bgc="${k}" aria-checked="${BGS.c===k}" aria-label="${k==='auto'?esc(t('autoC')):k}" style="background:${k==='auto'?'conic-gradient(#c8502a,#d49a2a,#4f7a4a,#1f7a80,#1f3fb0,#7a3a6e,#c8502a)':`linear-gradient(135deg,${BGP[k][0]},${BGP[k][1]} 55%,${BGP[k][2]})`}"></button>`).join('')}
 function applyBG(){try{localStorage.setItem('bookorbis-bg',JSON.stringify(BGS))}catch(e){}$('.bg').classList.toggle('solid',BGS.solid);paintBgMenu();tint(PAGE==='main'||!activeId?vis[active]:books.find(x=>x.id===activeId)||vis[active])}
 /* a book's colours belong to the book page only; Home, Library and Profile go back to the general theme */
-function tint(b){const R=document.documentElement.style;let pg='main';try{pg=PAGE}catch(e){}if(pg!=='main')b=null;
+function tint(b){const R=document.documentElement.style;try{fxPoke()}catch(e){}let pg='main';try{pg=PAGE}catch(e){}if(pg!=='main')b=null;
   const bc=document.body.classList.contains('auon')?'klein':BGS.c;/* the sign-in screen is always Klein blue */
   if(bc!=='auto'){const P=BGP[bc];cvMode(null);['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i]));glTarget=P.map(rgb01);return}
   if(b&&b.pal&&b.pal.length){const P=b.pal,n=P.length;cvMode(null);
@@ -1128,23 +1136,32 @@ function startFX(){const gen=++fxGen,old=$('#fx'),cv=old.cloneNode(false);old.re
     gl.useProgram(pr);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     const U=n=>gl.getUniformLocation(pr,n);uR=U('r');uT=U('t');uK=['k0','k1','k2','k3','k4'].map(U);fit();ok=true;bg.classList.add('webgl')};
-  const fit=()=>{const sc=.4;cv.width=Math.max(2,Math.round(innerWidth*sc));cv.height=Math.max(2,Math.round(innerHeight*sc));gl.viewport(0,0,cv.width,cv.height)};
+  const fit=()=>{const sc=.32;cv.width=Math.max(2,Math.round(innerWidth*sc));cv.height=Math.max(2,Math.round(innerHeight*sc));gl.viewport(0,0,cv.width,cv.height)};
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;bg.classList.remove('webgl');
     setTimeout(()=>{if(gen===fxGen&&gl.isContextLost()&&!document.hidden)startFX()},1500)});
   cv.addEventListener('webglcontextrestored',()=>{if(gen===fxGen)build()});
   addEventListener('resize',()=>{if(gen===fxGen&&ok)fit()});
   build();if(!ok)return;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur=null,last=performance.now();
-  const frame=now=>{if(gen!==fxGen)return;requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;
-    if(BGS.solid||document.hidden||!ok)return;if(gl.isContextLost()){ok=false;bg.classList.remove('webgl');return}
+  /* battery: the gradient drifts slowly, so 30 fps looks the same as 60; after a few quiet seconds (or in Low Power Mode,
+     which already caps the screen at 30 Hz) it drops to 15 fps. Nothing is drawn while a cover photo covers it, in Solid mode,
+     in the background, or once colours have settled when motion is reduced. */
+  let cur=null,lastDraw=0,settled=false,ivs=[];
+  const frame=now=>{if(gen!==fxGen)return;requestAnimationFrame(frame);
+    if(ivs.length<60){if(ivs.last)ivs.push(now-ivs.last);ivs.last=now;if(ivs.length===60){const m=ivs.slice().sort((a,b)=>a-b)[30];fxLow=m>26}}
+    if(BGS.solid||document.hidden||!ok||cv.style.opacity==='0')return;if(gl.isContextLost()){ok=false;bg.classList.remove('webgl');return}
+    if(still&&settled&&cur)return;
+    const iv=(fxLow||now-fxAct>6000)?66:33;if(now-lastDraw<iv-6)return;
+    const dt=Math.min(.25,(now-lastDraw)/1000);lastDraw=now;
     if(!still)fxT+=dt*1.6;
     if(!glTarget)tint(null);
-    if(!cur)cur=glTarget.map(c=>c.slice());else{const e=Math.min(1,dt*1.8);cur.forEach((c,i)=>c.forEach((x,j)=>c[j]=x+(glTarget[i][j]-x)*e))}
+    if(!cur)cur=glTarget.map(c=>c.slice());else{const e=Math.min(1,dt*1.8);let d=0;cur.forEach((c,i)=>c.forEach((x,j)=>{const v=glTarget[i][j]-x;d=Math.max(d,Math.abs(v));c[j]=x+v*e}));settled=d<.003}
     gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,fxT);uK.forEach((u,i)=>gl.uniform3fv(u,cur[i]));gl.drawArrays(gl.TRIANGLES,0,3)};
+  fxPoke=()=>{settled=false};
   requestAnimationFrame(frame);
   fxCheck=()=>{if(gen===fxGen&&(gl.isContextLost()||!ok))startFX()}}
-let fxT=Math.random()*100,fxCheck=()=>startFX();
+let fxT=Math.random()*100,fxCheck=()=>startFX(),fxAct=performance.now(),fxLow=false,fxPoke=()=>{};
+{const a=()=>{fxAct=performance.now()};['pointerdown','pointermove','touchstart','wheel','keydown'].forEach(e=>addEventListener(e,a,{passive:true,capture:true}));addEventListener('scroll',a,{passive:true,capture:true})}
 startFX();
 /* coming back to the app: if the context died while we were away, start a fresh one */
 const fxWake=()=>{if(!document.hidden)setTimeout(()=>fxCheck(),250)};
@@ -2219,8 +2236,11 @@ async function readPage(){const run=++oRun;oBusy=true;oW=[];oL=[];oSel=null;pain
   try{const r=await w.recognize(greyCanvas(),{},{text:false,blocks:true});if(run!==oRun)return;const o=ocrWords(r&&r.data||{});oW=o.W;oL=o.L;
     if(!oW.length)return stop(t('ocrNone'));stop(t('ocrHint'));paintHl()}
   catch(e){stop(t('ocrNone'))}}
-function openOcr(c){oImg=c;$('#ocr').hidden=false;$('#oCv').width=0;$('#oLp').hidden=true;requestAnimationFrame(()=>{layoutOcr();readPage()})}
-function closeOcr(){oRun++;oBusy=false;$('#ocr').hidden=true;$('#ocr').classList.remove('busy');oImg=null;oW=[];oL=[];oSel=null;$('#oHl').innerHTML='';$('#oLp').hidden=true;const C=$('#oCv');C.width=C.height=0}
+let tessKill=0;
+function openOcr(c){clearTimeout(tessKill);oImg=c;$('#ocr').hidden=false;$('#oCv').width=0;$('#oLp').hidden=true;requestAnimationFrame(()=>{layoutOcr();readPage()})}
+function closeOcr(){oRun++;oBusy=false;$('#ocr').hidden=true;$('#ocr').classList.remove('busy');oImg=null;oW=[];oL=[];oSel=null;$('#oHl').innerHTML='';$('#oLp').hidden=true;const C=$('#oCv');C.width=C.height=0;
+  /* the OCR engine holds ~100 MB; let it go a minute after the photo is closed */
+  clearTimeout(tessKill);tessKill=setTimeout(()=>{const P=tessP;if(!P||oBusy)return;tessP=null;P.then(w=>w.terminate()).catch(()=>{})},60000)}
 /* a short tip before the camera, until the user turns it off */
 const TIPK='bookorbis-phototip-off';
 $('#nCam').onclick=()=>{if(composing())return closeNote(false);let off=false;try{off=localStorage.getItem(TIPK)==='1'}catch(e){}if(off)$('#nfile').click();else $('#tsh').hidden=false};
