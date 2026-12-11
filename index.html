@@ -369,17 +369,19 @@ body.srch .stage{visibility:hidden}
 .ost{position:relative;flex:1;margin:14px 16px 10px;display:grid;place-items:center;min-height:0}
 .oim{position:relative;touch-action:none;overflow:hidden;border-radius:4px}
 .oim canvas{display:block;width:100%;height:100%}
-.obx{position:absolute;border-radius:3px;box-shadow:0 0 0 100vmax rgba(0,0,0,.58),inset 0 0 0 2px #fff;cursor:move}
-.obx i{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center}
-.obx i::after{content:'';width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-.obx [data-h=nw]{left:0;top:0}.obx [data-h=ne]{left:100%;top:0}.obx [data-h=sw]{left:0;top:100%}.obx [data-h=se]{left:100%;top:100%}
+.oim{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ohl{position:absolute;inset:0;pointer-events:none}
+.ohl i{position:absolute;border-radius:3px;background:rgba(255,212,0,.55);mix-blend-mode:multiply}
+.oscan{display:none;position:absolute;left:0;right:0;height:22%;top:-22%;pointer-events:none;background:linear-gradient(transparent,rgba(255,255,255,.28) 85%,rgba(255,255,255,.7));mix-blend-mode:screen}
+.ocr.busy .oscan{display:block;animation:osc 1.8s ease-in-out infinite}
+@keyframes osc{to{top:100%}}
+.olp{position:absolute;z-index:3;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 0 0 2px #fff,0 12px 30px rgba(0,0,0,.6)}
+.olp canvas{display:block;width:100%;height:100%}
 .omsg{margin:0 24px 12px;min-height:42px;text-align:center;font-size:14px;line-height:1.5;color:var(--mute)}
 .obt{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:0 16px}
 .obt button{min-height:56px;border-radius:99px;font-size:16px}
 .obt .ncam{color:var(--ink)}
 .obt .pri:disabled{opacity:.55}
-.ocr.busy .obx{box-shadow:0 0 0 100vmax rgba(0,0,0,.58),inset 0 0 0 2px #fff,0 0 22px rgba(255,255,255,.35);animation:opl 1.2s ease-in-out infinite alternate}
-@keyframes opl{to{box-shadow:0 0 0 100vmax rgba(0,0,0,.58),inset 0 0 0 2px rgba(255,255,255,.4),0 0 4px rgba(255,255,255,.1)}}
 </style>
 </head>
 <body>
@@ -492,11 +494,11 @@ body.srch .stage{visibility:hidden}
     <div class="nsb"><button class="lnk" id="nNo" type="button" data-t="cancel">Cancel</button><button class="pri" id="nOk" type="button" data-t="save">Save</button></div>
   </div>
 </div>
-<div class="ocr" id="ocr" hidden role="dialog" aria-label="Select the passage">
-  <div class="cvh"><div><h3 data-t="ocrH">Select the passage</h3></div><button class="cx" id="oX" type="button" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="ost" id="oSt"><div class="oim" id="oIm"><canvas id="oCv"></canvas><div class="obx" id="oBx"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div></div>
+<div class="ocr" id="ocr" hidden role="dialog" aria-label="Highlight the passage">
+  <div class="cvh"><div><h3 data-t="ocrH">Highlight the passage</h3></div><button class="cx" id="oX" type="button" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ost" id="oSt"><div class="oim" id="oIm"><canvas id="oCv"></canvas><div class="ohl" id="oHl"></div><b class="oscan" aria-hidden="true"></b></div><div class="olp" id="oLp" hidden><canvas></canvas></div></div>
   <p class="omsg" id="oMsg"></p>
-  <div class="obt"><button class="ncam" id="oRe" type="button" data-t="retake">Retake</button><button class="pri" id="oGo" type="button" data-t="readText">Read text</button></div>
+  <div class="obt"><button class="ncam" id="oRe" type="button" data-t="retake">Retake</button><button class="pri" id="oGo" type="button" data-t="useQuote" disabled>Use as quote</button></div>
 </div>
 <input type="file" id="nfile" accept="image/*" hidden>
 <input type="file" id="file" accept="image/*" hidden>
@@ -505,7 +507,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.17.2';
+const VERSION='1.18.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -521,8 +523,8 @@ const L10N={
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books',
   notesH:'Notes',kNote:'Note',kThought:'Thought',kQuote:'Quote',notePh:'Write a note or a thought…',quotePh:'Type or paste the passage…',pageL:'Page',pageS:p=>'p. '+p,addNote:'Add note',photoQuote:'Quote from photo',
-  noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Select the passage',ocrHint:'Drag the frame over the lines you want to quote.',readText:'Read text',retake:'Retake',
-  ocrLoad:'Getting the text reader ready (first time only, about 5 MB)…',ocrRun:p=>`Reading the text… ${p}%`,ocrNone:'No text found in the frame. Try a closer, sharper photo.',ocrErr:'The text reader could not load. Check the connection and try again.',ocrCheck:'Check the text, then save.',notesAdded:n=>`Added ${n} note${n>1?'s':''}.`},
+  noNotes:'No notes yet. Photograph a page to keep a quote, or write your first thought.',delNote:'Delete note',ocrH:'Highlight the passage',ocrHint:'Press and drag over the lines you want to quote.',useQuote:'Use as quote',ocrSel:n=>`${n} word${n>1?'s':''} highlighted`,retake:'Retake',
+  ocrLoad:'Getting the text reader ready (first time only, about 5 MB)…',ocrRun:p=>`Reading the text… ${p}%`,ocrNone:'No text found in this photo. Try a closer, sharper one.',ocrErr:'The text reader could not load. Check the connection and try again.',ocrCheck:'Check the text, then save.',notesAdded:n=>`Added ${n} note${n>1?'s':''}.`},
  tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',ready:'Başlamaya hazır',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
   covers:'Kapaklar',current:'Şu anki',useCover:'Bu kapağı kullan',usePhotoInstead:'Bunun yerine fotoğraf kullan',lookingCovers:'Kapaklar aranıyor…',lookingMore:'daha fazlası aranıyor…',
@@ -537,8 +539,8 @@ const L10N={
   setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster',
   notesH:'Notlar',kNote:'Not',kThought:'Düşünce',kQuote:'Alıntı',notePh:'Bir not ya da düşünce yaz…',quotePh:'Alıntıyı yaz ya da yapıştır…',pageL:'Sayfa',pageS:p=>'s. '+p,addNote:'Not ekle',photoQuote:'Fotoğraftan alıntı',
-  noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı seç',ocrHint:'Çerçeveyi alıntılamak istediğin satırların üzerine getir.',readText:'Metni oku',retake:'Yeniden çek',
-  ocrLoad:'Metin okuyucu hazırlanıyor (yalnızca ilk sefer, yaklaşık 5 MB)…',ocrRun:p=>`Metin okunuyor… %${p}`,ocrNone:'Çerçevede metin bulunamadı. Daha yakından, net bir fotoğraf dene.',ocrErr:'Metin okuyucu yüklenemedi. Bağlantını kontrol edip tekrar dene.',ocrCheck:'Metni kontrol et, sonra kaydet.',notesAdded:n=>`${n} not eklendi.`}};
+  noNotes:'Henüz not yok. Bir sayfanın fotoğrafını çekip alıntı kaydet ya da ilk düşünceni yaz.',delNote:'Notu sil',ocrH:'Alıntıyı işaretle',ocrHint:'Basılı tut ve alıntılamak istediğin satırların üzerinden geç.',useQuote:'Alıntı olarak kullan',ocrSel:n=>`${n} kelime işaretlendi`,retake:'Yeniden çek',
+  ocrLoad:'Metin okuyucu hazırlanıyor (yalnızca ilk sefer, yaklaşık 5 MB)…',ocrRun:p=>`Metin okunuyor… %${p}`,ocrNone:'Bu fotoğrafta metin bulunamadı. Daha yakından, net bir fotoğraf dene.',ocrErr:'Metin okuyucu yüklenemedi. Bağlantını kontrol edip tekrar dene.',ocrCheck:'Metni kontrol et, sonra kaydet.',notesAdded:n=>`${n} not eklendi.`}};
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1336,11 +1338,12 @@ $('#nDel').onclick=()=>{if(!nDelArm){nDelArm=true;$('#nDel').textContent=t('delC
   NOTES[nid]=(NOTES[nid]||[]).filter(x=>x.id!==nEdit);if(!NOTES[nid].length)delete NOTES[nid];saveNotes();$('#nsh').hidden=true;nEdit=null;paintNotes()};
 $('#nPg').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 
-/* quote from a photo: the photo stays in memory only while the passage is framed; text is read on the
-   phone with Tesseract (Turkish + English), loaded from jsDelivr the first time and cached after that */
+/* quote from a photo: the whole page is read on the phone with Tesseract (Turkish + English, loaded from
+   jsDelivr the first time and cached after that); then press and drag over the words to highlight the
+   passage, like a marker. The photo stays in memory only while this screen is open. */
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
-let tessP=null,oImg=null,oBox=null,oRun=0,oBusy=false;
-const OB0={x:.08,y:.14,w:.84,h:.42},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let tessP=null,oImg=null,oRun=0,oBusy=false,oW=[],oL=[],oSel=null,oPg=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function loadTess(){if(tessP)return tessP;
   tessP=new Promise((ok,no)=>{if(window.Tesseract)return ok();const s=document.createElement('script');s.src=TESS;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('load'))};document.head.append(s)})
     .then(()=>Tesseract.createWorker(['tur','eng'],1,{logger:m=>{if(oBusy&&m&&m.status==='recognizing text')ocrMsg(t('ocrRun',Math.round((m.progress||0)*100)))}}))
@@ -1353,40 +1356,60 @@ function loadImg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),
   im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
 function layoutOcr(){if(!oImg||$('#ocr').hidden)return;const S=$('#oSt').getBoundingClientRect(),k=Math.min(S.width/oImg.width,S.height/oImg.height),w=Math.floor(oImg.width*k),h=Math.floor(oImg.height*k);
   const IM=$('#oIm'),C=$('#oCv'),d=Math.min(2,devicePixelRatio||1);IM.style.width=w+'px';IM.style.height=h+'px';
-  if(C.width!==Math.round(w*d)){C.width=Math.round(w*d);C.height=Math.round(h*d);C.getContext('2d').drawImage(oImg,0,0,C.width,C.height)}paintBox()}
-function paintBox(){const B=$('#oBx').style;B.left=oBox.x*100+'%';B.top=oBox.y*100+'%';B.width=oBox.w*100+'%';B.height=oBox.h*100+'%'}
+  if(C.width!==Math.round(w*d)){C.width=Math.round(w*d);C.height=Math.round(h*d);C.getContext('2d').drawImage(oImg,0,0,C.width,C.height)}paintHl()}
 addEventListener('resize',layoutOcr);
-{const IM=$('#oIm');let g=null;
-  IM.addEventListener('pointerdown',e=>{if(oBusy)return;const r=IM.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height,hd=e.target.closest('[data-h]');
-    let mode=hd?hd.dataset.h:e.target.closest('#oBx')?'move':'se';g={mode,px,py,r,prev:{...oBox},b:mode==='se'&&!hd?{x:px,y:py,w:0,h:0}:{...oBox}};
+/* words in reading order, each with its line and paragraph, in photo pixels */
+function ocrWords(data){const W=[],L=[];let pi=0;
+  for(const bl of data.blocks||[])for(const pa of bl.paragraphs||[]){for(const ln of pa.lines||[]){const li=L.length;let any=false;
+      for(const w of ln.words||[]){const tx=String(w.text||'').trim(),b=w.bbox;if(!tx||!b||!/[\p{L}\p{N}]/u.test(tx)&&tx.length<2&&!/[.,;:!?…"“”'’)(«»-]/.test(tx))continue;W.push({t:tx,x0:b.x0,y0:b.y0,x1:b.x1,y1:b.y1,li,pi});any=true}
+      if(any)L.push({y0:ln.bbox.y0,y1:ln.bbox.y1})}pi++}
+  /* Tesseract often makes every line its own paragraph: a new paragraph starts only after a blank gap or a new block */
+  let p=0;L.forEach((l,i)=>{if(i){const q=L[i-1],h=q.y1-q.y0;if(l.y0-q.y1>h*.9||l.y1<q.y0)p++}l.p=p});W.forEach(w=>w.pi=L[w.li].p);
+  /* a lone number at the very top or bottom of the page is taken as its page number */
+  const H=oImg?oImg.height:1,pn=W.filter(w=>/^\d{1,4}$/.test(w.t)&&W.filter(x=>x.li===w.li).length<=3&&(w.y1<H*.2||w.y0>H*.8));oPg=pn.length?+pn[0].t:null;
+  return{W,L}}
+/* the word under the finger, or the nearest one (a miss above or below a line counts three times as far) */
+function wordAt(x,y){let best=-1,bd=1e12;oW.forEach((w,i)=>{const dx=x<w.x0?w.x0-x:x>w.x1?x-w.x1:0,l=oL[w.li],dy=y<l.y0?l.y0-y:y>l.y1?y-l.y1:0,d=dx*dx+9*dy*dy;if(d<bd){bd=d;best=i}});return best}
+function selText(){if(!oSel)return'';const[a,b]=oSel;let s='';
+  for(let i=a;i<=b;i++){const w=oW[i],p=oW[i-1];let t=w.t;
+    if(i>a){if(w.pi!==p.pi)s+='\n\n';else if(w.li!==p.li&&/[\p{L}][-­]$/u.test(p.t)&&/^\p{Ll}/u.test(t))s=s.replace(/[-­]$/,'');else s+=' '}
+    s+=t}
+  return s.replace(/ +([.,;:!?…])/g,'$1').trim()}
+function paintHl(){const H=$('#oHl');if(!oImg){H.innerHTML='';return}const iw=oImg.width,ih=oImg.height,rows={};
+  if(oSel)for(let i=oSel[0];i<=oSel[1];i++){const w=oW[i],r=rows[w.li]||(rows[w.li]={x0:w.x0,x1:w.x1});r.x0=Math.min(r.x0,w.x0);r.x1=Math.max(r.x1,w.x1)}
+  H.innerHTML=Object.entries(rows).map(([li,r])=>{const l=oL[li],p=(l.y1-l.y0)*.12;return`<i style="left:${(r.x0-p)/iw*100}%;top:${(l.y0-p)/ih*100}%;width:${(r.x1-r.x0+2*p)/iw*100}%;height:${(l.y1-l.y0+2*p)/ih*100}%"></i>`}).join('');
+  const n=oSel?oSel[1]-oSel[0]+1:0;$('#oGo').disabled=!n;if(!oBusy&&oW.length)ocrMsg(n?t('ocrSel',n):t('ocrHint'))}
+/* a magnifier above the finger, so small print can be followed */
+function loupe(x,y,on){const P=$('#oLp');if(!on||!oImg){P.hidden=true;return}const IM=$('#oIm'),r=IM.getBoundingClientRect(),S=$('#oSt').getBoundingClientRect(),k=r.width/oImg.width,z=2.4,D=120,C=P.querySelector('canvas'),d=Math.min(2,devicePixelRatio||1);
+  if(C.width!==D*d){C.width=C.height=D*d}const g=C.getContext('2d'),sz=D/(k*z);g.fillStyle='#000';g.fillRect(0,0,C.width,C.height);g.drawImage(oImg,x-sz/2,y-sz/2,sz,sz,0,0,C.width,C.height);
+  const hl=$('#oHl').children;g.save();g.globalCompositeOperation='multiply';g.fillStyle='rgba(255,212,0,.55)';for(const h of hl){const hx=(parseFloat(h.style.left)/100*oImg.width-(x-sz/2))/sz*C.width,hy=(parseFloat(h.style.top)/100*oImg.height-(y-sz/2))/sz*C.height;g.fillRect(hx,hy,parseFloat(h.style.width)/100*oImg.width/sz*C.width,parseFloat(h.style.height)/100*oImg.height/sz*C.height)}g.restore();
+  const fx=r.left-S.left+x*k,fy=r.top-S.top+y*k;P.style.left=clamp(fx,D/2,S.width-D/2)+'px';P.style.top=(fy-D/2-58<0?fy+D/2+40:fy-D/2-58)+'px';P.hidden=false}
+{const IM=$('#oIm');let g=null,hold=0;
+  const at=e=>{const r=IM.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*oImg.width,y:(e.clientY-r.top)/r.height*oImg.height}};
+  IM.addEventListener('pointerdown',e=>{if(oBusy||!oW.length)return;const p=at(e),i=wordAt(p.x,p.y);if(i<0)return;
+    /* starting on an end of the highlight moves that end; anywhere else starts a new highlight */
+    const anchor=oSel&&i===oSel[1]&&oSel[0]!==oSel[1]?oSel[0]:oSel&&i===oSel[0]&&oSel[0]!==oSel[1]?oSel[1]:i;
+    g={anchor,id:e.pointerId};oSel=[Math.min(anchor,i),Math.max(anchor,i)];paintHl();loupe(p.x,p.y,true);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}
     try{IM.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
-  IM.addEventListener('pointermove',e=>{if(!g)return;const dx=(e.clientX-g.r.left)/g.r.width-g.px,dy=(e.clientY-g.r.top)/g.r.height-g.py;let{x,y,w,h}=g.b;
-    if(g.mode==='move'){x=clamp(x+dx,0,1-w);y=clamp(y+dy,0,1-h)}
-    else{let x1=x,y1=y,x2=x+w,y2=y+h;if(g.mode.includes('w'))x1+=dx;if(g.mode.includes('e'))x2+=dx;if(g.mode.includes('n'))y1+=dy;if(g.mode.includes('s'))y2+=dy;
-      x1=clamp(x1,0,1);x2=clamp(x2,0,1);y1=clamp(y1,0,1);y2=clamp(y2,0,1);x=Math.min(x1,x2);y=Math.min(y1,y2);w=Math.abs(x2-x1);h=Math.abs(y2-y1)}
-    oBox={x,y,w,h};paintBox()});
-  const end=()=>{if(!g)return;if(oBox.w<.05||oBox.h<.025)oBox=g.prev;g=null;paintBox()};
-  IM.addEventListener('pointerup',end);IM.addEventListener('pointercancel',end)}
-function openOcr(c){oImg=c;oBox={...OB0};oBusy=false;$('#ocr').classList.remove('busy');$('#oGo').disabled=false;ocrMsg(t('ocrHint'));$('#ocr').hidden=false;
-  $('#oCv').width=0;requestAnimationFrame(layoutOcr);loadTess().catch(()=>{})}
-function closeOcr(){oRun++;oBusy=false;$('#ocr').hidden=true;$('#ocr').classList.remove('busy');oImg=null;const C=$('#oCv');C.width=C.height=0}
+  IM.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const p=at(e),i=wordAt(p.x,p.y);if(i>=0){const s=[Math.min(g.anchor,i),Math.max(g.anchor,i)];if(!oSel||s[0]!==oSel[0]||s[1]!==oSel[1]){oSel=s;paintHl()}}loupe(p.x,p.y,true)});
+  const end=()=>{if(!g)return;g=null;loupe(0,0,false)};IM.addEventListener('pointerup',end);IM.addEventListener('pointercancel',end);
+  IM.addEventListener('contextmenu',e=>e.preventDefault())}
+/* the page in greys, read once as soon as the photo is in */
+function greyCanvas(){const c=document.createElement('canvas');c.width=oImg.width;c.height=oImg.height;const x=c.getContext('2d');x.drawImage(oImg,0,0);
+  try{const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=p[i]*.299+p[i+1]*.587+p[i+2]*.114;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0)}catch(e){}return c}
+async function readPage(){const run=++oRun;oBusy=true;oW=[];oL=[];oSel=null;paintHl();$('#ocr').classList.add('busy');$('#oGo').disabled=true;ocrMsg(t('ocrLoad'));
+  const stop=m=>{if(run!==oRun)return;oBusy=false;$('#ocr').classList.remove('busy');ocrMsg(m)};
+  let w;try{w=await loadTess()}catch(e){return stop(t('ocrErr'))}if(run!==oRun)return;ocrMsg(t('ocrRun',0));
+  try{const r=await w.recognize(greyCanvas(),{},{text:false,blocks:true});if(run!==oRun)return;const o=ocrWords(r&&r.data||{});oW=o.W;oL=o.L;
+    if(!oW.length)return stop(t('ocrNone'));stop(t('ocrHint'));paintHl()}
+  catch(e){stop(t('ocrNone'))}}
+function openOcr(c){oImg=c;$('#ocr').hidden=false;$('#oCv').width=0;$('#oLp').hidden=true;requestAnimationFrame(()=>{layoutOcr();readPage()})}
+function closeOcr(){oRun++;oBusy=false;$('#ocr').hidden=true;$('#ocr').classList.remove('busy');oImg=null;oW=[];oL=[];oSel=null;$('#oHl').innerHTML='';$('#oLp').hidden=true;const C=$('#oCv');C.width=C.height=0}
 $('#nCam').onclick=()=>$('#nfile').click();
 $('#oRe').onclick=()=>{closeOcr();$('#nfile').click()};
 $('#oX').onclick=closeOcr;
 $('#nfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!nid)return;try{openOcr(await loadImg(f))}catch(x){toast(t('photoErr'))}});
-/* the framed part, at least ~1400 px wide so small print stays readable, in greys */
-function cropCanvas(){const W=oImg.width,H=oImg.height,sx=Math.round(oBox.x*W),sy=Math.round(oBox.y*H),sw=Math.max(8,Math.round(oBox.w*W)),sh=Math.max(8,Math.round(oBox.h*H));
-  const k=clamp(1400/sw,1,2.5),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(oImg,sx,sy,sw,sh,0,0,c.width,c.height);
-  try{const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){const v=p[i]*.299+p[i+1]*.587+p[i+2]*.114;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0)}catch(e){}
-  return c}
-/* lines of a printed page become running text: words split at a line end are joined, paragraphs kept */
-const tidyOcr=s=>String(s||'').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/(\p{L})[-­]\s*\n\s*(\p{Ll})/gu,'$1$2').split(/\n\s*\n/).map(p=>p.replace(/\s*\n\s*/g,' ').trim()).filter(p=>/[\p{L}\p{N}]/u.test(p)).join('\n\n').trim();
-$('#oGo').onclick=async()=>{if(oBusy||!oImg)return;const run=++oRun;oBusy=true;$('#oGo').disabled=true;$('#ocr').classList.add('busy');ocrMsg(t('ocrLoad'));
-  const fail=m=>{if(run!==oRun)return;oBusy=false;$('#oGo').disabled=false;$('#ocr').classList.remove('busy');ocrMsg(m)};
-  let w;try{w=await loadTess()}catch(e){return fail(t('ocrErr'))}if(run!==oRun)return;ocrMsg(t('ocrRun',0));
-  try{const r=await w.recognize(cropCanvas());if(run!==oRun)return;const tx=tidyOcr(r&&r.data&&r.data.text);
-    if(!tx)return fail(t('ocrNone'));closeOcr();openNote(null,'quote');$('#nT').value=tx.slice(0,5000);$('#nT').scrollTop=0}
-  catch(e){fail(t('ocrNone'))}};
+$('#oGo').onclick=()=>{const tx=selText(),pg=oPg;if(!tx)return;closeOcr();openNote(null,'quote');$('#nT').value=tx.slice(0,5000);$('#nT').scrollTop=0;if(pg)$('#nPg').value=String(pg)};
 
 /* ---------- backup / restore ---------- */
 const backupText=()=>JSON.stringify({app:'kitaplik',v:1,exported:Date.now(),books:books.map(({pending,alts,altsAt,...b})=>b),notes:Object.fromEntries(Object.entries(NOTES).filter(([k,a])=>a.length&&books.some(b=>b.id===k)))});
