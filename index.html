@@ -641,6 +641,79 @@ body.on-prof .pnav button:nth-child(1){transition:left .62s cubic-bezier(.34,1.4
 body.on-dash .pnav button:nth-child(n+2){left:calc(78px + (var(--i) - 1) * (100% - 156px) / 3);width:calc((100% - 156px) / 3)}
 body.on-dash .pnav button:nth-child(2){--r:33px 0 0 33px}
 html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
+/* social: follower counts, feed posts, likes, comments, people (classes start with so / ids #so…, #ush, #upsh, #cmsh) */
+.sous{display:block;margin-top:3px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sofc{display:block;margin-top:7px;padding:0;font-size:12px;line-height:1.3;color:var(--mute);text-align:left}.sofc b{color:var(--ink);font-weight:500}
+.sofx{display:flex;justify-content:center;gap:24px;margin-top:12px}.sofx button{padding:6px 2px;font-size:14px;color:var(--mute)}.sofx b{font:400 18px 'Inter Tight',sans-serif;color:var(--ink);margin-right:4px}
+.qfme .sous{font-size:14px;margin-top:4px}
+.qme .sofc b,.qfme .sofx b{display:inline;letter-spacing:0}.qme .sofc b{font:500 12px/1.3 'Inter Tight',sans-serif}.qfme .sofx b{font:400 18px 'Inter Tight',sans-serif}
+.qme .sofc+p{margin-top:6px}
+#sofw{position:relative}
+.sotb{display:flex;gap:8px;margin:0 0 4px}
+.sopl{display:flex;align-items:center;gap:8px;flex:1;min-height:42px;padding:0 15px;border-radius:99px;background:var(--glass);color:var(--mute);font-size:14px;text-align:left}
+.sopl svg,.sosq svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.soptr{position:absolute;left:50%;top:50px;width:28px;height:28px;margin-left:-14px;display:grid;place-items:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.soptr svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;transform:rotate(calc(var(--pull,0px) * 4deg))}
+#sofw.pulling .soptr,#sofw.ptrb .soptr{opacity:1}#sofw.ptrb .soptr svg{animation:auspin .8s linear infinite}
+#sofd{transform:translateY(var(--pull,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}#sofw.pulling #sofd{transition:none}
+.sop{padding:14px 0 4px;border-bottom:1px solid var(--hair)}.sop:last-child{border-bottom:0}
+.sop.new{animation:dn .45s ease-out}
+.sop header{display:flex;align-items:center;gap:8px}
+.soa{display:flex;align-items:center;gap:10px;min-width:0;flex:1;padding:0;text-align:left;color:var(--ink)}
+.soa>span:not(.av){min-width:0;display:grid;gap:1px}.soa b{font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soa small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.somr{flex:none;height:34px;min-width:34px;display:grid;place-items:center;border-radius:99px;color:var(--mute);font-size:13px;transition:padding .3s cubic-bezier(.3,1.3,.5,1),background .2s,color .2s}
+.somr svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:0}.somr[data-cdel] svg{width:15px;height:15px;fill:none;stroke-width:2}
+.somr.arm{padding:0 14px;background:rgba(255,122,107,.16);color:#ff7a6b}
+.sot{margin:10px 0 0 46px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.sot.q{font:italic 400 17px/1.45 Newsreader,serif;padding-left:12px;box-shadow:inset 2px 0 0 rgba(255,255,255,.35)}
+.sot small{display:block;margin-top:6px;font:400 12px 'Inter Tight',sans-serif;color:var(--faint)}
+.sobk{display:flex;align-items:center;gap:11px;margin:10px 0 0 46px;padding:8px;border-radius:14px;background:rgba(255,255,255,.06)}
+.sobk i{flex:none;width:32px;height:48px;border-radius:2px;overflow:hidden;display:grid;place-items:center;background:var(--c);font:600 14px Newsreader,serif;font-style:normal;color:#fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.sobk img{width:100%;height:100%;object-fit:cover;display:block}
+.sobk span{min-width:0;display:grid;gap:2px}.sobk b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sobk small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sop footer{display:flex;gap:14px;margin:4px 0 0 40px}
+.sop footer button{display:flex;align-items:center;gap:5px;min-height:40px;min-width:44px;padding:0 6px;color:var(--mute);font-size:13px}
+.sop footer svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;transition:fill .2s}
+.solk.on{color:#ff5a6e}.solk.on svg{fill:currentColor}
+.solk.pop svg{animation:sopop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes sopop{0%{transform:scale(.55)}60%{transform:scale(1.28)}100%{transform:none}}
+.sold{margin:18px 0;font-size:14px;line-height:1.45;color:var(--mute);text-align:center}
+.sosi{display:grid;justify-items:center;gap:4px;margin:6px 0 20px;padding:16px;border-radius:18px;background:var(--glass);text-align:center;font-size:14px;line-height:1.45;color:var(--mute)}
+.sosi .pgl{margin-top:8px;background:#fff;color:#111;font-weight:600}
+.soem{display:grid;justify-items:center;margin:28px 0}.soem .pgl{margin-top:4px}
+.sor{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--hair)}.sor:last-child{border-bottom:0}
+.sofl{flex:none;min-height:36px;padding:0 16px;border-radius:99px;background:#fff;color:#111;font-weight:600;font-size:13.5px;transition:background .3s,color .3s,box-shadow .3s,padding .4s cubic-bezier(.3,1.3,.5,1)}
+.sofl.on{background:rgba(255,255,255,0);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32);font-weight:500;padding:0 13px}
+.sofl.big{min-height:46px;padding:0 30px;margin-top:16px;font-size:15px}.sofl.big.on{padding:0 24px}
+.sosq{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute)}
+.sosq input{flex:1;min-width:0;font:300 16px 'Inter Tight',sans-serif;color:var(--ink);background:none;border:0;outline:none}
+.sosq[hidden]{display:none}
+.sol{display:grid}.solh,.sb .solh{margin:4px 0 0;font:500 11px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+#ush .sb,#upsh .sb{min-height:min(76vh,680px);align-content:start}
+.soph{display:grid;justify-items:center;text-align:center}.soph .av{margin:2px 0 12px}.soph b{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.soph>small{color:var(--mute);margin-top:4px;font-size:14px}.soph p{margin:10px 0 0;max-width:32ch;color:var(--mute);font-size:14.5px;line-height:1.45}
+.soph+.sofd{margin-top:8px;border-top:1px solid var(--hair)}
+#cmL{max-height:36vh;overflow-y:auto;overscroll-behavior:contain}
+#cmP:empty{display:none}#cmP .sop{padding-top:0;border-bottom:1px solid var(--hair)}#cmP footer{display:none}
+.soc{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--hair)}.soc:last-child{border-bottom:0}
+.soc>.soa{flex:none}.soc>div{flex:1;min-width:0}.soc p{margin:0;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.soc p:first-child{margin-bottom:2px}.soc p b{font-weight:500}.soc small{color:var(--faint);font-size:12px;margin-left:4px}
+.socm{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 16px;border-radius:24px;background:rgba(255,255,255,.09)}
+.socm textarea{flex:1;min-width:0;font:300 16px/1.4 'Inter Tight',sans-serif;color:var(--ink);background:none;border:0;outline:none;resize:none;padding:7px 0;height:36px;max-height:120px}
+.socm button{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.socm button svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.socm button:disabled{opacity:.3;transform:scale(.85)}
+/* on/off switch (profile auto-share) and the "share to feed" pill in the note composer */
+.stg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:0;font-size:15px;color:var(--ink);text-align:left}
+.stg i,.nshr i{position:relative;flex:none;width:44px;height:26px;border-radius:99px;background:rgba(255,255,255,.16);transition:background .25s}
+.stg i::after,.nshr i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.stg[aria-checked=true] i,.nshr[aria-checked=true] i{background:#34c759}.stg[aria-checked=true] i::after,.nshr[aria-checked=true] i::after{transform:translateX(18px)}
+.nshr{display:flex;align-items:center;gap:9px;min-height:44px;padding:0;font-size:14px;color:var(--mute)}.nshr[aria-checked=true]{color:var(--ink)}.nshr[hidden]{display:none}
+.nshr i{width:38px;height:22px}.nshr i::after{width:16px;height:16px}.nshr[aria-checked=true] i::after{transform:translateX(16px)}
+.sou{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.07);border-radius:12px;padding:0 12px}.sou i{font-style:normal;color:var(--mute);font-size:16px}
+.sou input{flex:1;min-width:0;font:300 16px 'Inter Tight',sans-serif;color:var(--ink);background:none;border:0;outline:none;padding:10px 0}
+.soum{min-height:1em;font-size:12px;color:var(--mute)}.soum.err{color:#ff7a6b}
+#prSo{display:grid;gap:14px}#prSo[hidden]{display:none}
+#usDone,#upDone,#cmDone{display:none!important}
 </style>
 </head>
 <body>
@@ -744,7 +817,37 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
       <div class="eft"><input id="prN" class="etx" type="text" maxlength="40" autocomplete="off" spellcheck="false" data-tp="profName" placeholder="Your name"><p class="meta" id="prS"></p></div></div>
     <label class="eds"><span data-t="bioL">About you</span><textarea id="prB" rows="3" maxlength="160" data-tp="bioPh" placeholder="A line about you and your reading"></textarea></label>
     <div class="lnks"><button class="lnk" id="prRm" hidden data-t="removePhoto">Remove photo</button></div>
+    <div id="prSo" hidden>
+      <label class="eds"><span data-t="sUser">Username</span><span class="sou"><i>@</i><input id="prU" type="text" maxlength="20" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></span><small class="soum" id="prUm"></small></label>
+      <div class="lnks"><span class="lab" data-t="sAuto">Share to the feed automatically</span><button class="stg" id="prAd" type="button" role="switch" aria-checked="false"><span data-t="sAutoDone">Books I finish</span><i></i></button><button class="stg" id="prAa" type="button" role="switch" aria-checked="false"><span data-t="sAutoAdd">Books I add</span><i></i></button></div>
+    </div>
     <button class="pri" id="prDone" data-t="doneBtn">Done</button>
+  </div>
+</div>
+<div class="sh" id="ush" hidden>
+  <div class="sb" role="dialog" aria-label="People">
+    <div class="grab"></div>
+    <div class="seg" id="usSeg" role="radiogroup"><button type="button" role="radio" data-u="fers" data-t="sFollowersH">Followers</button><button type="button" role="radio" data-u="fing" data-t="sFollowingH">Following</button><button type="button" role="radio" data-u="find" data-t="sFind">Find</button></div>
+    <label class="sosq" id="usQw" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="usQ" type="search" data-tp="sFindPh" placeholder="Name or @username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+    <div class="sol" id="usL"></div>
+    <button class="pri" id="usDone" data-t="doneBtn">Done</button>
+  </div>
+</div>
+<div class="sh" id="upsh" hidden>
+  <div class="sb" role="dialog" aria-label="Profile">
+    <div class="grab"></div>
+    <div id="upB"></div>
+    <button class="pri" id="upDone" data-t="doneBtn">Done</button>
+  </div>
+</div>
+<div class="sh" id="cmsh" hidden>
+  <div class="sb" role="dialog" aria-label="Comments">
+    <div class="grab"></div>
+    <h3 data-t="sComments">Comments</h3>
+    <div id="cmP"></div>
+    <div class="sol" id="cmL"></div>
+    <div class="socm"><textarea id="cmI" rows="1" maxlength="1000" data-tp="sCommentPh" placeholder="Write a comment…"></textarea><button id="cmGo" type="button" data-ta="sSend" aria-label="Send" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+    <button class="pri" id="cmDone" data-t="doneBtn">Done</button>
   </div>
 </div>
 <input type="file" id="prF" accept="image/*" hidden>
@@ -787,7 +890,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
     <div class="ncp" id="ncp" aria-hidden="true">
       <div class="seg" id="nK" role="radiogroup"><button type="button" role="radio" data-k="note" data-t="kNote">Note</button><button type="button" role="radio" data-k="thought" data-t="kThought">Thought</button><button type="button" role="radio" data-k="quote" data-t="kQuote">Quote</button></div>
       <textarea id="nT" class="ntx" rows="6" spellcheck="true" data-tp="notePh" placeholder="Write a note or a thought…"></textarea>
-      <div class="nrow"><label class="npg"><span data-t="pageL">Page</span><input id="nPg" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="—" autocomplete="off"></label><button class="danger" id="nDel" type="button" data-t="delNote">Delete note</button></div>
+      <div class="nrow"><label class="npg"><span data-t="pageL">Page</span><input id="nPg" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="—" autocomplete="off"></label><button class="danger" id="nDel" type="button" data-t="delNote">Delete note</button><button class="nshr" id="nSh" type="button" role="switch" aria-checked="false" hidden><i></i><span data-t="sShare">Share to feed</span></button></div>
     </div></div>
   <div class="nbar"><button class="ncam" id="nCam" type="button"><span class="f1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg><span data-t="photoQuote">Quote from photo</span></span><span class="f2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button class="nadd" id="nAdd" type="button"><span class="f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="addNote">Add note</span></span><span class="f2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="save">Save</span></span></button></div>
 </div>
@@ -813,7 +916,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.25.7';
+const VERSION='1.26.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -865,6 +968,20 @@ Object.assign(L10N.tr,{auTag:'Kitaplığın, her cihazda.',auGoogle:'Google ile 
   auFgEm:'Önce yukarıya e-postanı yaz.',auFgSent:'Bu e-postanın hesabı varsa sıfırlama bağlantısı yolda.',auPwOk:'Şifre değişti.',back:'Geri',
   acct:'Hesap',acLocal:'Kitapların yalnızca bu telefonda.',acSync:'Şimdi eşitle',acOut:'Çıkış yap',acOutQ:'Tekrar dokun: kitaplar bu telefondan kalkar, hesabında kalır',
   acOutFail:'Hesabına henüz kaydedilemedi. İnternete bağlanınca tekrar dene.',acSyncing:'eşitleniyor…',acSynced:tm=>tm+' eşitlendi',acPending:'eşitlenmeyi bekliyor',acErr:'eşitlenemedi, tekrar denenecek'});
+Object.assign(L10N.en,{sFollowers:'followers',sFollowing:'following',sFollowersH:'Followers',sFollowingH:'Following',sFind:'Find',sFindPh:'Name or @username',sFollow:'Follow',sFollowing1:'Following',
+  sPeople:'Find readers',sComments:'Comments',sCommentPh:'Write a comment…',sSend:'Send',sNoCm:'No comments yet. Say something.',sNoPosts:'Nothing shared yet.',
+  sEmpty:'Your feed is empty. Follow readers and what they share shows up here.',sEmptyS:'Follow readers to fill your feed.',sSignIn:'Sign in to follow readers and share to the feed.',
+  sMine:'Your activity',sErr:'Could not reach the feed. Try again.',sDel:'Delete',sDelQ:'Delete?',sShare:'Share to feed',sShared:'Shared to your feed.',
+  sUser:'Username',sUserBad:'3–20 characters: a–z, 0–9, _ or .',sUserTaken:'That username is taken.',sUserOk:'Saved.',sAuto:'Share to the feed automatically',sAutoDone:'Books I finish',sAutoAdd:'Books I add',
+  sNew:'New readers',sNone:'No one found.',sNoFers:'No followers yet.',sNoFing:'Not following anyone yet.',sNow:'now',sMin:m=>m+'m',sHr:h=>h+'h',sDay:d=>d+'d',
+  sk_note:'shared a note',sk_quote:'shared a quote',sk_finished:'finished',sk_added:'added to their shelf',sk_rating:'rated'});
+Object.assign(L10N.tr,{sFollowers:'takipçi',sFollowing:'takip',sFollowersH:'Takipçiler',sFollowingH:'Takip edilen',sFind:'Bul',sFindPh:'İsim ya da @kullanıcı adı',sFollow:'Takip et',sFollowing1:'Takiptesin',
+  sPeople:'Okur bul',sComments:'Yorumlar',sCommentPh:'Yorum yaz…',sSend:'Gönder',sNoCm:'Henüz yorum yok. İlk yorumu sen yaz.',sNoPosts:'Henüz paylaşım yok.',
+  sEmpty:'Akışın boş. Okurları takip et, paylaştıkları burada görünsün.',sEmptyS:'Akışını doldurmak için okur takip et.',sSignIn:'Okurları takip etmek ve akışa paylaşmak için giriş yap.',
+  sMine:'Senin hareketlerin',sErr:'Akışa ulaşılamadı. Tekrar dene.',sDel:'Sil',sDelQ:'Silinsin mi?',sShare:'Akışa paylaş',sShared:'Akışına paylaşıldı.',
+  sUser:'Kullanıcı adı',sUserBad:'3–20 karakter: a–z, 0–9, _ ya da .',sUserTaken:'Bu kullanıcı adı alınmış.',sUserOk:'Kaydedildi.',sAuto:'Akışa otomatik paylaş',sAutoDone:'Bitirdiğim kitaplar',sAutoAdd:'Rafa eklediklerim',
+  sNew:'Yeni okurlar',sNone:'Kimse bulunamadı.',sNoFers:'Henüz takipçi yok.',sNoFing:'Henüz kimseyi takip etmiyorsun.',sNow:'şimdi',sMin:m=>m+' dk',sHr:h=>h+' sa',sDay:d=>d+' g',
+  sk_note:'not paylaştı',sk_quote:'alıntı paylaştı',sk_finished:'bitirdi',sk_added:'rafına ekledi',sk_rating:'puan verdi'});
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1193,7 +1310,7 @@ function add(x){
   const dup=books.find(b=>norm(b.title)===norm(title)&&norm(b.author)===norm(author));
   q.value='';setIcon();closeDD();q.blur();closeAdd();if(dup){if(FL&&!visible().includes(dup)){FL=null;saveSH()}shape='';render(dup.id);return}
   const b=clean({id:newId(),title,author,year,cover:x.cover,color:hue(title),ol:x.ol,pages:x.pages,subs:x.subs||[],subsAt:x.subs&&x.subs.length?Date.now():null,added:Date.now(),pending:true,status:'want'});
-  books.unshift(b);persist();if(FL){FL=null;saveSH()}shape='';render(b.id);
+  books.unshift(b);persist();if(FL){FL=null;saveSH()}shape='';render(b.id);soAuto('added',b);
   if(!isLatin(b.author))fixAuthor(b.id,x.akey).finally(()=>enrich(b.id,x));else enrich(b.id,x);
 }
 let gbOff=0;/* keyless Google Books often answers 429 (daily quota): pause it for 10 min instead of asking again for every book */
@@ -1259,7 +1376,7 @@ async function enrich(id,x,recheck){
   save(id,patch);
 }
 function save(id,patch){
-  const b=books.find(x=>x.id===id);if(!b)return;Object.assign(b,patch);persist();
+  const b=books.find(x=>x.id===id);if(!b)return;const wasDone=b.status==='done';Object.assign(b,patch);persist();if(patch.status==='done'&&!wasDone)soAuto('finished',b);
   if(!sheet.hidden)return;
   const key=(FL?FL.v+FL.id:'')+'#'+vis.map(b=>b.id+b.cover+b.color+b.title+b.author).join('|');
   if(key!==shape||FL)render();else if(vis[active]&&vis[active].id===id)showInfo();
@@ -1516,7 +1633,7 @@ function openShelf(v,id,bookId){FL={v,id};saveSH();toggleLib(false);shape='';ren
 const PAGES=['dash','lib','main','prof'];let PAGE='main';
 let PQ='';
 function pqSet(x){PQ=PQ===x?'':x;pqApply()}
-function pqApply(){const G=$('#pqg');if(G){G.classList.toggle('ex',!!PQ);G.querySelectorAll('.pq').forEach(c=>{const on=c.dataset.q===PQ;c.classList.toggle('on',on);c.querySelector('.qc').inert=on;c.querySelector('.qf').inert=!on})}pnCur(PQ)}
+function pqApply(){const G=$('#pqg');if(G){G.classList.toggle('ex',!!PQ);G.querySelectorAll('.pq').forEach(c=>{const on=c.dataset.q===PQ;c.classList.toggle('on',on);c.querySelector('.qc').inert=on;c.querySelector('.qf').inert=!on})}pnCur(PQ);if(PQ==='feed'||PQ==='me')soStale()}
 const pgEl=n=>n==='main'?$('.app'):$('#'+n);
 /* anim: fade the page in (tab tap, logo). A swipe brings the page in by itself, so no fade then,
    and the page that the finger already pulled in is left as it is (no re-render, no restarted fade). */
@@ -1544,17 +1661,17 @@ function renderProf(){const all=stat(books),cy=new Date().getFullYear(),dn=books
     nm=esc(name||t('tabProf')),bio=esc(P.bio||''),feedS=ev.slice(0,5).map(e=>`<div><b>${esc(e.b.title)}</b><span>${esc(e.tx)} · ${esc(fmt(e.at))}</span></div>`).join('')||`<span class="lsub" style="margin:0">${esc(t('feedEmpty'))}</span>`;
   const feedF=ev.slice(0,40).map(e=>`<div class="pfe"><span>${esc(e.tx)}</span><b>${esc(e.b.title)}</b><small>${esc(fmt(e.at))}</small></div>`).join('')||`<p class="lsub" style="margin:0">${esc(t('feedEmpty'))}</p>`;
   $('#prof').innerHTML=`<div class="pqg" id="pqg">
-  <section class="pq" data-q="me"><div class="qc qme">${avH(58)}<b>${nm}</b>${bio?`<p>${bio}</p>`:''}<small>${esc(t('joined',fmt(since)))}</small></div>
-    <div class="qf qfme">${fh('pMe')}${avH(116)}<b>${nm}</b>${bio?`<p>${bio}</p>`:''}<small>${esc(t('joined',fmt(since)))}</small><button type="button" class="pgl" id="pEd">${esc(t('editProf'))}</button><div class="pst">${c(books.length,t('pBooks'))+c(dn.length,t('done'))+c(nAll,t('pNotes'))}</div></div></section>
+  <section class="pq" data-q="me"><div class="qc qme">${avH(58)}<b>${nm}</b><span class="sous" id="sous" hidden></span><button type="button" class="sofc" id="sofc" hidden></button>${bio?`<p>${bio}</p>`:''}<small>${esc(t('joined',fmt(since)))}</small></div>
+    <div class="qf qfme">${fh('pMe')}${avH(116)}<b>${nm}</b><span class="sous" id="sousx" hidden></span><div class="sofx" id="sofx" hidden></div>${bio?`<p>${bio}</p>`:''}<small>${esc(t('joined',fmt(since)))}</small><button type="button" class="pgl" id="pEd">${esc(t('editProf'))}</button><div class="pst">${c(books.length,t('pBooks'))+c(dn.length,t('done'))+c(nAll,t('pNotes'))}</div></div></section>
   <section class="pq" data-q="stats"><div class="qc">${hd('stats','pStats')}<div class="qst">${c(books.length,t('pBooks'))+c(dn.length,t('done'))+c(pg.toLocaleString(loc),t('readPagesL'))}</div>${goal?`<div class="qst" style="margin-top:auto"><span>${esc(t('pYear',cy))} · ${yr} / ${goal}</span>${bar(yr/goal*100)}</div>`:''}</div>
     <div class="qf">${fh('pStats')}<div class="pst">${c(books.length,t('pBooks'))+c(rd.length,t('reading'))+c(dn.length,t('done'))+c(pg.toLocaleString(loc),t('readPagesL'))+c(all.pct+'%',t('pShelf'))+c(nAll,t('pNotes'))}</div>
     <h3 class="dsh" style="margin:0 0 8px">${esc(t('pGoals'))}</h3><div class="dgo"><div class="dgh"><span>${esc(t('pYear',cy))}</span><b>${goal?yr+' / '+goal:yr}</b></div>${goal?bar(yr/goal*100):''}<button type="button" class="pgl" id="pGoal">${esc(goal?t('goalN',goal):t('setGoal'))}</button></div><p class="lsub pgs">${esc(t('goalSoon'))}</p></div></section>
-  <section class="pq" data-q="feed"><div class="qc">${hd('feed','pFeed')}<div class="qfd">${feedS}</div></div><div class="qf">${fh('pFeed')}<div class="pfd">${feedF}</div></div></section>
+  <section class="pq" data-q="feed"><div class="qc">${hd('feed','pFeed')}<div class="qfd" id="soqc">${feedS}</div></div><div class="qf">${fh('pFeed')}<div id="sofw"><div class="soptr" aria-hidden="true">${BI.re}</div><div id="sofd"><div class="pfd">${feedF}</div></div></div></div></section>
   <section class="pq" data-q="badges"><div class="qc">${hd('badges','pBadges')}<div class="qbn">${earned}<small> / ${bd.length}</small></div><div class="qbi">${bd.slice().sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,on])=>`<i class="${on?'on':''}">${BS}</i>`).join('')}</div></div>
     <div class="qf">${fh('pBadges')}<div class="pbd">${bd.map(([k,on])=>`<div class="${on?'on':''}">${BS}<span>${esc(t(k))}</span></div>`).join('')}</div></div></section></div>`;
   $('#pGoal').onclick=async()=>{const n=await ask(t('goalTitle',cy),'','number',SH.goal[cy]||'');if(n===null)return;const v=Math.max(0,Math.min(999,parseInt(n,10)||0));if(v)SH.goal[cy]=v;else delete SH.goal[cy];saveSH();renderProf()};
-  $('#pEd').onclick=()=>editProf();
-  const G=$('#pqg');G.classList.add('nt');pqApply();void G.offsetWidth;G.classList.remove('nt')}
+  $('#pEd').onclick=()=>editProf();SOLOC={s:feedS,f:feedF};
+  const G=$('#pqg');G.classList.add('nt');pqApply();void G.offsetWidth;G.classList.remove('nt');soPaint();soKick()}
 /* profile: name (shelf-name, as before) + photo and a line about you (bookorbis-prof), kept on this phone */
 function profGet(){try{const j=JSON.parse(localStorage.getItem('bookorbis-prof')||'{}');return{bio:typeof j.bio==='string'?j.bio.slice(0,160):'',photo:typeof j.photo==='string'&&/^data:image\//.test(j.photo)?j.photo:''}}catch(e){return{bio:'',photo:''}}}
 function profPut(p){try{localStorage.setItem('bookorbis-prof',JSON.stringify(p));return true}catch(e){toast(t('photoErr'));return false}}
@@ -1833,10 +1950,10 @@ function setNK(k){nK=KN[k]?k:'note';$('#nK').querySelectorAll('button').forEach(
   const T=$('#nT');T.classList.toggle('q',nK==='quote');T.placeholder=t(nK==='quote'?'quotePh':'notePh')}
 $('#nK').querySelectorAll('button').forEach(el=>{el.addEventListener('pointerdown',e=>e.preventDefault());el.onclick=()=>setNK(el.dataset.k)});
 function openNote(n,k,focus){$('#nts').classList.add('cmp');$('#ncp').setAttribute('aria-hidden','false');$('#nCam').setAttribute('aria-label',t('cancel'));$('#ncp').scrollTop=0;nEdit=n?n.id:null;nDelArm=false;setNK(n?n.k:(k||'note'));$('#nT').value=n?n.tx:'';$('#nPg').value=n&&n.pg?String(n.pg):'';
-  $('#nDel').hidden=!n;$('#nDel').textContent=t('delNote');if(focus)try{$('#nT').focus({preventScroll:true})}catch(e){}}
+  $('#nDel').hidden=!n;$('#nDel').textContent=t('delNote');$('#nSh').hidden=!!n||!(SUPA_ON&&SES);$('#nSh').setAttribute('aria-checked',String(!!soOpt().share));if(focus)try{$('#nT').focus({preventScroll:true})}catch(e){}}
 function commitNote(){if(!nid)return;const tx=$('#nT').value.replace(/\r/g,'').trim().slice(0,5000),pg=Math.round(+String($('#nPg').value).replace(/\D/g,''))||null;let A=NOTES[nid]||[];
   if(nEdit){const o=A.find(x=>x.id===nEdit);if(o){if(!tx)A=A.filter(x=>x!==o);else if(o.tx!==tx||o.k!==nK||o.pg!==pg)Object.assign(o,{k:nK,tx,pg,up:Date.now()})}}
-  else if(tx)A.push({id:newId(),k:nK,tx,pg,at:Date.now(),up:null});
+  else if(tx){A.push({id:newId(),k:nK,tx,pg,at:Date.now(),up:null});if(!$('#nSh').hidden&&$('#nSh').getAttribute('aria-checked')==='true'){const b=books.find(x=>x.id===nid);soPost(nK==='quote'?'quote':'note',b,{text:tx,page:pg}).then(ok=>{if(ok)toast(t('sShared'))})}}
   if(A.length)NOTES[nid]=A;else delete NOTES[nid];saveNotes()}
 const composing=()=>$('#nts').classList.contains('cmp');
 function endCmp(){$('#nts').classList.remove('cmp','kb');$('#ncp').setAttribute('aria-hidden','true');$('#nCam').removeAttribute('aria-label');nEdit=null}
@@ -1861,6 +1978,7 @@ function barCfg(){const on=s=>!$(s).hidden,D=(k,b)=>({m:'one',R:[BI.ok,t(k),b]})
   if(on('#ocr'))return{m:'pair',rg:1.4,L:[BI.re,t('retake'),'#oRe'],R:[BI.ok,t('useQuote'),'#oGo']};
   if(on('#tsh'))return{m:'one',R:[BI.cam,t('tipGo'),'#tipGo']};
   if(on('#psh'))return{m:'cx',L:[BI.x,'','#pNo'],R:[BI.ok,t('save'),'#pOk']};
+  {const S=soTop();if(S)return D('doneBtn',{cmsh:'#cmDone',upsh:'#upDone',ush:'#usDone'}[S.id])}
   if(on('#csh'))return D('doneBtn','#cshDone');
   if(on('#cvs'))return D('useCover','#cvUse');
   if(on('#gsh'))return D('doneBtn','#gDone');
@@ -1901,7 +2019,7 @@ function softHide(el,ms,start,end){let tm=0,cl=false;
       cl=true;el.classList.add('out');start&&start();tm=setTimeout(()=>{cl=false;el.classList.remove('out');HID.set.call(el,true);end&&end();syncBar()},ms)}
     else{if(cl){clearTimeout(tm);cl=false;el.classList.remove('out')}HID.set.call(el,false)}
     syncBar()}})}
-['#sheet','#csh','#menu','#gsh','#wsh','#psh','#tsh','#prsh'].forEach(s=>softHide($(s),260));
+['#sheet','#csh','#menu','#gsh','#wsh','#psh','#tsh','#prsh','#ush','#upsh','#cmsh'].forEach(s=>softHide($(s),260));
 ['#nts','#cvs'].forEach(s=>softHide($(s),250));
 softHide($('#ocr'),0);
 {const A=$('#adp');softHide(A,560,()=>{const I=$('#aq');clearTimeout(A._m);A.querySelector('.p1').textContent=I.value||I.placeholder;A.querySelector('.p2').textContent=t('searchShelf');A.classList.remove('flip','morph');void A.offsetWidth;A.classList.add('morph')},()=>A.classList.remove('morph'))}
@@ -2104,7 +2222,7 @@ async function syncNow(){if(!sb||!SES)return;if(syBusy){syAgain=true;return}syBu
 function sbLoad(){if(sbP)return sbP;
   sbP=new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src=SBLIB;s.onload=res;s.onerror=()=>{sbP=null;rej(new Error('lib'))};document.head.append(s)}).then(()=>{
     sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{flowType:'implicit',storageKey:AUK,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    sb.auth.onAuthStateChange((ev,s)=>{const was=SES&&SES.user.id;SES=s||null;
+    sb.auth.onAuthStateChange((ev,s)=>{const was=SES&&SES.user.id;SES=s||null;setTimeout(soAuth,0);
       if(ev==='PASSWORD_RECOVERY'){auOpen('reset');return}
       if(SES&&!was){if(AU.m!=='reset')auClose();setTimeout(syncNow,0)}
       paintAcct()});
@@ -2166,7 +2284,7 @@ $('#acIn').onclick=()=>{$('#menu').hidden=true;auOpen('home')};
 $('#acSy').onclick=()=>syncNow();
 $('#acOut').onclick=async()=>{if(!outArm){outArm=true;paintAcct();setTimeout(()=>{outArm=false;paintAcct()},4000);return}outArm=false;
   await syncNow();if(syErr||syMeta().dirty){toast(t('acOutFail'));paintAcct();return}
-  try{await sb.auth.signOut()}catch(e){}SES=null;
+  try{await sb.auth.signOut()}catch(e){}SES=null;soReset();
   syApplying=true;try{SYK.forEach(k=>localStorage.removeItem(k))}finally{syApplying=false}syMetaPut({});
   $('#menu').hidden=true;syRefresh();paintAcct();auOpen('home',true)};
 function auStart(){paintAcct();if(!SUPA_ON)return;
@@ -2175,6 +2293,225 @@ function auStart(){paintAcct();if(!SUPA_ON)return;
   if(stored||tok)sbLoad().catch(()=>{});
   addEventListener('online',()=>syncNow());
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||syMeta().dirty)syncNow()})}
+
+/* ---------- social: public profiles, follows, a Twitter-like feed with likes and comments ----------
+   Tables profiles / follows / posts / likes / comments in the same Supabase project (supabase/social.sql).
+   Accounts are public to signed-in readers. Nothing leaves the phone unless the reader shares it: a note or
+   quote only with "Share to feed" switched on, a finished or added book only with auto-share turned on. */
+var PSL='id,username,name,avatar',PSEL='id,user_id,kind,book_title,book_author,book_cover,book_color,text,page,rating,created_at,author:profiles!posts_user_id_fkey('+PSL+'),likes(count),comments(count)',
+  CSEL='id,post_id,user_id,text,created_at,author:profiles!comments_user_id_fkey('+PSL+')',SOPT='bookorbis-soc';
+var SIC={heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.6 2.6C19.6 15.4 12 20 12 20z"/></svg>',
+  cm:'<svg viewBox="0 0 24 24"><path d="M5 19.5l1.3-3.7A7.6 7.6 0 1 1 9.4 18.6z"/></svg>',
+  more:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg>',
+  find:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>'};
+var SOLOC={s:'',f:''},SOZ=63;
+var SOC={uid:null,me:null,fing:new Set(),fers:0,feed:[],liked:new Set(),end:false,st:'',busy:false,ld:false,ch:null,loaded:0,fresh:null};
+function soOpt(){const j=pj(localStorage.getItem(SOPT),{});return j&&typeof j==='object'?j:{}}
+function soOptPut(o){try{localStorage.setItem(SOPT,JSON.stringify(o))}catch(e){}}
+function soOn(){return!!(SUPA_ON&&SES&&sb&&SOC.me&&SOC.uid===SES.user.id)}
+function soName(p){return p?(p.name||'').trim()||p.username||'':''}
+function soAv(p,sz){const a=p&&p.avatar,n=soName(p)||'·';return `<span class="av" style="--s:${sz}px">${a&&/^data:image\/jpeg;base64,/.test(a)?`<img src="${esc(a)}" alt="">`:esc(n.trim()[0].toLocaleUpperCase(LANG==='tr'?'tr':'en'))}</span>`}
+function soAgo(ts){const s=(Date.now()-new Date(ts).getTime())/1000;return s<60?t('sNow'):s<3600?t('sMin',Math.floor(s/60)):s<86400?t('sHr',Math.floor(s/3600)):s<604800?t('sDay',Math.floor(s/86400)):fmt(new Date(ts).getTime())}
+const soNorm=p=>Object.assign(p,{nl:(p.likes&&p.likes[0]&&p.likes[0].count)||0,nc:(p.comments&&p.comments[0]&&p.comments[0].count)||0});
+const soSlug=s=>String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9_.]+/g,'').replace(/^\.+|\.+$/g,'').slice(0,15);
+/* the profile photo goes up as a 128px JPEG (a few KB), not the 360px one kept on the phone */
+function soAvatar(src){return new Promise(res=>{if(!src)return res('');const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=128;
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);const d=c.toDataURL('image/jpeg',.8);res(d.length<=40000?d:'')};im.onerror=()=>res('');im.src=src})}
+function soReset(){if(SOC.ch&&sb){try{sb.removeChannel(SOC.ch)}catch(e){}}Object.assign(SOC,{uid:null,me:null,fing:new Set(),fers:0,feed:[],liked:new Set(),end:false,st:'',busy:false,ld:false,ch:null,loaded:0,fresh:null});
+  ['#ush','#upsh','#cmsh'].forEach(s=>{const el=$(s);if(el&&!el.hidden)el.hidden=true});soPaint()}
+function soAuth(){if(!SES){if(SOC.uid)soReset();return}if(SOC.uid!==SES.user.id){soReset();soInit()}}
+function soKick(){if(SUPA_ON&&SES&&!SOC.me&&!SOC.busy&&SOC.st!=='off')soInit()}
+function soStale(){if(soOn()&&Date.now()-SOC.loaded>30000)soRefresh()}
+async function soInit(){if(!SUPA_ON||!SES||SOC.busy)return;try{await sbLoad()}catch(e){return}if(!SES)return;
+  const uid=SES.user.id;SOC.uid=uid;SOC.busy=true;SOC.st='load';soPaint();
+  try{let{data:me,error}=await sb.from('profiles').select(PSL+',bio').eq('id',uid).maybeSingle();if(error)throw error;
+    if(!me)me=await soCreate();if(SOC.uid!==uid)return;SOC.me=me;
+    await soCounts();soLive();await soLoad(true);SOC.st='ok'}
+  catch(e){console.warn('social',e);SOC.st='off'}
+  finally{SOC.busy=false}soPaint();if(!$('#prsh').hidden)paintPrsh()}
+/* first time on the feed: a profile is made from the shelf name (or the e-mail), with a free username */
+async function soCreate(){const u=SES.user,md=u.user_metadata||{},P=profGet();let nm='';try{nm=localStorage.getItem('shelf-name')||''}catch(e){}
+  nm=(nm||md.full_name||md.name||'').trim().slice(0,60);
+  let base=soSlug(nm.split(/\s+/).join(''))||soSlug((u.email||'').split('@')[0])||'okur';if(base.length<3)base=(base+'okur').slice(0,10);
+  const avatar=await soAvatar(P.photo);
+  for(let i=0;i<8;i++){const username=i?base.slice(0,14)+Math.floor(10+Math.random()*(i<4?990:99990)):base;
+    const{data,error}=await sb.from('profiles').insert({id:u.id,username,name:nm,bio:P.bio||'',avatar}).select(PSL+',bio').single();
+    if(!error)return data;if(error.code!=='23505')throw error;
+    const{data:mine}=await sb.from('profiles').select(PSL+',bio').eq('id',u.id).maybeSingle();if(mine)return mine}
+  throw new Error('username')}
+async function soCounts(){const uid=SOC.uid,[a,b]=await Promise.all([sb.from('follows').select('followee').eq('follower',uid).limit(2000),sb.from('follows').select('follower',{count:'exact',head:true}).eq('followee',uid)]);
+  if(a.error)throw a.error;SOC.fing=new Set((a.data||[]).map(r=>r.followee));SOC.fers=b.count||0}
+async function soLiked(L){const ids=L.map(p=>p.id);if(!ids.length)return;const{data}=await sb.from('likes').select('post_id').eq('user_id',SOC.uid).in('post_id',ids);(data||[]).forEach(r=>SOC.liked.add(r.post_id))}
+/* the feed: what I and the readers I follow shared, newest first, 20 at a time */
+async function soLoad(fresh){if(!SOC.uid||SOC.ld)return;SOC.ld=true;
+  try{let q=sb.from('posts').select(PSEL).in('user_id',[SOC.uid,...SOC.fing]).order('created_at',{ascending:false}).limit(20);
+    if(!fresh&&SOC.feed.length)q=q.lt('created_at',SOC.feed[SOC.feed.length-1].created_at);
+    const{data,error}=await q;if(error)throw error;const L=(data||[]).map(soNorm);await soLiked(L);
+    if(fresh)SOC.feed=L;else{const have=new Set(SOC.feed.map(p=>p.id));SOC.feed.push(...L.filter(p=>!have.has(p.id)))}
+    SOC.end=L.length<20;SOC.loaded=Date.now()}
+  finally{SOC.ld=false}}
+async function soRefresh(){if(!soOn())return;try{await soCounts();SOC.ld=false;await soLoad(true)}catch(e){toast(t('sErr'))}soPaint()}
+/* live: new posts from people I follow drop in at the top; likes and comments update their counts */
+function soLive(){if(SOC.ch||!sb)return;
+  SOC.ch=sb.channel('bo-social')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'posts'},async e=>{const r=e.new;if(!r||!SOC.uid||(r.user_id!==SOC.uid&&!SOC.fing.has(r.user_id))||SOC.feed.some(p=>p.id===r.id))return;
+      const{data}=await sb.from('posts').select(PSEL).eq('id',r.id).maybeSingle();if(!data||SOC.feed.some(p=>p.id===data.id))return;SOC.feed.unshift(soNorm(data));SOC.fresh=data.id;soPaint()})
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'posts'},e=>{const id=e.old&&e.old.id;if(id==null)return;const n=SOC.feed.length;SOC.feed=SOC.feed.filter(p=>p.id!==id);if(SOC.feed.length!==n)soPaint()})
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'likes'},e=>{const r=e.new;if(r&&r.user_id!==SOC.uid)soUpd(r.post_id,p=>p.nl++)})
+    .on('postgres_changes',{event:'DELETE',schema:'public',table:'likes'},e=>{const r=e.old;if(r&&r.user_id&&r.user_id!==SOC.uid)soUpd(r.post_id,p=>p.nl=Math.max(0,p.nl-1))})
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'comments'},e=>{const r=e.new;if(!r||r.user_id===SOC.uid)return;if(CM.pid===r.post_id&&!$('#cmsh').hidden)cmLoad();else soUpd(r.post_id,p=>p.nc++)})
+    .subscribe()}
+function soAll(id){return[...SOC.feed,...UP.posts].filter(p=>p.id===id)}function soFind(id){return soAll(id)[0]}
+function soUpd(id,fn,pop){soAll(id).forEach(fn);const p=soFind(id),lk=SOC.liked.has(id);
+  document.querySelectorAll(`.sop[data-p="${id}"] footer`).forEach(F=>{const l=F.querySelector('.solk');l.classList.toggle('on',lk);l.setAttribute('aria-pressed',String(lk));
+    l.querySelector('span').textContent=p&&p.nl||'';F.querySelector('.socb span').textContent=p&&p.nc||'';if(pop&&lk){l.classList.remove('pop');void l.offsetWidth;l.classList.add('pop')}})}
+function soPostH(p){const a=p.author||{},me=p.user_id===SOC.uid,lk=SOC.liked.has(p.id),q=p.kind==='quote',col=okCol(p.book_color)?p.book_color:hue(p.book_title);
+  const cv=okCover(p.book_cover)&&!p.book_cover.startsWith('data:')?`<img src="${esc(p.book_cover)}" alt="" loading="lazy">`:esc((p.book_title||'·').trim()[0]||'·');
+  return `<article class="sop${SOC.fresh===p.id?' new':''}" data-p="${p.id}"><header><button class="soa" type="button" data-u="${esc(p.user_id)}">${soAv(a,36)}<span><b>${esc(soName(a))}</b><small>${esc(t('sk_'+p.kind))} · ${esc(soAgo(p.created_at))}</small></span></button>${me?`<button class="somr" type="button" data-del="${p.id}" aria-label="${esc(t('sDel'))}">${SIC.more}</button>`:''}</header>
+    ${p.text?`<p class="sot${q?' q':''}">${esc(p.text)}${p.page?`<small>${esc(t('pageS',p.page))}</small>`:''}</p>`:''}
+    ${p.book_title?`<div class="sobk"><i style="--c:${col}">${cv}</i><span><b>${esc(p.book_title)}</b>${p.book_author?`<small>${esc(p.book_author)}</small>`:''}</span></div>`:''}
+    <footer><button type="button" class="solk${lk?' on':''}" data-lk="${p.id}" aria-pressed="${lk}" aria-label="♥">${SIC.heart}<span>${p.nl||''}</span></button><button type="button" class="socb" data-cm="${p.id}" aria-label="${esc(t('sComments'))}">${SIC.cm}<span>${p.nc||''}</span></button></footer></article>`}
+/* paint whatever social bits are on screen (profile quadrants, open sheets) from SOC */
+function soPaint(){const on=soOn(),me=SOC.me,set=(s,f)=>{const el=$(s);if(el)f(el)};
+  const cnt=`<b>${SOC.fers}</b> ${esc(t('sFollowers'))} · <b>${SOC.fing.size}</b> ${esc(t('sFollowing'))}`;
+  set('#sous',el=>{el.hidden=!on;el.textContent=on?'@'+me.username:''});set('#sousx',el=>{el.hidden=!on;el.textContent=on?'@'+me.username:''});
+  set('#sofc',el=>{el.hidden=!on;el.innerHTML=on?cnt:''});
+  set('#sofx',el=>{el.hidden=!on;el.innerHTML=on?`<button type="button" data-ul="fers"><b>${SOC.fers}</b>${esc(t('sFollowers'))}</button><button type="button" data-ul="fing"><b>${SOC.fing.size}</b>${esc(t('sFollowing'))}</button>`:''});
+  set('#soqc',el=>{if(on){const L=SOC.feed.slice(0,5);el.innerHTML=L.length?L.map(p=>`<div><b>${esc(soName(p.author))}</b><span>${esc(t('sk_'+p.kind))}${p.book_title?' · '+esc(p.book_title):''}</span></div>`).join(''):`<span class="lsub" style="margin:0">${esc(t('sEmptyS'))}</span>`}
+    else el.innerHTML=SUPA_ON&&!SES?`<span class="lsub" style="margin:0">${esc(t('sSignIn'))}</span>`:SOLOC.s});
+  set('#sofd',el=>{const pick=`<div class="sotb"><button type="button" class="sopl" data-ul="find">${SIC.find}<span>${esc(t('sPeople'))}</span></button></div>`;
+    if(on)el.innerHTML=pick+(SOC.feed.length?SOC.feed.map(soPostH).join('')+(SOC.end?'':`<p class="sold">…</p>`):`<div class="soem"><p class="sold">${esc(t('sEmpty'))}</p></div>`);
+    else if(SUPA_ON&&!SES)el.innerHTML=`<div class="sosi"><span>${esc(t('sSignIn'))}</span><button type="button" class="pgl" data-soin>${esc(t('auSignIn'))}</button></div><h3 class="solh">${esc(t('sMine'))}</h3><div class="pfd">${SOLOC.f}</div>`;
+    else if(SOC.st==='load')el.innerHTML=`<p class="sold">…</p>`;
+    else el.innerHTML=`<div class="pfd">${SOLOC.f}</div>`});
+  SOC.fresh=null;if(!$('#ush').hidden)usPaint()}
+
+/* follow / unfollow: the button morphs between solid "Follow" and outlined "Following" */
+async function soFollow(uid){if(!soOn()||!uid||uid===SOC.uid)return;const on=!SOC.fing.has(uid);on?SOC.fing.add(uid):SOC.fing.delete(uid);soPaintFl(uid);if(UP.p&&UP.p.id===uid){UP.fers+=on?1:-1;upCounts()}
+  const r=on?await sb.from('follows').insert({follower:SOC.uid,followee:uid}):await sb.from('follows').delete().eq('follower',SOC.uid).eq('followee',uid);
+  if(r.error&&r.error.code!=='23505'){on?SOC.fing.delete(uid):SOC.fing.add(uid);soPaintFl(uid);if(UP.p&&UP.p.id===uid){UP.fers+=on?-1:1;upCounts()}toast(t('sErr'));return}
+  try{await soLoad(true)}catch(e){}soPaint()}
+function soPaintFl(uid){const f=SOC.fing.has(uid);document.querySelectorAll('[data-fl]').forEach(b=>{if(b.dataset.fl!==uid)return;b.classList.toggle('on',f);b.textContent=t(f?'sFollowing1':'sFollow')});soPaint()}
+const soFlH=(uid,big)=>uid===SOC.uid?'':`<button type="button" class="sofl${big?' big':''}${SOC.fing.has(uid)?' on':''}" data-fl="${esc(uid)}">${esc(t(SOC.fing.has(uid)?'sFollowing1':'sFollow'))}</button>`;
+async function soLike(id){if(!soOn())return;const on=!SOC.liked.has(id);on?SOC.liked.add(id):SOC.liked.delete(id);soUpd(id,p=>p.nl=Math.max(0,p.nl+(on?1:-1)),on);
+  const r=on?await sb.from('likes').insert({post_id:id,user_id:SOC.uid}):await sb.from('likes').delete().eq('post_id',id).eq('user_id',SOC.uid);
+  if(r.error&&r.error.code!=='23505'){on?SOC.liked.delete(id):SOC.liked.add(id);soUpd(id,p=>p.nl=Math.max(0,p.nl+(on?-1:1)));toast(t('sErr'))}}
+async function soDel(id){const{error}=await sb.from('posts').delete().eq('id',id).eq('user_id',SOC.uid);if(error){toast(t('sErr'));return}
+  SOC.feed=SOC.feed.filter(p=>p.id!==id);UP.posts=UP.posts.filter(p=>p.id!==id);if(CM.pid===id)$('#cmsh').hidden=true;soPaint();if(UP.p)upPaint()}
+/* share: one row in posts. Only a cover from the book databases goes up (own photos stay on the phone). */
+async function soPost(kind,b,x){if(!soOn()){await soInit();if(!soOn())return false}x=x||{};const c0=b&&b.pal&&b.pal[0]||b&&b.color||'';
+  const row={user_id:SOC.uid,kind,book_title:String(b&&b.title||'').slice(0,200),book_author:String(b&&b.author||'').slice(0,160),
+    book_cover:b&&okCover(b.cover)&&!b.cover.startsWith('data:')&&b.cover.length<=600?b.cover:'',book_color:okCol(c0)?c0:'',text:String(x.text||'').slice(0,2000),page:x.page>0?Math.min(99999,x.page):null};
+  const{data,error}=await sb.from('posts').insert(row).select(PSEL).single();if(error){console.warn('post',error);toast(t('sErr'));return false}
+  if(!SOC.feed.some(p=>p.id===data.id)){SOC.feed.unshift(soNorm(data));SOC.fresh=data.id}soPaint();return true}
+function soAuto(kind,b){if(!SUPA_ON||!SES||!b)return;const o=soOpt();if(!(kind==='finished'?o.done:o.add))return;o.posted=o.posted||{};const k=kind[0]+b.id;if(o.posted[k])return;o.posted[k]=Date.now();soOptPut(o);
+  setTimeout(()=>soPost(kind,books.find(x=>x.id===b.id)||b).then(ok=>{if(ok)toast(t('sShared'))}),kind==='added'?9000:400)}
+/* social sheets stack in the order they were opened; the shared bar's Done closes the top one */
+function soRaise(S){S.style.zIndex=++SOZ}
+function soTop(){return['#ush','#upsh','#cmsh'].map(s=>$(s)).filter(el=>el&&!el.hidden).sort((a,b)=>(+b.style.zIndex||0)-(+a.style.zIndex||0))[0]}
+
+/* people: followers, following, find */
+var US={m:'fers',uid:null,q:'',L:null,T:0,qT:0};
+function usOpen(m,uid){if(!soOn())return;US.m=m;US.uid=uid||SOC.uid;US.L=null;const S=$('#ush');if(S.hidden){soRaise(S);S.hidden=false}usPaint();usLoad();if(m==='find')setTimeout(()=>{try{$('#usQ').focus({preventScroll:true})}catch(e){}},300)}
+async function usLoad(){const N=++US.T,m=US.m;let L=[];
+  try{if(m==='find'){const s=US.q.replace(/^@/,'').replace(/[^\p{L}\p{N}_.\s]/gu,'').trim().replace(/\s+/g,'%');
+      const q=sb.from('profiles').select(PSL).neq('id',SOC.uid).limit(30);const{data,error}=s.length>=2?await q.or(`username.ilike.%${s}%,name.ilike.%${s}%`):await q.order('created_at',{ascending:false});if(error)throw error;L=data||[]}
+    else{const fers=m==='fers';const{data,error}=await sb.from('follows').select(`p:profiles!follows_${fers?'follower':'followee'}_fkey(${PSL})`).eq(fers?'followee':'follower',US.uid).order('created_at',{ascending:false}).limit(500);if(error)throw error;L=(data||[]).map(r=>r.p).filter(Boolean)}}
+  catch(e){if(N===US.T){US.L='err';usPaint()}return}
+  if(N!==US.T)return;US.L=L;usPaint()}
+function usPaint(){$('#usSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.u===US.m)));
+  $('#usSeg').querySelectorAll('button').forEach(b=>{if(b.dataset.u!=='find')b.hidden=false});$('#usQw').hidden=US.m!=='find';
+  const L=US.L,E=$('#usL');if(L===null){E.innerHTML='<p class="sold">…</p>';return}if(L==='err'){E.innerHTML=`<p class="sold">${esc(t('sErr'))}</p>`;return}
+  const head=US.m==='find'&&US.q.replace(/^@/,'').trim().length<2?`<h3 class="solh">${esc(t('sNew'))}</h3>`:'';
+  E.innerHTML=L.length?head+L.map(p=>`<div class="sor"><button class="soa" type="button" data-u="${esc(p.id)}">${soAv(p,44)}<span><b>${esc(soName(p))}</b><small>@${esc(p.username)}</small></span></button>${soFlH(p.id)}</div>`).join('')
+    :`<p class="sold">${esc(t(US.m==='find'?'sNone':US.m==='fers'?'sNoFers':'sNoFing'))}</p>`}
+$('#usSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(US.m===b.dataset.u)return;US.m=b.dataset.u;if(US.m==='find')US.uid=SOC.uid;US.L=null;usPaint();usLoad()});
+$('#usQ').addEventListener('input',e=>{US.q=e.target.value.slice(0,40);clearTimeout(US.qT);US.qT=setTimeout(usLoad,280)});
+$('#usQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#usDone').onclick=()=>{$('#usQ').blur();$('#ush').hidden=true};
+
+/* a reader's profile */
+var UP={p:null,posts:[],fers:0,fing:0,T:0};
+async function upOpen(uid){if(!soOn()||!uid)return;const N=++UP.T,S=$('#upsh');UP.p=null;UP.posts=[];$('#upB').innerHTML='<p class="sold">…</p>';soRaise(S);S.hidden=false;S.querySelector('.sb').scrollTop=0;
+  try{const[a,b,c,d]=await Promise.all([sb.from('profiles').select(PSL+',bio').eq('id',uid).maybeSingle(),sb.from('follows').select('follower',{count:'exact',head:true}).eq('followee',uid),
+      sb.from('follows').select('followee',{count:'exact',head:true}).eq('follower',uid),sb.from('posts').select(PSEL).eq('user_id',uid).order('created_at',{ascending:false}).limit(30)]);
+    if(N!==UP.T)return;if(a.error||!a.data)throw a.error||new Error('nf');UP.p=a.data;UP.fers=b.count||0;UP.fing=c.count||0;UP.posts=(d.data||[]).map(soNorm);await soLiked(UP.posts);if(N===UP.T)upPaint()}
+  catch(e){if(N===UP.T)$('#upB').innerHTML=`<p class="sold">${esc(t('sErr'))}</p>`}}
+function upCounts(){const X=$('#upB .sofx');if(X&&UP.p)X.innerHTML=`<button type="button" data-ul="fers" data-uid="${esc(UP.p.id)}"><b>${UP.fers}</b>${esc(t('sFollowers'))}</button><button type="button" data-ul="fing" data-uid="${esc(UP.p.id)}"><b>${UP.fing}</b>${esc(t('sFollowing'))}</button>`}
+function upPaint(){const p=UP.p;if(!p)return;
+  $('#upB').innerHTML=`<div class="soph">${soAv(p,96)}<b>${esc(soName(p))}</b><small>@${esc(p.username)}</small>${p.bio?`<p>${esc(p.bio)}</p>`:''}<div class="sofx"></div>${soFlH(p.id,true)}</div>
+    <div class="sofd">${UP.posts.length?UP.posts.map(soPostH).join(''):`<p class="sold">${esc(t('sNoPosts'))}</p>`}</div>`;upCounts()}
+$('#upDone').onclick=()=>{$('#upsh').hidden=true;UP.T++};
+
+/* comments */
+var CM={pid:null,L:[],T:0};
+function cmOpen(pid){if(!soOn())return;CM.pid=pid;CM.L=[];const p=soFind(pid),S=$('#cmsh');$('#cmP').innerHTML=p?soPostH(p):'';$('#cmL').innerHTML='<p class="sold">…</p>';$('#cmI').value='';cmGrow();soRaise(S);S.hidden=false;cmLoad()}
+async function cmLoad(){const N=++CM.T,pid=CM.pid;const{data,error}=await sb.from('comments').select(CSEL).eq('post_id',pid).order('created_at').limit(500);if(N!==CM.T||pid!==CM.pid)return;
+  if(error){$('#cmL').innerHTML=`<p class="sold">${esc(t('sErr'))}</p>`;return}CM.L=data||[];soUpd(pid,p=>p.nc=CM.L.length);cmPaint()}
+function cmPaint(){const p=soFind(CM.pid),own=p&&p.user_id===SOC.uid;
+  $('#cmL').innerHTML=CM.L.length?CM.L.map(c=>`<div class="soc"><button class="soa" type="button" data-u="${esc(c.user_id)}">${soAv(c.author,32)}</button><div><p><b>${esc(soName(c.author))}</b><small>${esc(soAgo(c.created_at))}</small></p><p>${esc(c.text)}</p></div>${c.user_id===SOC.uid||own?`<button class="somr" type="button" data-cdel="${c.id}" aria-label="${esc(t('sDel'))}">${BI.x}</button>`:''}</div>`).join('')
+    :`<p class="sold">${esc(t('sNoCm'))}</p>`}
+function cmGrow(){const I=$('#cmI');I.style.height='36px';if(I.scrollHeight>36)I.style.height=Math.min(120,I.scrollHeight)+'px';$('#cmGo').disabled=!I.value.trim()}
+async function cmSend(){const I=$('#cmI'),tx=I.value.trim().slice(0,1000);if(!tx||!CM.pid||!soOn())return;$('#cmGo').disabled=true;
+  const{data,error}=await sb.from('comments').insert({post_id:CM.pid,user_id:SOC.uid,text:tx}).select(CSEL).single();
+  if(error){cmGrow();toast(t('sErr'));return}I.value='';cmGrow();CM.L.push(data);soUpd(CM.pid,p=>p.nc=CM.L.length);cmPaint();const L=$('#cmL');L.scrollTop=L.scrollHeight}
+$('#cmI').addEventListener('input',cmGrow);
+$('#cmI').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!/iPhone|iPad|Android/.test(navigator.userAgent)){e.preventDefault();cmSend()}});
+$('#cmGo').addEventListener('pointerdown',e=>e.preventDefault());$('#cmGo').onclick=cmSend;
+$('#cmDone').onclick=()=>{$('#cmI').blur();$('#cmsh').hidden=true;CM.pid=null};
+/* typing in a sheet's search / comment field: the sheet slides to the top, above the keyboard */
+['#usQ','#cmI'].forEach(s=>{const I=$(s),S=I.closest('.sh');I.addEventListener('focus',()=>{clearTimeout(S._u);shUp(S,true)});I.addEventListener('blur',()=>{clearTimeout(S._u);S._u=setTimeout(()=>shUp(S,false),140)})});
+[['#ush','#usDone'],['#upsh','#upDone'],['#cmsh','#cmDone']].forEach(([s,d])=>$(s).addEventListener('click',e=>{if(e.target===$(s))$(d).click()}));
+
+/* taps anywhere on social bits */
+let soArm=null;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-lk],[data-cm],[data-del],[data-cdel],[data-fl],[data-ul],[data-soin],.soa[data-u]');if(!el)return;const d=el.dataset;
+  if(d.soin!=null){auOpen('home');return}
+  if(d.lk)return soLike(+d.lk);
+  if(d.cm)return cmOpen(+d.cm);
+  if(d.fl)return soFollow(d.fl);
+  if(d.ul)return usOpen(d.ul,d.uid);
+  if(d.del||d.cdel){if(soArm!==el){if(soArm){soArm.classList.remove('arm');soArm.innerHTML=soArm._h}soArm=el;el._h=el.innerHTML;el.classList.add('arm');el.textContent=t('sDelQ');
+      clearTimeout(soArm._t);el._t=setTimeout(()=>{if(soArm===el){el.classList.remove('arm');el.innerHTML=el._h;soArm=null}},3500);return}
+    soArm=null;if(d.del)return soDel(+d.del);
+    return sb.from('comments').delete().eq('id',+d.cdel).then(({error})=>{if(error){toast(t('sErr'));return}CM.L=CM.L.filter(c=>c.id!==+d.cdel);soUpd(CM.pid,p=>p.nc=CM.L.length);cmPaint()})}
+  if(d.u)return upOpen(d.u)});
+
+/* pull to refresh, and more posts near the bottom, in the opened feed */
+{const P=$('#prof');let y0=null,dy=0,W=null,F=null;
+  const pull=h=>{W.style.setProperty('--pull',h+'px');W.classList.toggle('pulling',h>0)};
+  P.addEventListener('touchstart',e=>{F=e.target.closest('.pq[data-q=feed].on .qf');W=F&&F.querySelector('#sofw');if(!F||!W||F.scrollTop>0||!soOn()||W.classList.contains('ptrb')){F=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  P.addEventListener('touchmove',e=>{if(!F)return;dy=e.touches[0].clientY-y0;pull(dy>0&&F.scrollTop<=0?Math.min(90,dy*.5):0)},{passive:true});
+  const end=()=>{if(!F)return;const go=dy*.5>=58,w=W;F=null;w.classList.remove('pulling');
+    if(!go){w.style.setProperty('--pull','0px');return}w.style.setProperty('--pull','52px');w.classList.add('ptrb');
+    soRefresh().finally(()=>{w.classList.remove('ptrb');const x=$('#sofw');if(x){x.style.setProperty('--pull','0px');x.classList.remove('ptrb')}})};
+  P.addEventListener('touchend',end,{passive:true});P.addEventListener('touchcancel',end,{passive:true});
+  P.addEventListener('scroll',e=>{const F=e.target;if(!F.matches||!F.matches('.pq[data-q=feed] .qf')||!soOn()||SOC.end||SOC.ld)return;
+    if(F.scrollTop+F.clientHeight>F.scrollHeight-400)soLoad(false).then(soPaint).catch(()=>{})},true)}
+
+/* profile sheet: username and auto-share, and name / bio / photo kept in step with the public profile */
+let soPT=0;
+function soPushSoon(){if(!soOn())return;clearTimeout(soPT);soPT=setTimeout(soPushProf,1200)}
+async function soPushProf(){if(!soOn())return;let nm='';try{nm=localStorage.getItem('shelf-name')||''}catch(e){}const P=profGet(),avatar=await soAvatar(P.photo),
+    row={name:nm.trim().slice(0,60),bio:(P.bio||'').slice(0,160),avatar};
+  if(!row.name)delete row.name;if(Object.keys(row).every(k=>SOC.me[k]===row[k]))return;
+  const{data,error}=await sb.from('profiles').update(row).eq('id',SOC.uid).select(PSL+',bio').single();if(!error&&data){SOC.me=data;SOC.feed.forEach(p=>{if(p.user_id===SOC.uid)p.author=data});soPaint()}}
+{const o=profPut;profPut=function(p){const r=o(p);soPushSoon();return r}}
+$('#prN').addEventListener('input',soPushSoon);
+function soPaintPr(){const on=soOn(),o=soOpt();$('#prSo').hidden=!on;if(!on)return;const U=$('#prU');if(document.activeElement!==U){U.value=SOC.me.username;$('#prUm').textContent='';$('#prUm').classList.remove('err')}
+  $('#prAd').setAttribute('aria-checked',String(!!o.done));$('#prAa').setAttribute('aria-checked',String(!!o.add))}
+{const o=paintPrsh;paintPrsh=function(){o();soPaintPr()}}
+async function soSaveUser(){const U=$('#prU'),M=$('#prUm'),v=U.value.trim().toLowerCase().replace(/^@/,'');if(!soOn()||v===SOC.me.username){M.textContent='';return}
+  if(!/^[a-z0-9_.]{3,20}$/.test(v)){M.textContent=t('sUserBad');M.classList.add('err');return}
+  const{data,error}=await sb.from('profiles').update({username:v}).eq('id',SOC.uid).select(PSL+',bio').single();
+  if(error){M.textContent=t(error.code==='23505'?'sUserTaken':'sErr');M.classList.add('err');return}SOC.me=data;M.textContent=t('sUserOk');M.classList.remove('err');soPaint()}
+$('#prU').addEventListener('input',e=>{const v=e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g,'');if(v!==e.target.value)e.target.value=v;$('#prUm').textContent='';$('#prUm').classList.remove('err')});
+$('#prU').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#prU').addEventListener('blur',soSaveUser);
+[['#prAd','done'],['#prAa','add']].forEach(([s,k])=>$(s).onclick=()=>{const o=soOpt();o[k]=!o[k];soOptPut(o);soPaintPr()});
+$('#nSh').addEventListener('pointerdown',e=>e.preventDefault());
+$('#nSh').onclick=()=>{const o=soOpt();o.share=!o.share;soOptPut(o);$('#nSh').setAttribute('aria-checked',String(o.share))};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PAGE==='prof')soStale()});
 
 /* ---------- start ---------- */
 load();loadSH();
