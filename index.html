@@ -348,7 +348,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.5';
+const VERSION='1.9.6';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1047,7 +1047,7 @@ $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidd
 
 /* ---------- start ---------- */
 load();loadSH();
-/* descriptions found before v1.9.5 were matched loosely: check each once more, keep it only if it is provably this book */
+/* descriptions found before v1.9.6 were matched loosely: check each once more, keep it only if it is provably this book */
 books.filter(b=>b.summary&&!b.sumOk&&!b.pending).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null,true),1200+i*900));
 const DESC_V=Date.UTC(2026,11,11);/* books looked up before the v1.9.4 sources are retried at once */
 books.filter(b=>b.pending||(!b.summary&&(!b.tried||b.tried<DESC_V||Date.now()-b.tried>864e5))).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*700));
