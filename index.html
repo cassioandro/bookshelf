@@ -182,6 +182,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 /* face-out: a book you are reading shows its cover on the shelf */
 .spine.face{width:120px;height:180px;padding:0;border-radius:2px;position:relative;margin:0 4px;box-shadow:inset 1px 0 0 rgba(255,255,255,.2),0 22px 26px -14px rgba(0,0,0,.75)}
 .spine.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.spine.face.fit img{object-fit:fill;display:block;-webkit-user-drag:none}
 .spine.face .fg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 11px 12px;font-family:Newsreader,Georgia,serif;text-align:left}
 .spine.face .fg i{width:32%;height:1px;opacity:.6}.spine.face .fg b{writing-mode:horizontal-tb;font:600 15px/1.05 Newsreader,Georgia,serif;max-height:none;white-space:normal;overflow-wrap:anywhere}
 .spine.face .fg small{writing-mode:horizontal-tb;font-size:9px;max-height:none}
@@ -938,7 +939,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.29.1';
+const VERSION='1.29.2';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1640,8 +1641,12 @@ function groupsFor(v){
 function visible(){if(!FL)return books;const g=groupsFor(FL.v).find(x=>x.id===FL.id);if(!g||!g.books.length){FL=null;saveSH();return books}return books.filter(b=>g.books.includes(b))}
 function stat(list){let tot=0,dn=0,rd=0;list.forEach(b=>{const P=b.pages||300;tot+=P;if(b.status==='done')dn+=P;else if(b.status==='reading')rd+=P*(b.progress||0)/100});return{n:list.length,pct:tot?Math.round((dn+rd)/tot*100):0,dp:tot?dn/tot*100:0,rp:tot?rd/tot*100:0}}
 const barHTML=x=>`<div class="sbar"><i style="width:${x.dp.toFixed(1)}%"></i><u style="width:${x.rp.toFixed(1)}%"></u></div>`;
-function faceHTML(b){const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title));
-  return `<button class="spine face" type="button" data-id="${esc(b.id)}" style="--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}"><span class="fg"><i style="background:currentColor"></i><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span>${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}<u style="width:${Math.max(4,Math.min(100,b.progress||0))}%"></u></button>`}
+/* a face-out cover keeps its own proportions: 180px tall (wide covers: 240px wide, shorter), standing on the shelf line */
+const FR=new Map();
+function faceSz(r){return r*180<=240?{w:Math.round(r*180),h:180}:{w:240,h:Math.round(240/r)}}
+function fitFace(im){const w=im.naturalWidth,h=im.naturalHeight,el=im.closest('.spine');if(!w||!h||!el)return;const r=w/h;FR.set(im.getAttribute('src'),r);const z=faceSz(r);el.style.width=z.w+'px';el.style.height=z.h+'px';el.classList.add('fit')}
+function faceHTML(b){const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)),r=okCover(b.cover)&&FR.get(b.cover),z=r&&faceSz(r);
+  return `<button class="spine face${z?' fit':''}" type="button" data-id="${esc(b.id)}" style="--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}${z?`;width:${z.w}px;height:${z.h}px`:''}" aria-label="${esc(b.title)}"><span class="fg"><i style="background:currentColor"></i><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span>${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onload="fitFace(this)" onerror="this.remove()">`:''}<u style="width:${Math.max(4,Math.min(100,b.progress||0))}%"></u></button>`}
 function spineHTML(b,face){if(face)return faceHTML(b);const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)),n=[...String(b.id)].reduce((a,ch)=>a+ch.charCodeAt(0),0);
   const w=b.pages?Math.max(24,Math.min(54,Math.round(b.pages/15))):30+n%10,hh=150+n%5*9;
   return `<button class="spine" type="button" data-id="${esc(b.id)}" style="--w:${w}px;--h:${hh}px;--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}">${okCover(b.cover)?`<img class="sc" src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}<b>${esc(b.title)}</b><span style="display:contents">${b.status==='reading'?`<u class="vp" style="--p:${Math.max(4,Math.min(100,b.progress||0))}%"></u>`:''}<small>${esc(String(b.author).split(/\s+/).pop()||'')}</small></span></button>`}
