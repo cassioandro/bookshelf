@@ -1,5 +1,5 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v20';
+const V = 'bookshelf-v21';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
