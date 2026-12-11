@@ -1,5 +1,6 @@
 // Bookshelf service worker: lets the app open offline.
-const V = 'bookshelf-v36';
+const V = 'bookshelf-v37';
+const OCR = 'bookshelf-ocr';
 const RT = 'bookshelf-fonts';
 const COV = 'bookshelf-covers';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
@@ -12,7 +13,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== V && k !== RT && k !== COV).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== V && k !== RT && k !== COV && k !== OCR).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -44,6 +45,16 @@ self.addEventListener('fetch', e => {
         return res;
       })))
     );
+  }
+  // Text reader for quotes (Tesseract from jsDelivr): pinned versions, so cache first.
+  if (url.hostname === 'cdn.jsdelivr.net') {
+    e.respondWith(
+      caches.open(OCR).then(c => c.match(req).then(m => m || fetch(req).then(res => {
+        if (res.ok) c.put(req, res.clone());
+        return res;
+      })))
+    );
+    return;
   }
   // Book covers: once downloaded they are kept on the phone and never fetched again.
   if (/^(covers\.openlibrary\.org|books\.google\.com|books\.googleusercontent\.com)$/.test(url.hostname) || /(^|\.)archive\.org$/.test(url.hostname)) {
