@@ -313,6 +313,10 @@ body.on-prof #plus{transform:perspective(500px) rotateY(180deg)}
 .tl{z-index:52}.brand{pointer-events:auto;cursor:pointer}
 .brand{flex:none;height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:600 19px/1 'Inter Tight',sans-serif;letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.25);-webkit-user-select:none;user-select:none}
 .brand img{width:34px;height:34px;display:block;flex:none}
+/* the wordmark is Home's tab: on Home it sits in the same pill as the active tab */
+.tl{left:9px}.brand{height:42px;padding:0 15px 0 4px;border-radius:99px;transition:background .25s,box-shadow .25s,-webkit-backdrop-filter .25s,backdrop-filter .25s}
+body.on-dash .brand{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#dash .hw{margin-top:8px}
 /* covers are pictures: no text selection, no callout, no Live Text */
 .track,.card,.card *,.spine,.spine *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .card img{-webkit-user-drag:none}
@@ -775,7 +779,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <div class="lib" id="lib" hidden aria-label="All books"></div>
 <div class="prof" id="prof" hidden></div>
 <div class="prof" id="dash" hidden></div>
-<nav class="ptabs" id="ptabs"><button type="button" data-pg="dash" data-ta="tabHome" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg></button><button type="button" data-pg="lib" data-ta="tabLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4.5 4.5v15M8.5 4.5v15M12.5 7v12.5M16.2 6.6l3.6 12.4M3 19.5h18"/></svg></button><button type="button" data-pg="main" data-ta="tabOne" aria-label="Book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 8h6"/></svg></button><button type="button" data-pg="prof" data-ta="tabProf" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.8 3.9-5.8 7.5-5.8s6.6 2 7.5 5.8"/></svg></button></nav>
+<nav class="ptabs" id="ptabs"><button type="button" data-pg="lib" data-ta="tabLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4.5 4.5v15M8.5 4.5v15M12.5 7v12.5M16.2 6.6l3.6 12.4M3 19.5h18"/></svg></button><button type="button" data-pg="main" data-ta="tabOne" aria-label="Book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM9 8h6"/></svg></button><button type="button" data-pg="prof" data-ta="tabProf" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.9-3.8 3.9-5.8 7.5-5.8s6.6 2 7.5 5.8"/></svg></button></nav>
 <div class="cvx nts" id="nts" hidden role="dialog" aria-label="Notes">
   <div class="cvh nhd"><div class="nbk"><img id="ntI" alt=""><div><h3 data-t="notesH">Notes</h3><p class="meta" id="ntM"></p></div></div><button class="cx" id="ntX" type="button" data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="nbd"><div class="nl" id="ntL"></div>
@@ -808,7 +812,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.25.3';
+const VERSION='1.25.4';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1729,7 +1733,7 @@ function shapeSVG(k){const u=8,g=2,c=(i,j,w,h)=>`<rect x="${1+i*(u+g)}" y="${1+j
   return`<svg viewBox="0 0 20 15">${gh}${p}</svg>`}
 function szHTML(w){const Z=WG[w.k].z,nx=Z[(Z.indexOf(w.s)+1)%Z.length];return`<div class="wsz"><button type="button" data-sz="${nx}" aria-label="${esc(t('wSize'))}: ${esc(t('sz'+nx.toUpperCase()))}">${shapeSVG(w.s)}</button></div>`}
 function renderDash(){hwNorm(null);const D=wData(),P=$('#dash');
-  P.innerHTML=`<h2>${esc(t('dashT'))}</h2><div class="hw" id="hw">${HOME.map(w=>wHTML(w,D)).join('')}</div>${HOME.length?'':`<p class="hwe">${esc(t('wEmpty'))}</p>`}`;
+  P.innerHTML=`<div class="hw" id="hw">${HOME.map(w=>wHTML(w,D)).join('')}</div>${HOME.length?'':`<p class="hwe">${esc(t('wEmpty'))}</p>`}`;
   P.classList.toggle('wed',HE.on)}
 function hwFlip(fn){const hw=$('#hw'),els=[...hw.children],r0=new Map(els.map(el=>[el.dataset.k,el.getBoundingClientRect()]));fn();
   [...$('#hw').children].forEach(el=>{const a=r0.get(el.dataset.k);if(!a||el.classList.contains('ph'))return;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
