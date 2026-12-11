@@ -98,43 +98,52 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .cva{display:grid;gap:4px;padding:18px 24px 0}
 .cva .lnk{text-align:center}
 .pri:disabled{opacity:.4;cursor:default}
-.lib{position:fixed;inset:0;z-index:50;background:#e7e3dc;color:#2b2824;overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(var(--st) + 20px) 0 calc(30px + env(safe-area-inset-bottom));animation:lin .28s ease-out}
+.lib{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.14);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(var(--st) + 20px) 0 calc(30px + env(safe-area-inset-bottom));animation:lin .28s ease-out}
 @keyframes lin{from{opacity:0;transform:scale(1.04)}}
 .lib h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
-.lib .lsub{margin:0 22px 20px;font-size:13px;color:#8a8278}
+.lib .lsub{margin:0 22px 20px;font-size:13px;color:var(--mute)}
 .lhead{display:flex;justify-content:space-between;align-items:center;padding:0 10px 0 22px}
-.lx{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#2b2824}
+.lx{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .lx svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round}
 .ovr{margin:8px 22px 16px}
-.ovt{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#6d665d;margin-bottom:6px}.ovt b{color:#2b2824;font-weight:600}
-.sbar{height:4px;border-radius:2px;background:rgba(0,0,0,.08);overflow:hidden;display:flex}
-.sbar i{display:block;height:100%;background:#2b2824}.sbar u{display:block;height:100%;background:rgba(43,40,36,.32)}
+.ovt{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:6px}.ovt b{color:var(--ink);font-weight:600}
+.sbar{height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;display:flex}
+.sbar i{display:block;height:100%;background:#fff}.sbar u{display:block;height:100%;background:rgba(255,255,255,.4)}
 .shelf .sbar{margin:0 22px 10px}
-.lseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.06);margin:0 22px 10px}
-.lseg button{min-height:40px;border-radius:99px;font-size:14px;color:#6d665d}
-.lseg button[aria-checked=true]{background:#fff;color:#2b2824;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);margin:0 22px 18px}
+.lseg button{min-height:40px;border-radius:99px;font-size:14px;color:var(--mute)}
+.lseg button[aria-checked=true]{background:#fff;color:#111;font-weight:600}
 .shelf.empty .row{min-height:56px;align-items:center}
-.emp{font-size:13px;color:#9a9288}
-.shelf.drop .row{background:linear-gradient(180deg,#bfcdc2,#d0ddd3)}
-.shelf.ins{box-shadow:0 -3px 0 #2b2824}
+.emp{font-size:13px;color:var(--faint)}
+.shelf.drop .row{background:rgba(255,255,255,.1)}
+.shelf.ins{box-shadow:0 -3px 0 #fff}
 .shelf.lift{opacity:.35}
 .spine.lift{opacity:.25}
 .ghost{position:fixed;z-index:70;pointer-events:none;transform:rotate(-3deg) scale(1.06);box-shadow:0 18px 30px -10px rgba(0,0,0,.45)}
-.gpill{position:fixed;z-index:70;pointer-events:none;padding:10px 16px;border-radius:99px;background:#2b2824;color:#fff;font-size:14px;font-weight:600;transform:translate(-50%,-130%);white-space:nowrap}
-.addsh{display:block;margin:4px 22px 0;min-height:48px;width:calc(100% - 44px);border-radius:14px;border:1.5px dashed #b9b1a6;color:#6d665d;font-size:15px}
+.gpill{position:fixed;z-index:70;pointer-events:none;padding:10px 16px;border-radius:99px;background:#fff;color:#111;font-size:14px;font-weight:600;transform:translate(-50%,-130%);white-space:nowrap}
+.addsh{display:block;margin:4px 22px 0;min-height:48px;width:calc(100% - 44px);border-radius:14px;border:1.5px dashed var(--faint);color:var(--mute);font-size:15px}
 .shelf{margin:0 0 24px}
-.shelf h3{display:flex;align-items:center;gap:10px;font:600 14px/1.2 'Inter Tight',sans-serif;margin:0 22px 8px;color:#4d4740;min-height:30px;cursor:pointer}
+.shelf h3{display:flex;align-items:center;gap:10px;font:600 14px/1.2 'Inter Tight',sans-serif;margin:0 22px 8px;color:var(--ink);min-height:30px;cursor:pointer}
 .shelf h3 .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shelf h3 .ct{font-weight:400;color:#8a8278;font-variant-numeric:tabular-nums}
-.shelf h3 button{font:400 12px 'Inter Tight',sans-serif;color:#6d665d;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.06)}
-.row{display:flex;align-items:flex-end;gap:3px;overflow-x:auto;scrollbar-width:none;padding:14px 22px 0;min-height:200px;background:linear-gradient(180deg,#cfc8bd,#ddd7ce 30%,#e2ddd5);box-shadow:inset 0 12px 16px -12px rgba(0,0,0,.35),inset 0 -1px 0 rgba(0,0,0,.06)}
+.shelf h3 .ct{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.shelf h3 button{font:400 12px 'Inter Tight',sans-serif;color:var(--ink);padding:5px 10px;border-radius:99px;background:var(--glass)}
+.row{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;scrollbar-width:none;padding:12px 22px 0;min-height:204px}
 .row::-webkit-scrollbar{display:none}
-.plank{height:14px;background:linear-gradient(#fbfaf7,#ece7df);box-shadow:0 8px 12px -6px rgba(0,0,0,.22),inset 0 1px 0 #fff}
-.spine{flex:none;width:var(--w);height:var(--h);border-radius:2px 2px 0 0;background:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:10px 0 8px;box-shadow:inset 2px 0 0 rgba(255,255,255,.2),inset -4px 0 5px rgba(0,0,0,.28);overflow:hidden;text-align:left}
+.plank{position:relative;height:1px;margin:0 16px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42) 10%,rgba(255,255,255,.42) 90%,transparent)}
+.spine{flex:none;width:var(--w);height:var(--h);border-radius:2px 2px 0 0;background:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:10px 0 8px;box-shadow:inset 2px 0 0 rgba(255,255,255,.2),inset -4px 0 5px rgba(0,0,0,.28),0 20px 24px -16px rgba(0,0,0,.7);overflow:hidden;text-align:left}
 .spine b{writing-mode:vertical-rl;font:600 12px/1.15 'Inter Tight',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(var(--h) - 70px)}
 .spine small{writing-mode:vertical-rl;font:400 10px/1 'Inter Tight',sans-serif;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:52px}
 .spine i{width:60%;height:2px;background:currentColor;opacity:.5}
-.lib .hint2{margin:0 22px;font-size:13px;color:#8a8278}
+.lib .hint2{margin:0 22px;font-size:13px;color:var(--mute)}
+/* face-out: a book you are reading shows its cover on the shelf */
+.spine.face{width:120px;height:180px;padding:0;border-radius:2px;position:relative;margin:0 4px;box-shadow:inset 1px 0 0 rgba(255,255,255,.2),0 22px 26px -14px rgba(0,0,0,.75)}
+.spine.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.spine.face .fg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 11px 12px;font-family:Newsreader,Georgia,serif;text-align:left}
+.spine.face .fg i{width:32%;height:1px;opacity:.6}.spine.face .fg b{writing-mode:horizontal-tb;font:600 15px/1.05 Newsreader,Georgia,serif;max-height:none;white-space:normal;overflow-wrap:anywhere}
+.spine.face .fg small{writing-mode:horizontal-tb;font-size:9px;max-height:none}
+.spine.face u{position:absolute;left:0;bottom:0;height:3px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.5)}
+/* the shelf sits on the same moving colour field as the slide */
+body:has(#lib:not([hidden])) :is(.app,.mb,.tl,#edit){visibility:hidden!important}
 .gen{display:flex;flex-direction:column;justify-content:space-between;padding:14% 12% 12%;font-family:Newsreader,Georgia,serif}
 .gen i{display:block;width:32%;height:1px;background:currentColor;opacity:.6}
 .gen b{font-weight:600;font-size:calc(var(--cw)*.12);line-height:1.05;overflow-wrap:anywhere;text-wrap:balance}
@@ -214,8 +223,8 @@ button.pill{cursor:pointer}
 .cghost{position:fixed;z-index:60;pointer-events:none;border-radius:3px;overflow:hidden;transform:scale(1.04) rotate(-2deg);box-shadow:0 30px 50px -16px rgba(0,0,0,.6)}
 .cghost .swap{display:none}
 .cmark{position:fixed;z-index:59;width:4px;border-radius:2px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6);pointer-events:none}
-.spine.sins{box-shadow:-6px 0 0 -2px #2b2824}
-.row.send::after{content:'';flex:none;width:4px;height:150px;background:#2b2824;border-radius:2px}
+.spine.sins{box-shadow:-6px 0 0 -2px #fff}
+.row.send::after{content:'';flex:none;width:4px;height:150px;background:#fff;border-radius:2px}
 /* add a book: search online or scan a barcode */
 .adp .cvh{padding-bottom:14px}
 .arow{display:flex;gap:10px;align-items:center;padding:0 16px}
@@ -333,7 +342,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.8.3';
+const VERSION='1.9.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -862,7 +871,9 @@ function groupsFor(v){
 function visible(){if(!FL)return books;const g=groupsFor(FL.v).find(x=>x.id===FL.id);if(!g||!g.books.length){FL=null;saveSH();return books}return books.filter(b=>g.books.includes(b))}
 function stat(list){let tot=0,dn=0,rd=0;list.forEach(b=>{const P=b.pages||300;tot+=P;if(b.status==='done')dn+=P;else if(b.status==='reading')rd+=P*(b.progress||0)/100});return{n:list.length,pct:tot?Math.round((dn+rd)/tot*100):0,dp:tot?dn/tot*100:0,rp:tot?rd/tot*100:0}}
 const barHTML=x=>`<div class="sbar"><i style="width:${x.dp.toFixed(1)}%"></i><u style="width:${x.rp.toFixed(1)}%"></u></div>`;
-function spineHTML(b){const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)),n=[...String(b.id)].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+function faceHTML(b){const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title));
+  return `<button class="spine face" type="button" data-id="${esc(b.id)}" style="--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}"><span class="fg"><i style="background:currentColor"></i><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span>${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:''}<u style="width:${Math.max(4,Math.min(100,b.progress||0))}%"></u></button>`}
+function spineHTML(b,face){if(face)return faceHTML(b);const c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)),n=[...String(b.id)].reduce((a,ch)=>a+ch.charCodeAt(0),0);
   const w=b.pages?Math.max(24,Math.min(54,Math.round(b.pages/15))):30+n%10,hh=150+n%5*9;
   return `<button class="spine" type="button" data-id="${esc(b.id)}" style="--w:${w}px;--h:${hh}px;--c:${c};--t:${isLight(c)?'#1b1b1b':'#fff'}" aria-label="${esc(b.title)}"><b>${esc(b.title)}</b><span style="display:contents">${b.status==='reading'?'<i></i>':''}<small>${esc(String(b.author).split(/\s+/).pop()||'')}</small></span></button>`}
 function renderLib(){
@@ -875,7 +886,7 @@ function renderLib(){
     if(v==='az')g.books.sort(byTitle);const st=stat(g.books),goal=cur?+SH.goal[cy]||0:0;
     const right=fin?(goal?`${n}/${goal}`:(n?String(n):'')):(n?st.pct+'%':''),bar=fin?(goal?barHTML({dp:Math.min(100,n/goal*100),rp:0}):''):barHTML(st);
     const extra=(g.custom?`<button type="button" class="sdel">${esc(t('delShelf'))}</button>`:'')+(cur?`<button type="button" class="sgoal">${esc(goal?t('goalN',goal):t('setGoal'))}</button>`:'');
-    h+=`<section class="shelf${g.books.length?'':' empty'}" data-sid="${esc(g.id)}"><h3><span class="nm">${esc(g.name)}</span>${extra}<span class="ct">${right}</span></h3>${g.books.length||goal?bar:''}<div class="row">${g.books.length?g.books.map(spineHTML).join(''):`<span class="emp">${esc(t('emptyShelf'))}</span>`}</div><div class="plank"></div></section>`}
+    h+=`<section class="shelf${g.books.length?'':' empty'}" data-sid="${esc(g.id)}"><h3><span class="nm">${esc(g.name)}</span>${extra}<span class="ct">${right}</span></h3>${g.books.length||goal?bar:''}<div class="row">${g.books.length?(fo=>g.books.map(b=>spineHTML(b,b.status==='reading'&&fo++<2)).join(''))(0):`<span class="emp">${esc(t('emptyShelf'))}</span>`}</div><div class="plank"></div></section>`}
   if(v==='genre')h+=`<button type="button" class="addsh" id="addSh">+ ${esc(t('addShelf'))}</button>`;
   L.innerHTML=h;L.scrollTop=top;
   $('#libX').onclick=()=>toggleLib(false);
