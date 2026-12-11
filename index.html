@@ -164,9 +164,9 @@ body.on-lib .flt,body.on-prof .flt{visibility:hidden}
 @media (max-width:384px){.ptabs{left:auto;right:60px;transform:none}}
 body.srch .ptabs,body:has(.sh:not([hidden])) .ptabs{display:none}
 /* swiping between pages: both stay visible while the finger moves */
-body.swp :is(.app,#edit){visibility:visible!important}
+body.swp.swm :is(.app,#edit){visibility:visible!important}
 /* the shelf and the profile sit on the same moving colour field as the slide */
-body:is(.on-lib,.on-prof):not(.swp) :is(.app,#edit){visibility:hidden!important}
+body:is(.on-lib,.on-prof):not(.swm) :is(.app,#edit){visibility:hidden!important}
 .prof h2{font:300 34px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 22px 18px}
 .pst{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 22px 18px}
 .pst div{padding:14px 14px 12px;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -372,7 +372,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.11.2';
+const VERSION='1.11.3';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1070,7 +1070,7 @@ const PG={s:null};
 const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
 function pgSet(dx,anim,s=PG.s){const W=innerWidth,tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
   [[s.from,dx],[s.to,dx-s.dir*W]].forEach(([n,x])=>{const el=pgEl(n);el.style.transition=tr;el.style.transform=`translateX(${x}px)`})}
-function pgClear(){document.body.classList.remove('swp');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
+function pgClear(){document.body.classList.remove('swp','swm');PAGES.forEach(n=>{const el=pgEl(n);el.style.transition=el.style.transform='';el.classList.remove('swp')})}
 document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!books.length||!quiet())return;const t=e.touches[0];
   if(e.target.closest('input,textarea,.sb,.pbw,#sp,#res'))return;
   PG.s={x:t.clientX,y:t.clientY,t:Date.now(),from:PAGE,go:false,row:e.target.closest('.row'),trk:e.target.closest('.track')}},{passive:true});
@@ -1079,7 +1079,7 @@ document.addEventListener('touchmove',e=>{const s=PG.s;if(!s||e.touches.length!=
     if(Math.abs(dx)<Math.abs(dy)*1.4||!quiet()){PG.s=null;return}
     const sc=s.row||s.trk;if(sc&&(dx>0?sc.scrollLeft>2:sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)){PG.s=null;return}
     s.go=true;s.x0=dx;s.dir=dx>0?1:-1;const N=PAGES.length;s.to=PAGES[(PAGES.indexOf(PAGE)-s.dir+N)%N];
-    document.body.classList.add('swp');pgEl(s.from).classList.add('swp');pgEl(s.to).classList.add('swp');pgShow(s.to)}
+    document.body.classList.add('swp');document.body.classList.toggle('swm',s.from==='main'||s.to==='main');pgEl(s.from).classList.add('swp');pgEl(s.to).classList.add('swp');pgShow(s.to)}
   e.preventDefault();const W=innerWidth;let d=dx-s.x0;d=s.dir>0?Math.max(0,Math.min(W,d)):Math.max(-W,Math.min(0,d));s.d=d;pgSet(d,false)},{passive:false});
 function pgEnd(){const s=PG.s;PG.s=null;if(!s||!s.go)return;const W=innerWidth,d=s.d||0,v=Math.abs(d)/Math.max(1,Date.now()-s.t);
   const done=Math.abs(d)>W*.28||(v>.45&&Math.abs(d)>40);justDragged=Date.now();
