@@ -32,6 +32,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .cvl img{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;object-fit:cover;filter:blur(48px) saturate(1.1);opacity:.8;will-change:transform;animation:var(--a) ease-in-out infinite alternate}
 .cvl img:nth-child(1){--a:m1 17s}.cvl img:nth-child(2){--a:m2 14s;opacity:.6}.cvl img:nth-child(3){--a:m4 19s;opacity:.5}
 .bg.webgl i{display:none}
+.bg{transition:background-color 1s}
+.bg.solid{background:color-mix(in srgb,var(--c1) 72%,#050505)}
+.bg.solid canvas,.bg.solid .cvl,.bg.solid i{display:none!important}
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bg:not(.webgl) canvas{visibility:hidden}
+.bsw{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);transition:box-shadow .2s,transform .2s}
+.bsw[aria-checked=true]{box-shadow:0 0 0 3px #fff;transform:scale(1.06)}
 .bg i{position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);border-radius:50%;will-change:transform;mix-blend-mode:screen;animation:var(--a) ease-in-out infinite alternate}
 .b1{--z:95vmax;--a:m1 13s;background:radial-gradient(circle,var(--c1) 0,color-mix(in srgb,var(--c1) 45%,transparent) 30%,transparent 62%)}
 .b2{--z:80vmax;--a:m2 11s;background:radial-gradient(circle,var(--c2) 0,color-mix(in srgb,var(--c2) 38%,transparent) 28%,transparent 60%)}
@@ -485,6 +492,7 @@ body.srch .stage{visibility:hidden}
     <div class="grab"></div>
     <h3 data-t="menu">Menu</h3>
     <div><p class="mlab" data-t="language">Language</p><div class="seg seg2" role="radiogroup"><button role="radio" data-lang="en">English</button><button role="radio" data-lang="tr">Türkçe</button></div></div>
+    <div><p class="mlab" data-t="bgT">Background</p><div class="seg seg2" role="radiogroup"><button role="radio" data-bgs="0" data-t="fluid">Fluid</button><button role="radio" data-bgs="1" data-t="solidT">Solid</button></div><div class="sws" id="bgSw" role="radiogroup"></div></div>
     <div class="lnks"><span class="lab" data-t="shelf">Shelf</span><button class="lnk" id="bkup" data-t="backup">Back up</button><button class="lnk rsF" data-t="restoreFile">Restore from file</button><button class="lnk rsP" data-t="pasteBackup">Paste backup</button></div>
     <div class="lnks"><span class="lab" data-t="about">About</span><p class="about">Bookorbis · <span id="ver"></span><br>© 2026 Ozan Ertug</p></div>
     <button class="pri" id="menuDone" data-t="doneBtn">Done</button>
@@ -554,7 +562,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.20.1';
+const VERSION='1.21.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -564,7 +572,7 @@ const L10N={
   add:'Add',onShelf:'On shelf',finding:'Finding details',unknownAuthor:'Unknown author',empty:'Your shelf is empty.',moving:'Moving from the old shelf?',
   restoreFile:'Restore from file',pasteBackup:'Paste backup',backup:'Back up',full:'Phone storage is full. Remove a photo cover and try again.',notBackup:'That is not a Bookorbis backup.',
   nothingNew:'Nothing new to add.',added:n=>`Added ${n} book${n>1?'s':''}.`,clip:'Could not read the clipboard.',photoErr:'Could not read that photo.',found:'Details found.',
-  noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
+  noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',bgT:'Background',fluid:'Fluid',solidT:'Solid',autoC:'From books',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',tabHome:'Home',pStats:'Stats',pGoals:'Goals',pFeed:'Feed',pBadges:'Badges',pNotes:'Notes',editProf:'Edit profile',profName:'Your name',goalSoon:'Coming soon: monthly goals and reading streaks.',fAdded:'Added',fDone:'Finished',feedEmpty:'Nothing here yet.',bFirst:'First book',b5:'5 books',b10:'10 books',b1k:'1,000 pages',b5k:'5,000 pages',bGoal:'Goal reached',bNote:'First note',dashT:'Home',nowReading:'Reading now',statsT:'Your shelf',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
@@ -580,7 +588,7 @@ const L10N={
   add:'Ekle',onShelf:'Rafta',finding:'Bilgiler aranıyor',unknownAuthor:'Bilinmeyen yazar',empty:'Rafın boş.',moving:'Eski raftan mı taşınıyorsun?',
   restoreFile:'Dosyadan geri yükle',pasteBackup:'Yedeği yapıştır',backup:'Yedekle',full:'Telefon hafızası dolu. Bir fotoğraf kapağını kaldırıp tekrar dene.',notBackup:'Bu bir Bookorbis yedeği değil.',
   nothingNew:'Eklenecek yeni kitap yok.',added:n=>`${n} kitap eklendi.`,clip:'Pano okunamadı.',photoErr:'Fotoğraf okunamadı.',found:'Bilgiler bulundu.',
-  noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
+  noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',bgT:'Arka plan',fluid:'Akışkan',solidT:'Düz',autoC:'Kitaplardan',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
   setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',descL:'Açıklama',clearDesc:'Açıklamayı sil',descPh:'Henüz açıklama yok',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',tabHome:'Ana sayfa',pStats:'İstatistik',pGoals:'Hedefler',pFeed:'Akış',pBadges:'Rozetler',pNotes:'Not',editProf:'Profili düzenle',profName:'Adın',goalSoon:'Yakında: aylık hedefler ve okuma serisi.',fAdded:'Rafa ekledin',fDone:'Bitirdin',feedEmpty:'Henüz bir şey yok.',bFirst:'İlk kitap',b5:'5 kitap',b10:'10 kitap',b1k:'1.000 sayfa',b5k:'5.000 sayfa',bGoal:'Hedef tamam',bNote:'İlk not',dashT:'Ana sayfa',nowReading:'Şu an okuduklarım',statsT:'Rafın',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
@@ -668,19 +676,26 @@ function hsl2rgb(h,s,l){h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=
 let glTarget=null,cvSrc='';
 const rgb01=hex=>{const n=parseInt(hex.slice(1),16);return[(n>>16)/255,((n>>8)&255)/255,(n&255)/255]};
 function cvMode(src){const L=$('#cvl');if(src){if(src!==cvSrc){cvSrc=src;L.querySelectorAll('img').forEach(i=>i.src=src)}L.classList.add('on');$('#fx').style.opacity=0}else{L.classList.remove('on');$('#fx').style.opacity=1}}
+const BGP={klein:['#0a2fa8','#3a5bd0','#091a5c','#8fa6ff','#2a1d8a'],sunset:['#ff6a3d','#ffb347','#a3184e','#ffd6a5','#7a1f5c'],forest:['#1f6040','#5b8a4f','#0e2f22','#b4d49a','#2f8f5b'],
+  lagoon:['#0f7a80','#22b8b0','#08394a','#a6ece4','#3a6fd5'],rose:['#c4587a','#f2a0b8','#5c1f3a','#ffd6e0','#8e3a6e'],graphite:['#2c2c31','#55555f','#121214','#9a9aa6','#3a3a42']};
+let BGS={c:'auto',solid:false};try{const j=JSON.parse(localStorage.getItem('bookorbis-bg')||'null');if(j&&(j.c==='auto'||BGP[j.c]))BGS={c:j.c,solid:!!j.solid}}catch(e){}
+if(BGS.solid)$('.bg').classList.add('solid');
+function paintBgMenu(){document.querySelectorAll('[data-bgs]').forEach(x=>x.setAttribute('aria-checked',String((x.dataset.bgs==='1')===BGS.solid)));
+  $('#bgSw').innerHTML=['auto',...Object.keys(BGP)].map(k=>`<button class="bsw" type="button" role="radio" data-bgc="${k}" aria-checked="${BGS.c===k}" aria-label="${k==='auto'?esc(t('autoC')):k}" style="background:${k==='auto'?'conic-gradient(#c8502a,#d49a2a,#4f7a4a,#1f7a80,#1f3fb0,#7a3a6e,#c8502a)':`linear-gradient(135deg,${BGP[k][0]},${BGP[k][1]} 55%,${BGP[k][2]})`}"></button>`).join('')}
+function applyBG(){try{localStorage.setItem('bookorbis-bg',JSON.stringify(BGS))}catch(e){}$('.bg').classList.toggle('solid',BGS.solid);paintBgMenu();tint(PAGE==='main'||!activeId?vis[active]:books.find(x=>x.id===activeId)||vis[active])}
 function tint(b){const R=document.documentElement.style;
+  if(BGS.c!=='auto'){const P=BGP[BGS.c];cvMode(null);['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i]));glTarget=P.map(rgb01);return}
   if(b&&b.pal&&b.pal.length){const P=b.pal,n=P.length;cvMode(null);
     ['--c1','--c2','--c3','--c4'].forEach((k,i)=>R.setProperty(k,P[i%n]));glTarget=[0,1,2,3,0].map(i=>rgb01(P[i%n]));return}
   cvMode(b&&okCover(b.cover)&&b.palTried?b.cover:null);
   const c=b?(okCol(b.color)?b.color:hue(b.title)):'#c8502a';let[h,s,l]=hsl(c);if(s<12){s=18}
   R.setProperty('--c1',H(h,s*.9+10,Math.min(l,40)*.75+6));R.setProperty('--c2',H(h+18,s+20,Math.max(l,42)+6));R.setProperty('--c3',H(h+38,s+25,Math.max(l,58)+14));R.setProperty('--c4',H(h-30,s+10,Math.max(l,30)*.8));
   const S=Math.max(s,45);glTarget=[hsl2rgb(h,S+10,48),hsl2rgb(h+32,S+15,60),hsl2rgb(h-38,S+20,30),hsl2rgb(h+12,S,74),hsl2rgb(h-70,S,52)]}
-/* ---------- wavy mesh-gradient background (WebGL) ---------- */
-{
-  const cv=$('#fx'),gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
-  if(gl){
-    const vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    const fs=`precision highp float;uniform vec2 r;uniform float t;uniform vec3 k0,k1,k2,k3,k4;
+/* ---------- wavy mesh-gradient background (WebGL) ----------
+   iOS drops WebGL contexts under memory pressure (OCR, big photos) or after the app sits in the background;
+   a lost context leaves a black canvas, so we rebuild it, and the CSS blobs stand in while it is gone. */
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision highp float;uniform vec2 r;uniform float t;uniform vec3 k0,k1,k2,k3,k4;
 vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
 float w(vec2 p,vec2 c){return 1./pow(distance(p,c)+.06,2.4);}
@@ -695,28 +710,37 @@ void main(){
   vec3 col=(k0*w0+k1*w1+k2*w2+k3*w3+k4*w4)/(w0+w1+w2+w3+w4);
   col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;
   gl_FragColor=vec4(col,1.);}`;
-    const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
-    const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);
-    const pr=v&&f&&gl.createProgram();
-    if(pr){gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr)}
-    if(pr&&gl.getProgramParameter(pr,gl.LINK_STATUS)){
-      gl.useProgram(pr);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-      const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-      const U=n=>gl.getUniformLocation(pr,n),uR=U('r'),uT=U('t'),uK=['k0','k1','k2','k3','k4'].map(U);
-      $('.bg').classList.add('webgl');
-      const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let cur=null,last=performance.now(),T=Math.random()*100;
-      const fit=()=>{const sc=.4;cv.width=Math.max(2,Math.round(innerWidth*sc));cv.height=Math.max(2,Math.round(innerHeight*sc));gl.viewport(0,0,cv.width,cv.height)};
-      fit();addEventListener('resize',fit);
-      const frame=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;if(!still&&!document.hidden)T+=dt*1.6;
-        if(!glTarget)tint(null);
-        if(!cur)cur=glTarget.map(c=>c.slice());else{const e=Math.min(1,dt*1.8);cur.forEach((c,i)=>c.forEach((x,j)=>c[j]=x+(glTarget[i][j]-x)*e))}
-        gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,T);uK.forEach((u,i)=>gl.uniform3fv(u,cur[i]));gl.drawArrays(gl.TRIANGLES,0,3);
-        requestAnimationFrame(frame)};
-      requestAnimationFrame(frame);
-    }
-  }
-}
+let fxGen=0;
+function startFX(){const gen=++fxGen,old=$('#fx'),cv=old.cloneNode(false);old.replaceWith(cv);const bg=$('.bg');bg.classList.remove('webgl');
+  const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});if(!gl)return;
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+  let uR,uT,uK,ok=false;
+  const build=()=>{ok=false;const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS),pr=v&&f&&gl.createProgram();if(!pr)return;
+    gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+    gl.useProgram(pr);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U=n=>gl.getUniformLocation(pr,n);uR=U('r');uT=U('t');uK=['k0','k1','k2','k3','k4'].map(U);fit();ok=true;bg.classList.add('webgl')};
+  const fit=()=>{const sc=.4;cv.width=Math.max(2,Math.round(innerWidth*sc));cv.height=Math.max(2,Math.round(innerHeight*sc));gl.viewport(0,0,cv.width,cv.height)};
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;bg.classList.remove('webgl');
+    setTimeout(()=>{if(gen===fxGen&&gl.isContextLost()&&!document.hidden)startFX()},1500)});
+  cv.addEventListener('webglcontextrestored',()=>{if(gen===fxGen)build()});
+  addEventListener('resize',()=>{if(gen===fxGen&&ok)fit()});
+  build();if(!ok)return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=null,last=performance.now();
+  const frame=now=>{if(gen!==fxGen)return;requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;
+    if(BGS.solid||document.hidden||!ok)return;if(gl.isContextLost()){ok=false;bg.classList.remove('webgl');return}
+    if(!still)fxT+=dt*1.6;
+    if(!glTarget)tint(null);
+    if(!cur)cur=glTarget.map(c=>c.slice());else{const e=Math.min(1,dt*1.8);cur.forEach((c,i)=>c.forEach((x,j)=>c[j]=x+(glTarget[i][j]-x)*e))}
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,fxT);uK.forEach((u,i)=>gl.uniform3fv(u,cur[i]));gl.drawArrays(gl.TRIANGLES,0,3)};
+  requestAnimationFrame(frame);
+  fxCheck=()=>{if(gen===fxGen&&(gl.isContextLost()||!ok))startFX()}}
+let fxT=Math.random()*100,fxCheck=()=>startFX();
+startFX();
+/* coming back to the app: if the context died while we were away, start a fresh one */
+const fxWake=()=>{if(!document.hidden)setTimeout(()=>fxCheck(),250)};
+document.addEventListener('visibilitychange',fxWake);addEventListener('pageshow',fxWake);addEventListener('focus',fxWake);
 function paintMark(){}
 function fitTitle(el){el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollHeight>fs*1.08*2+4&&fs>20){fs-=1.5;el.style.fontSize=fs+'px'}}
 function shortSum(txt,max){let x=String(txt||'').replace(/\s*…$/,'').trim();if(!x)return'';
@@ -1517,7 +1541,9 @@ function applyLang(){document.documentElement.lang=LANG;
   $('#ver').textContent=t('version',VERSION);$('#del').textContent=t(delArm?'delConfirm':'del');
   shape='';render(activeId);if(!sheet.hidden&&eid)paintSheet();if(!$('#lib').hidden)renderLib();if(!$('#prof').hidden)renderProf();if(!$('#nts').hidden)paintNotes();if(composing())setNK(nK);if(res.innerHTML)closeDD()}
 document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{LANG=el.dataset.lang;try{localStorage.setItem('shelf-lang',LANG)}catch(e){}applyLang()});
-$('#menuBtn').onclick=()=>{closeDD();$('#menu').hidden=false};
+$('#menuBtn').onclick=()=>{closeDD();paintBgMenu();$('#menu').hidden=false};
+$('#menu').addEventListener('click',e=>{const bs=e.target.closest('[data-bgs]');if(bs){BGS.solid=bs.dataset.bgs==='1';applyBG();return}
+  const bc=e.target.closest('[data-bgc]');if(bc){BGS.c=bc.dataset.bgc;applyBG()}});
 $('#menuDone').onclick=()=>$('#menu').hidden=true;
 $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidden=true});
 
