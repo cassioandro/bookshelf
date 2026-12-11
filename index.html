@@ -360,7 +360,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.9';
+const VERSION='1.10.0';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -410,7 +410,7 @@ function toast(m){let el=$('.toast');if(!el){el=document.createElement('div');el
 /* ---------- storage (on this phone) ---------- */
 const ts=v=>Number.isFinite(+v)&&+v>0?+v:null;
 function clean(x){x=x||{};const st=['want','reading','done'].includes(x.status)?x.status:'want';
-  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,sumOk:!!x.sumOk,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),pos:typeof x.pos==='number'&&isFinite(x.pos)?x.pos:null,cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:'',tags:Array.isArray(x.tags)?x.tags.filter(z=>typeof z==='string'&&/^c[a-z0-9]+$/.test(z)).slice(0,8):[]}}
+  return{id:typeof x.id==='string'&&x.id?x.id.slice(0,60):newId(),title:String(x.title||'').trim().slice(0,140),author:String(x.author||'').slice(0,120),year:ts(x.year)?Math.round(+x.year):'',genre:String(x.genre||'').slice(0,60),summary:String(x.summary||'').slice(0,300),cover:okCover(x.cover)?x.cover:'',color:okCol(x.color)?x.color:'',ol:typeof x.ol==='string'?x.ol.slice(0,40):'',added:+x.added||Date.now(),pending:!!x.pending,status:st,progress:Math.max(0,Math.min(100,Math.round(+x.progress||0))),page:Math.max(0,Math.round(+x.page||0)),pages:+x.pages>0?Math.round(+x.pages):null,started:ts(x.started),finished:ts(x.finished),tried:ts(x.tried),pal:Array.isArray(x.pal)?x.pal.filter(okCol).slice(0,4):null,palTried:!!x.palTried,alts:Array.isArray(x.alts)?x.alts.filter(okCover).slice(0,24):null,altsAt:ts(x.altsAt),sharp:!!x.sharp,sharpV:Math.max(0,Math.min(9,Math.round(+x.sharpV||0))),sumOk:!!x.sumOk,subs:Array.isArray(x.subs)?x.subs.map(z=>String(z).slice(0,60)).slice(0,60):[],subsAt:ts(x.subsAt),pos:typeof x.pos==='number'&&isFinite(x.pos)?x.pos:null,cat:typeof x.cat==='string'&&/^[a-z]{2,3}$/.test(x.cat)?x.cat:'',tags:Array.isArray(x.tags)?x.tags.filter(z=>typeof z==='string'&&/^c[a-z0-9]+$/.test(z)).slice(0,8):[]}}
 const sortB=()=>books.sort((a,b)=>a.pos==null&&b.pos==null?b.added-a.added:a.pos==null?-1:b.pos==null?1:a.pos-b.pos);
 /* move one book in the shared order: before another book, or after the last of a group */
 function reorder(id,beforeId,group){const i=books.findIndex(b=>b.id===id);if(i<0)return;const[b]=books.splice(i,1);
@@ -557,11 +557,27 @@ function coverInfo(src){return new Promise(done=>{if(!src)return done(null);cons
     ok=true;done({color:hx([r/w,g/w,b/w]),pal:pal.map(hx)})}catch(e){done(null)}};
   im.onerror=()=>done(null);setTimeout(()=>{if(!ok)done(null)},7000);im.src=src})}
 function imgSize(src){return new Promise(r=>{if(!src)return r([0,0]);const im=new Image();let d=false;im.onload=()=>{d=true;r([im.naturalWidth,im.naturalHeight])};im.onerror=()=>{d=true;r([0,0])};setTimeout(()=>{if(!d)r([0,0])},8000);im.src=src})}
-async function sharpest(urls){let best='',bw=0;for(const u of urls){if(!okCover(u)||u.startsWith('data:'))continue;const[w,h]=await imgSize(u);const ok=w>=200&&h/w>1.2&&h/w<1.8;if(!ok)continue;if(w>=600)return u;if(w>bw){bw=w;best=u}}return best}
+const SHARP_V=2;
+/* larger versions of the same image: Google's thumbnails are ~128 px wide (zoom=1); fife= asks its image server for a bigger render. Open Library -S/-M become -L. */
+function bigger(u){if(!okCover(u)||u.startsWith('data:'))return[];const out=[];
+  if(/covers\.openlibrary\.org/.test(u))out.push(u.replace(/-[SM]\.jpg$/,'-L.jpg'));
+  const gid=(u.match(/[?&]id=([^&]+)/)||[])[1]||(u.match(/frontcover\/([^?]+)/)||[])[1];
+  if(/books\.google(usercontent)?\.com/.test(u)){
+    if(/fife=/.test(u))out.push(u.replace(/fife=w\d+-h\d+/,'fife=w1200-h1800'));
+    else if(/[?&]id=/.test(u))out.push(u.replace(/&zoom=\d/,'&zoom=1')+'&fife=w1200-h1800');
+    if(gid)out.push(gbHi(gid,1200))}
+  return out.filter(x=>x!==u)}
+/* widest image of the same shape; the current cover sets the shape so another edition's layout is never swapped in */
+async function sharpest(urls){let list=[];for(const u of urls){if(!okCover(u)||u.startsWith('data:'))continue;for(const x of[...bigger(u),u])if(!list.includes(x))list.push(x)}
+  let best='',bw=0,ar=0;
+  for(const u of list){const[w,h]=await imgSize(u);if(w<200||!h)continue;const r=h/w;if(r<.6||r>2.1)continue;
+    if(!ar)ar=r;else if(Math.abs(r-ar)/ar>.12)continue;
+    if(w>=1000)return u;if(w>bw){bw=w;best=u}}
+  return best}
 async function sharpen(id){const b=books.find(x=>x.id===id);if(!b||!okCover(b.cover)||b.cover.startsWith('data:'))return;
   const m=await gbFind(`intitle:${b.title}`+(b.author?` inauthor:${b.author.split(/\s+/).pop()}`:''),b.title);
   const best=await sharpest([b.cover,...m.map(v=>v.hi).filter(Boolean).slice(0,2)]),bb=books.find(x=>x.id===id);if(!bb)return;
-  if(best&&best!==bb.cover){save(id,{cover:best,sharp:true,pal:null,palTried:false});paletteFor(id)}else save(id,{sharp:true})}
+  if(best&&best!==bb.cover){save(id,{cover:best,sharp:true,sharpV:SHARP_V,pal:null,palTried:false});paletteFor(id)}else save(id,{sharp:true,sharpV:SHARP_V})}
 async function paletteFor(id){const b=books.find(x=>x.id===id);if(!b||!okCover(b.cover))return;const ci=await coverInfo(b.cover);save(id,ci?{color:ci.color,pal:ci.pal,palTried:true}:{palTried:true})}
 
 /* ---------- search with live dropdown ---------- */
@@ -716,7 +732,7 @@ async function enrich(id,x,recheck){
   const g=genreOf(cats);if(g&&!b0.genre)patch.genre=g;
   if(!b0.pages&&pages)patch.pages=pages;
   if(!b0.cover&&gbCover)patch.cover=gbCover;
-  if(!String(b0.cover).startsWith('data:')){const sh=await sharpest([patch.cover||b0.cover,...hiList]);if(sh)patch.cover=sh;patch.sharp=true}
+  if(!String(b0.cover).startsWith('data:')){const sh=await sharpest([patch.cover||b0.cover,...hiList]);if(sh)patch.cover=sh;patch.sharp=true;patch.sharpV=SHARP_V}
   const ci=await coverInfo(patch.cover||b0.cover);if(ci){patch.color=ci.color;patch.pal=ci.pal}if(patch.cover||b0.cover)patch.palTried=true;
   save(id,patch);
 }
@@ -784,9 +800,12 @@ $('#rmPic').onclick=()=>{const b=books.find(x=>x.id===eid);save(eid,{cover:'',co
 $('#refind').onclick=()=>{const id=eid;if(!id)return;$('#refind').textContent=t('looking');save(id,{pending:true});enrich(id,null).finally(()=>{$('#refind').textContent=t('refind');if(eid===id)paintSheet();const b=books.find(x=>x.id===id);toast(b&&b.summary?t('found'):t('noDesc'))})};
 $('#file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';const id=eid;if(!f||!id)return;$('#pic').textContent=t('saving');
-  try{const img=await createImageBitmap(f);const s=Math.min(1,420/Math.max(img.width,img.height));
-    const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    const cover=c.toDataURL('image/jpeg',.8),ci=await coverInfo(cover);save(id,ci?{cover,color:ci.color,pal:ci.pal,palTried:true}:{cover,pal:null,palTried:true});
+  try{const img=await createImageBitmap(f);
+    /* 1000 px on the long side is ~2x the cover on a phone; smaller only if the browser's storage is nearly full */
+    const enc=(px,q)=>{const s=Math.min(1,px/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+    let cover=enc(1000,.86);try{const used=JSON.stringify(books).length;if(used+cover.length>4.2e6)cover=enc(640,.82)}catch(e){}
+    const ci=await coverInfo(cover);save(id,ci?{cover,color:ci.color,pal:ci.pal,palTried:true}:{cover,pal:null,palTried:true});
   }catch(err){toast(t('photoErr'))}
   $('#pic').textContent=t('usePhoto');if(eid&&!sheet.hidden)paintSheet();else eid=null;
 });
@@ -1091,7 +1110,7 @@ books.filter(b=>b.summary&&!b.sumOk&&!b.pending).slice(0,40).forEach((b,i)=>setT
 const DESC_V=Date.UTC(2026,11,11);/* books looked up before the v1.9.4 sources are retried at once */
 books.filter(b=>b.pending||(!b.summary&&(!b.tried||b.tried<DESC_V||Date.now()-b.tried>864e5))).slice(0,40).forEach((b,i)=>setTimeout(()=>enrich(b.id,null),300+i*700));
 books.filter(b=>okCover(b.cover)&&!b.palTried&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>paletteFor(b.id),800+i*250));
-books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&!b.sharp&&!b.pending).slice(0,12).forEach((b,i)=>setTimeout(()=>sharpen(b.id),1500+i*700));
+books.filter(b=>okCover(b.cover)&&!b.cover.startsWith('data:')&&(b.sharpV||0)<SHARP_V&&!b.pending).slice(0,30).forEach((b,i)=>setTimeout(()=>sharpen(b.id),1500+i*700));
 books.filter(b=>!b.subsAt&&!b.pending).slice(0,25).forEach((b,i)=>setTimeout(()=>fetchSubs(b.id),2500+i*600));
 applyLang();
 addEventListener('storage',e=>{if(e.key===KEY){load();shape='';render(activeId)}});
