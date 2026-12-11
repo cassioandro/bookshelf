@@ -515,7 +515,7 @@ body.kbu .sh .sb{max-height:calc(100% - 8px);padding-bottom:104px}
 .adp.out #aq{color:transparent;caret-color:transparent}
 @media (prefers-reduced-motion:reduce){.sh.out,.sh.out .sb,.cvx.out,.adp.out .scb{animation:none}}
 /* ---------- Home widgets: a 2-column grid; hold one to move / resize / remove it ---------- */
-.hw{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:74px;grid-auto-flow:row dense;gap:12px;margin:0 22px}
+.hw{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:74px;grid-auto-flow:row;gap:12px;margin:0 22px}
 .wg{position:relative;grid-row:span 2;min-width:0;border-radius:22px;background:var(--glass);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);padding:14px 16px;overflow:hidden;text-align:left;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y;transition:box-shadow .25s}
 .wg.w{grid-column:span 2}.wg.l{grid-column:span 2;grid-row:span 4}
 .wg .wt{margin:0 0 10px;font:500 11.5px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -733,7 +733,7 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.24.1';
+const VERSION='1.24.2';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1634,22 +1634,37 @@ function shapeSVG(k){const u=8,g=2,c=(i,j,w,h)=>`<rect x="${1+i*(u+g)}" y="${1+j
   const p={s:`<rect x="1" y="1" width="${u}" height="6" rx="1.4"/>`,w:`<rect x="1" y="1" width="${2*u+g}" height="6" rx="1.4"/>`,l:`<rect x="1" y="1" width="${2*u+g}" height="13" rx="1.4"/>`}[k];
   return`<svg viewBox="0 0 20 15">${gh}${p}</svg>`}
 function szHTML(w){const Z=WG[w.k].z,nx=Z[(Z.indexOf(w.s)+1)%Z.length];return`<div class="wsz"><button type="button" data-sz="${nx}" aria-label="${esc(t('wSize'))}: ${esc(t('sz'+nx.toUpperCase()))}">${shapeSVG(w.s)}</button></div>`}
-function renderDash(){const D=wData(),P=$('#dash');
+function renderDash(){hwNorm(null);const D=wData(),P=$('#dash');
   P.innerHTML=`<h2>${esc(t('dashT'))}</h2><div class="hw" id="hw">${HOME.map(w=>wHTML(w,D)).join('')}</div>${HOME.length?'':`<p class="hwe">${esc(t('wEmpty'))}</p>`}`;
   P.classList.toggle('wed',HE.on)}
-function hwFlip(fn){const hw=$('#hw'),els=[...hw.children],r0=new Map(els.map(el=>[el,el.getBoundingClientRect()]));fn();
-  [...$('#hw').children].forEach(el=>{const a=r0.get(el);if(!a||el.classList.contains('ph'))return;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
+function hwFlip(fn){const hw=$('#hw'),els=[...hw.children],r0=new Map(els.map(el=>[el.dataset.k,el.getBoundingClientRect()]));fn();
+  [...$('#hw').children].forEach(el=>{const a=r0.get(el.dataset.k);if(!a||el.classList.contains('ph'))return;const b=el.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top,sx=a.width/b.width,sy=a.height/b.height;
     if(Math.abs(dx)+Math.abs(dy)+Math.abs(sx-1)+Math.abs(sy-1)<.5)return;el.animate([{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})})}
 function hwSel(k){HE.sel=k;$$w().forEach(el=>{const on=el.dataset.k===k;el.classList.toggle('sel',on);const z=el.querySelector('.wsz');if(on&&!z){const w=HOME.find(x=>x.k===k);el.insertAdjacentHTML('beforeend',szHTML(w))}else if(!on&&z)z.remove()})}
 const $$w=()=>[...document.querySelectorAll('#hw>.wg')];
 function hwEnter(k){HE.on=true;$('#dash').classList.add('wed');hwSel(k);try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}syncBar()}
 function hwExit(){if(!HE.on)return;HE.on=false;HE.sel=null;$('#dash').classList.remove('wed');$$w().forEach(el=>{el.classList.remove('sel');const z=el.querySelector('.wsz');if(z){z.style.transition='transform .2s,opacity .2s';z.style.transform='scale(.4)';z.style.opacity='0';setTimeout(()=>z.remove(),200)}});syncBar()}
 $('#hwDone').onclick=hwExit;
-function hwSize(k,z){const w=HOME.find(x=>x.k===k);if(!w||w.s===z)return;w.s=z;saveHome();const D=wData();
-  hwFlip(()=>{const el=$$w().find(e=>e.dataset.k===k),tmp=document.createElement('div');tmp.innerHTML=wHTML(w,D);el.replaceWith(tmp.firstElementChild)});HE.sel=null;hwSel(k)}
+/* rows stay full: two smalls share a row, anything else has its own. The widget just moved or resized (mk) gets a partner:
+   a small one shrinks the widget it lands before (or the single one above it, at the end); a wide one dropped inside a pair
+   goes above the pair. Any other small left alone widens. */
+function rowAt(H,j){let i=0;while(i<j)i+=H[i].s==='s'&&H[i+1]&&H[i+1].s==='s'?2:1;return i===j}
+function hwNorm(mk){const ch=new Set(),H=HOME,m=H.findIndex(x=>x.k===mk);
+  if(m>0&&H[m].s!=='s'&&H[m-1].s==='s'&&H[m+1]&&H[m+1].s==='s'&&rowAt(H,m-1)){const[w]=H.splice(m,1);H.splice(m-1,0,w);ch.add(w.k)}
+  for(let i=0;i<H.length;i++){const w=H[i];if(w.s!=='s')continue;const n=H[i+1],pv=H[i-1];
+    if(n&&n.s==='s'){i++;continue}
+    if(w.k===mk&&n&&WG[n.k].z.includes('s')){n.s='s';ch.add(n.k);i++;continue}
+    if(w.k===mk&&!n&&pv&&pv.s!=='s'&&WG[pv.k].z.includes('s')){pv.s='s';ch.add(pv.k);continue}
+    w.s=WG[w.k].z.includes('w')?'w':WG[w.k].s;ch.add(w.k)}
+  if(ch.size)saveHome();return ch}
+/* redraw the given widgets in place (sizes) and put all in HOME's order, animated */
+function hwApply(keys,ph){const D=wData();hwFlip(()=>{const hw=$('#hw');keys.forEach(k=>{const el=$$w().find(e=>e.dataset.k===k),w=HOME.find(x=>x.k===k);if(!el||!w)return;
+    const tmp=document.createElement('div');tmp.innerHTML=wHTML(w,D);const ne=tmp.firstElementChild;if(k===ph)ne.classList.add('ph');el.replaceWith(ne)});
+  HOME.forEach(w=>{const el=$$w().find(e=>e.dataset.k===w.k);if(el)hw.append(el)})});if(HE.sel){const k=HE.sel;HE.sel=null;hwSel(k)}}
+function hwSize(k,z){const w=HOME.find(x=>x.k===k);if(!w||w.s===z)return;w.s=z;saveHome();const ch=hwNorm(k);ch.add(k);hwApply(ch)}
 function hwRemove(k){const el=$$w().find(e=>e.dataset.k===k);if(!el)return;HOME=HOME.filter(x=>x.k!==k);saveHome();if(HE.sel===k)HE.sel=null;
   el.animate([{transform:'scale(.96)',opacity:1},{transform:'scale(.3)',opacity:0}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-  setTimeout(()=>{hwFlip(()=>el.remove());if(!HOME.length){hwExit();renderDash()}},190)}
+  setTimeout(()=>{hwFlip(()=>el.remove());const ch=hwNorm(null);if(ch.size)hwApply(ch);if(!HOME.length){hwExit();renderDash()}},190)}
 function hwOrder(){HOME=$$w().map(el=>HOME.find(x=>x.k===el.dataset.k)).filter(Boolean);saveHome()}
 const dashEl=$('#dash');
 dashEl.addEventListener('contextmenu',e=>{if(e.target.closest('.wg'))e.preventDefault()});
@@ -1674,8 +1689,8 @@ function hwDragMove(x,y){WLP.x=x;WLP.y=y;WGH.style.transform=`translate(${x-WLP.
 function hwAuto(){if(!WLP||!WLP.drag)return;const y=WLP.y||0,H=innerHeight;let v=0;if(y&&y<140)v=-Math.min(14,(140-y)/5);else if(y>H-170)v=Math.min(14,(y-(H-170))/5);
   if(v){dashEl.scrollTop+=v;if(WLP.x)hwDragMove(WLP.x,WLP.y)}requestAnimationFrame(hwAuto)}
 function hwEnd(){if(!WLP)return;clearTimeout(WLP.t);const L=WLP;WLP=null;
-  if(L.drag&&WGH){const g=WGH;WGH=null;const r=L.el.getBoundingClientRect();g.style.transition='transform .24s cubic-bezier(.2,.8,.2,1)';g.style.transform=`translate(${r.left-L.r.left}px,${r.top-L.r.top}px) scale(1)`;
-    setTimeout(()=>{g.remove();L.el.classList.remove('ph')},250);hwOrder()}
+  if(L.drag&&WGH){const g=WGH;WGH=null;hwOrder();const ch=hwNorm(L.k);if(ch.size)hwApply(ch,L.k);L.el=$$w().find(e=>e.dataset.k===L.k)||L.el;const r=L.el.getBoundingClientRect();g.style.transition='transform .24s cubic-bezier(.2,.8,.2,1)';g.style.transform=`translate(${r.left-L.r.left}px,${r.top-L.r.top}px) scale(1)`;
+    setTimeout(()=>{g.remove();L.el.classList.remove('ph')},250)}
   HE.just=L.fired;setTimeout(()=>HE.just=false,80)}
 addEventListener('pointerup',hwEnd);addEventListener('pointercancel',e=>{if(WLP&&WLP.armed&&e.pointerType==='touch')return;hwEnd()});addEventListener('touchend',hwEnd);addEventListener('touchcancel',hwEnd);
 dashEl.addEventListener('click',e=>{
