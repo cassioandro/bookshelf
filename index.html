@@ -360,7 +360,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.10.0';
+const VERSION='1.10.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1040,13 +1040,13 @@ track.addEventListener('contextmenu',e=>e.preventDefault());
 $('#brand').onclick=()=>toggleLib(true);
 let pz=null;
 const tdist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-/* swipe between the two pages, like Instagram: the shelf sits to the left of the slide.
-   On the slide, swipe right anywhere below the covers, or past the first cover; on the shelf, swipe left
-   anywhere outside a shelf row, or past the end of a row. The page follows the finger and snaps. */
+/* swipe between the pages, like Instagram, in a loop: a swipe either way goes to the next page,
+   which slides in from the side the finger comes from. Over the cover track or a shelf row the swipe
+   only takes over once that row can't scroll further that way. The page follows the finger and snaps. */
 const PG={s:null};
 const quiet=()=>!drag&&!cd&&sheet.hidden&&$('#cvs').hidden&&$('#adp').hidden&&$('#scn').hidden&&$('#menu').hidden&&$('#gsh').hidden&&$('#psh').hidden&&!document.body.classList.contains('srch');
 function pgSet(dx,anim,s=PG.s){const L=$('#lib'),W=innerWidth;const tr=anim?'transform .32s cubic-bezier(.2,.8,.2,1)':'none';
-  const lx=s.shelf?dx:dx-W,mx=s.shelf?dx+W:dx;L.style.transition=tr;L.style.transform=`translateX(${lx}px)`;
+  const o=dx-s.dir*W,lx=s.shelf?dx:o,mx=s.shelf?o:dx;L.style.transition=tr;L.style.transform=`translateX(${lx}px)`;
   document.querySelectorAll('.app,.tl,.mb').forEach(el=>{el.style.transition=tr;el.style.transform=`translateX(${mx}px)`})}
 function pgClear(){const L=$('#lib');L.style.transition=L.style.transform='';L.classList.remove('swp');document.body.classList.remove('swp');
   document.querySelectorAll('.app,.tl,.mb').forEach(el=>{el.style.transition=el.style.transform=''})}
@@ -1056,14 +1056,13 @@ document.addEventListener('touchstart',e=>{PG.s=null;if(e.touches.length!==1||!b
 document.addEventListener('touchmove',e=>{const s=PG.s;if(!s||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
   if(!s.go){if(Math.abs(dx)<12&&Math.abs(dy)<12)return;
     if(Math.abs(dx)<Math.abs(dy)*1.4||!quiet()){PG.s=null;return}
-    if(s.shelf){if(dx>0){PG.s=null;return}if(s.row&&s.row.scrollLeft+s.row.clientWidth<s.row.scrollWidth-2){PG.s=null;return}}
-    else{if(dx<0){PG.s=null;return}if(s.trk&&track.scrollLeft>2){PG.s=null;return}}
-    s.go=true;s.x0=dx;const L=$('#lib');document.body.classList.add('swp');L.classList.add('swp');
+    const sc=s.row||s.trk;if(sc&&(dx>0?sc.scrollLeft>2:sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2)){PG.s=null;return}
+    s.go=true;s.x0=dx;s.dir=dx>0?1:-1;const L=$('#lib');document.body.classList.add('swp');L.classList.add('swp');
     if(!s.shelf){closeDD();q.blur();L.hidden=false;L.scrollTop=0;renderLib()}}
-  e.preventDefault();const W=innerWidth;let d=dx-s.x0;d=s.shelf?Math.max(-W,Math.min(0,d)):Math.max(0,Math.min(W,d));s.d=d;pgSet(d,false)},{passive:false});
+  e.preventDefault();const W=innerWidth;let d=dx-s.x0;d=s.dir>0?Math.max(0,Math.min(W,d)):Math.max(-W,Math.min(0,d));s.d=d;pgSet(d,false)},{passive:false});
 function pgEnd(){const s=PG.s;PG.s=null;if(!s||!s.go)return;const W=innerWidth,d=s.d||0,v=Math.abs(d)/Math.max(1,Date.now()-s.t);
   const done=Math.abs(d)>W*.28||(v>.45&&Math.abs(d)>40);justDragged=Date.now();
-  pgSet(done?(s.shelf?-W:W):0,true,s);
+  pgSet(done?s.dir*W:0,true,s);
   setTimeout(()=>{if(s.shelf){if(done)toggleLib(false)}else if(!done){$('#lib').hidden=true}pgClear();pgDots()},330)}
 document.addEventListener('touchend',pgEnd);document.addEventListener('touchcancel',pgEnd);
 function pgDots(){const D=$('#pdots');if(D)D.dataset.p=$('#lib').hidden?'1':'0'}
