@@ -218,7 +218,12 @@ button.pill{cursor:pointer}
 .sb h3{font:300 28px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0}
 .ehd{display:flex;gap:14px;align-items:flex-start}
 .ecv{flex:none;width:78px;display:grid;gap:6px;justify-items:center;color:var(--mute);font-size:11px;text-align:center}
-.ecv img{width:78px;height:117px;object-fit:cover;border-radius:4px;background:var(--c,rgba(255,255,255,.1));box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ecv{position:relative}.ecv img{width:78px;height:117px;object-fit:cover;border-radius:4px;background:var(--c,rgba(255,255,255,.1));box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ecv .pen{position:absolute;right:-8px;top:-8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.ecv .pen svg,.cbt svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.csh{z-index:61}.chd{display:flex;gap:14px;align-items:center}.chd img{width:64px;height:96px;object-fit:cover;border-radius:4px;background:var(--c,rgba(255,255,255,.1));flex:none}
+.cbtns{display:grid;gap:8px}.cbt{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.07);color:var(--ink);font-size:16px;text-align:left}
+.cbt svg{width:20px;height:20px}.cbt.dng{color:#ff8a7a}
 .eft{flex:1;min-width:0;display:grid;gap:6px}
 .etx{width:100%;font:300 24px/1.15 'Inter Tight',sans-serif;letter-spacing:-.01em;color:var(--ink);background:rgba(255,255,255,.07);border:0;border-radius:12px;padding:8px 12px;outline:none}
 .etx.eau{font-size:16px;color:var(--mute)}.etx:focus{box-shadow:inset 0 0 0 1.5px var(--faint)}
@@ -314,14 +319,22 @@ body.srch .stage{visibility:hidden}
 <div class="sh" id="sheet" hidden>
   <div class="sb" role="dialog" aria-label="Edit reading">
     <div class="grab"></div>
-    <div class="ehd"><button class="ecv" id="eCv" type="button" data-ta="changeCover" aria-label="Change cover"><img id="eCvI" alt=""><span data-t="changeCover">Change cover</span></button>
+    <div class="ehd"><button class="ecv" id="eCv" type="button" data-ta="editCover" aria-label="Edit cover"><img id="eCvI" alt=""><i class="pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></i></button>
       <div class="eft"><input id="eT" class="etx" type="text" autocomplete="off" spellcheck="false" data-tp="titleL" placeholder="Title"><input id="eA" class="etx eau" type="text" autocomplete="off" spellcheck="false" data-tp="authorL" placeholder="Author"><p class="meta" id="eY"></p></div></div>
     <div class="seg" role="radiogroup" aria-label="Status"><button role="radio" data-s="want" data-t="want">Want to read</button><button role="radio" data-s="reading" data-t="reading">Reading</button><button role="radio" data-s="done" data-t="done">Finished</button></div>
     <div id="pw" style="display:grid;gap:12px"><div class="pp"><label><span data-t="lastPage">Last page</span><input id="pg" type="number" inputmode="numeric" min="0" placeholder="0"></label><span data-t="of">of</span><label><span data-t="totalPages">Total pages</span><input id="pt" type="number" inputmode="numeric" min="1" placeholder="—"></label></div><div class="pl"><span data-t="progress">Progress</span><button type="button" class="pvb" id="pv">0%</button></div><div class="pbw" id="pbw"><div class="bar"><i id="pb"></i></div><b class="knob" id="pk"></b></div></div>
     <div class="dts" id="dt"><label id="dS"><span data-t="startedL">Started</span><input type="date" id="sD"></label><label id="dF"><span data-t="finishedL">Finished</span><input type="date" id="fD"></label></div>
-    <div class="lnks"><button class="lnk" id="eCv2" data-t="otherCovers">Other covers</button><button class="lnk" id="pic" data-t="usePhoto">Use a photo as cover</button><button class="lnk" id="rmPic" hidden data-t="removeCover">Remove cover</button><button class="lnk" id="refind" hidden data-t="refind">Find details again</button></div>
+    <div class="lnks"><button class="lnk" id="refind" hidden data-t="refind">Find details again</button></div>
     <button class="danger" id="del">Delete book</button>
     <button class="pri" id="done" data-t="doneBtn">Done</button>
+  </div>
+</div>
+<div class="sh csh" id="csh" hidden>
+  <div class="sb" role="dialog" aria-label="Cover">
+    <div class="grab"></div>
+    <div class="chd"><img id="cshI" alt=""><div><h3 data-t="coverH">Cover</h3><p class="meta" id="cshM"></p></div></div>
+    <div class="cbtns"><button class="cbt" id="cshFind" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span data-t="findCovers">Find covers</span></button><button class="cbt" id="pic" type="button"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg><span data-t="usePhoto">Use a photo as cover</span></button><button class="cbt dng" id="rmPic" type="button" hidden><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg><span data-t="removeCover">Remove cover</span></button></div>
+    <button class="pri" id="cshDone" data-t="doneBtn">Done</button>
   </div>
 </div>
 <div class="cvx" id="cvs" hidden role="dialog" aria-label="Choose a cover">
@@ -378,7 +391,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.12.0';
+const VERSION='1.12.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -391,7 +404,7 @@ const L10N={
   noDesc:'No description found for this book.',saving:'Saving…',menu:'Menu',language:'Language',shelf:'Shelf',about:'About',version:v=>'Version '+v,nextBook:'Next book',
   progressAria:'Reading progress',otherCovers:'Other covers',close:'Close',coverN:n=>'Cover '+n,genre:'Genre',auto:'Automatic',startedL:'Started',finishedL:'Finished',home:'Home',addShelf:'Add shelf',newShelf:'New shelf',shelfName:'Shelf name',mainGenre:'Main genre',extraGenres:'Extra genres',newGenre:'New genre',
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
-  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
+  setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books'},
  tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
@@ -404,7 +417,7 @@ const L10N={
   noDesc:'Bu kitap için açıklama bulunamadı.',saving:'Kaydediliyor…',menu:'Menü',language:'Dil',shelf:'Raf',about:'Hakkında',version:v=>'Sürüm '+v,nextBook:'Sonraki kitap',
   progressAria:'Okuma durumu',otherCovers:'Diğer kapaklar',close:'Kapat',coverN:n=>'Kapak '+n,genre:'Tür',auto:'Otomatik',startedL:'Başlangıç',finishedL:'Bitiş',home:'Ana sayfa',addShelf:'Raf ekle',newShelf:'Yeni raf',shelfName:'Raf adı',mainGenre:'Ana tür',extraGenres:'Ek türler',newGenre:'Yeni tür',
   byGenre:'Tür',byAuthor:'Yazar',byYear:'Yıl',readingNow:'Okunuyor',wantShelf:'Okunacak',finishedIn:y=>y+' yılında bitenler',finishedUndated:'Bitenler (tarihsiz)',readOf:(d,n)=>`${n} kitabın ${d} tanesi okundu`,
-  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
+  setGoal:'Hedef koy',goalN:g=>'Hedef '+g,goalTitle:y=>y+' okuma hedefi (kitap)',readPagesL:'Okunan sayfa',editCover:'Kapağı düzenle',coverH:'Kapak',findCovers:'Kapak ara',editBook:'Kitabı düzenle',editShort:'Düzenle',changeCover:'Kapağı değiştir',titleL:'Kitap adı',authorL:'Yazar',tabLib:'Kitaplık',tabOne:'Kitap',tabProf:'Profil',pBooks:'Kitap',pYear:y=>y+' bitirilen',pShelf:'Rafın okunan kısmı',pSoon:'Profil özellikleri yakında genişleyecek.',emptyShelf:'Boş raf',delShelf:'Sil',delShelfQ:'Silinsin mi?',
   save:'Kaydet',cancel:'Vazgeç',showAll:'Tüm kitapları göster'}};
 let LANG='en';try{LANG=localStorage.getItem('shelf-lang')==='tr'?'tr':'en'}catch(e){}
 const t=(k,...a)=>{const v=(L10N[LANG]||L10N.en)[k]??L10N.en[k];return typeof v==='function'?v(...a):v};
@@ -613,7 +626,7 @@ let resTap=0;res.addEventListener('pointerdown',()=>resTap=Date.now());res.addEv
 function exitSrch(){document.body.classList.remove('srch');res.hidden=true;window.scrollTo(0,0)}
 q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===q||Date.now()-resTap<700)return;exitSrch()},150));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sp,#res'))res.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!$('#prof').hidden)goPage('main');else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#csh').hidden)closeCsh();else if(!$('#scn').hidden)closeScan();else if(!$('#adp').hidden)closeAdd();else if(!$('#psh').hidden)$('#pNo').click();else if(!$('#gsh').hidden)closeGenre();else if(!$('#menu').hidden)$('#menu').hidden=true;else if(!$('#cvs').hidden)closeCovers();else if(!$('#lib').hidden)toggleLib(false);else if(!$('#prof').hidden)goPage('main');else if(!sheet.hidden)closeSheet();else if(!res.hidden){closeDD();q.blur()}}});
 q.addEventListener('input',()=>{setIcon();const term=q.value.trim();if(!term){dd('');return}shelfSearch(term)});
 /* the search bar looks through the books already on your shelf */
 function thumbHTML(b){const c=okCol(b.color)?b.color:hue(b.title);return `<span class="sw sh2" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}">${okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" onerror="this.remove()">`:esc(String(b.title).trim()[0]||'')}</span>`}
@@ -768,8 +781,14 @@ function closeSheet(){commitInfo();sheet.hidden=true;eid=null;render()}
 function commitInfo(){const b=books.find(x=>x.id===eid);if(!b)return;const ti=$('#eT').value.trim().slice(0,140),au=$('#eA').value.trim().slice(0,120),p={};
   if(ti&&ti!==b.title)p.title=ti;if(au!==(b.author||'')&&au)p.author=au;if(Object.keys(p).length)save(b.id,p)}
 ['#eT','#eA'].forEach(k=>{$(k).addEventListener('change',commitInfo);$(k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}})});
-let cvBack=false;const fromSheet=()=>{commitInfo();cvBack=true;sheet.hidden=true;openCovers()};
-$('#eCv').onclick=fromSheet;$('#eCv2').onclick=fromSheet;
+/* cover menu: opened from the pencil on the editor's cover; find covers, use a photo, or remove it */
+let cvBack=false;
+function paintCsh(){const b=books.find(x=>x.id===eid);if(!b)return;const I=$('#cshI');if(okCover(b.cover)){if(I.getAttribute('src')!==b.cover)I.src=b.cover}else I.removeAttribute('src');
+  I.style.setProperty('--c',(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title)));$('#cshM').textContent=b.title;$('#rmPic').hidden=!okCover(b.cover)}
+function openCsh(){commitInfo();paintCsh();$('#csh').hidden=false}
+function closeCsh(){$('#csh').hidden=true;if(!sheet.hidden)paintSheet()}
+$('#eCv').onclick=openCsh;$('#cshDone').onclick=closeCsh;$('#csh').addEventListener('click',e=>{if(e.target===$('#csh'))closeCsh()});
+$('#cshFind').onclick=()=>{$('#csh').hidden=true;cvBack=true;sheet.hidden=true;openCovers()};
 function paintSheet(){
   const b=books.find(x=>x.id===eid);if(!b){sheet.hidden=true;eid=null;return}
   if(document.activeElement!==$('#eT'))$('#eT').value=b.title||'';if(document.activeElement!==$('#eA'))$('#eA').value=b.author||'';$('#eY').textContent=b.year?String(b.year):'';
@@ -778,7 +797,7 @@ function paintSheet(){
   if(document.activeElement!==$('#pg'))$('#pg').value=b.page||'';if(document.activeElement!==$('#pt'))$('#pt').value=b.pages||'';paintPct(b.progress||0);
   $('#dS').hidden=b.status==='want';$('#dF').hidden=b.status!=='done';$('#dt').hidden=b.status==='want';
   if(document.activeElement!==$('#sD'))$('#sD').value=dIn(b.started);if(document.activeElement!==$('#fD'))$('#fD').value=dIn(b.finished);
-  $('#rmPic').hidden=!okCover(b.cover);$('#refind').hidden=!!b.summary;
+  $('#refind').hidden=$('#refind').parentElement.hidden=!!b.summary;if(!$('#csh').hidden)paintCsh();
 }
 sheet.querySelectorAll('.seg button').forEach(el=>el.onclick=()=>{
   const b=books.find(x=>x.id===eid);const s=el.dataset.s;if(!b||b.status===s)return;const now=Date.now();
@@ -821,10 +840,10 @@ $('#del').onclick=()=>{
   const id=eid;sheet.hidden=true;eid=null;books=books.filter(x=>x.id!==id);persist();shape='';render();
 };
 $('#pic').onclick=()=>$('#file').click();
-$('#rmPic').onclick=()=>{const b=books.find(x=>x.id===eid);save(eid,{cover:'',color:b?hue(b.title):'',pal:null,palTried:false});paintSheet()};
+$('#rmPic').onclick=()=>{const b=books.find(x=>x.id===eid);save(eid,{cover:'',color:b?hue(b.title):'',pal:null,palTried:false});paintSheet();paintCsh()};
 $('#refind').onclick=()=>{const id=eid;if(!id)return;$('#refind').textContent=t('looking');save(id,{pending:true});enrich(id,null).finally(()=>{$('#refind').textContent=t('refind');if(eid===id)paintSheet();const b=books.find(x=>x.id===id);toast(b&&b.summary?t('found'):t('noDesc'))})};
 $('#file').addEventListener('change',async e=>{
-  const f=e.target.files[0];e.target.value='';const id=eid;if(!f||!id)return;$('#pic').textContent=t('saving');
+  const f=e.target.files[0];e.target.value='';const id=eid;if(!f||!id)return;$('#pic').querySelector('span').textContent=t('saving');
   try{const img=await createImageBitmap(f);
     /* 1000 px on the long side is ~2x the cover on a phone; smaller only if the browser's storage is nearly full */
     const enc=(px,q)=>{const s=Math.min(1,px/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
@@ -832,7 +851,7 @@ $('#file').addEventListener('change',async e=>{
     let cover=enc(1000,.86);try{const used=JSON.stringify(books).length;if(used+cover.length>4.2e6)cover=enc(640,.82)}catch(e){}
     const ci=await coverInfo(cover);save(id,ci?{cover,color:ci.color,pal:ci.pal,palTried:true}:{cover,pal:null,palTried:true});
   }catch(err){toast(t('photoErr'))}
-  $('#pic').textContent=t('usePhoto');if(eid&&!sheet.hidden)paintSheet();else eid=null;
+  $('#pic').querySelector('span').textContent=t('usePhoto');if(eid&&!sheet.hidden)paintSheet();else eid=null;
 });
 
 /* ---------- other covers ---------- */
