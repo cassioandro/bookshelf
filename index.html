@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .rb i{position:absolute;inset:0;border-radius:99px;overflow:hidden;opacity:.78;background:linear-gradient(90deg,var(--rl) var(--p),transparent var(--p)),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rl) 75%,transparent) 0 1.5px,transparent 1.5px 5px),rgba(255,255,255,.06);box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .rb span{position:absolute;top:16px;left:clamp(14px,var(--p),calc(100% - 14px));transform:translateX(-50%);font:600 11px/1 'Inter Tight',sans-serif;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
 .card.on .rb span{opacity:1}
-.rb span.fin{left:auto;right:0;transform:none;white-space:nowrap}
+.rb span.fin{left:auto;right:0;transform:none;white-space:nowrap}.rb span.rdy{left:0;transform:none;white-space:nowrap}
 .swap{color:rgba(255,255,255,.72)!important;width:66px!important;height:66px!important}.swap svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));width:42px;height:42px;fill:currentColor;stroke:none}
 .cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34vh)}
 .cvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 16px 0 24px}
@@ -408,9 +408,9 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.14.0';
+const VERSION='1.14.1';
 const L10N={
- en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
+ en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
   covers:'Covers',current:'Current',useCover:'Use this cover',usePhotoInstead:'Use a photo instead',lookingCovers:'Looking for covers…',lookingMore:'looking for more…',
   noOther:'No other covers found for this book.',noCovers:'No covers found for this book.',
@@ -423,7 +423,7 @@ const L10N={
   byGenre:'Genre',byAuthor:'Author',byYear:'Year',readingNow:'Reading now',wantShelf:'Want to read',finishedIn:y=>'Finished in '+y,finishedUndated:'Finished (no date)',readOf:(d,n)=>`${d} of ${n} read`,
   setGoal:'Set goal',goalN:g=>'Goal '+g,goalTitle:y=>'Reading goal for '+y+' (books)',readPagesL:'Pages read',descL:'Description',clearDesc:'Clear description',descPh:'No description yet',editCover:'Edit cover',coverH:'Cover',findCovers:'Find covers',editBook:'Edit book',editShort:'Edit',changeCover:'Change cover',titleL:'Title',authorL:'Author',tabLib:'Library',tabOne:'Book',tabProf:'Profile',pBooks:'Books',pYear:y=>'Finished in '+y,pShelf:'Of the shelf read',pSoon:'More profile features are coming.',emptyShelf:'Empty shelf',delShelf:'Delete',delShelfQ:'Delete?',
   save:'Save',cancel:'Cancel',showAll:'Show all books'},
- tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
+ tr:{search:'Ara',searchShelf:'Rafta ara',addBook:'Kitap ekle',addPh:'Kitap adı, yazar ya da ISBN',scan:'Barkod okut',noShelfMatch:'Rafında eşleşen kitap yok.',searchOnline:q=>`“${q}” için internette ara`,camErr:'Kamera açılamadı.',isbnLooking:'Barkod aranıyor…',isbnNone:i=>`${i} için kitap bulunamadı.`,want:'Okunacak',reading:'Okunuyor',done:'Bitti',ready:'Başlamaya hazır',lastPage:'Son sayfa',of:'/',totalPages:'Toplam sayfa',progress:'İlerleme',started:d=>'Başlandı: '+d,finishedOn:d=>'Bitirildi: '+d,
   usePhoto:'Kapak olarak fotoğraf kullan',removeCover:'Kapağı kaldır',refind:'Bilgileri yeniden ara',looking:'Aranıyor…',del:'Kitabı sil',delConfirm:'Silmek için tekrar dokun',doneBtn:'Tamam',
   covers:'Kapaklar',current:'Şu anki',useCover:'Bu kapağı kullan',usePhotoInstead:'Bunun yerine fotoğraf kullan',lookingCovers:'Kapaklar aranıyor…',lookingMore:'daha fazlası aranıyor…',
   noOther:'Bu kitap için başka kapak bulunamadı.',noCovers:'Bu kitap için kapak bulunamadı.',
@@ -475,8 +475,8 @@ function fitCv(im){const w=im.naturalWidth,h=im.naturalHeight,c=im.closest('.car
   const r=w/h;im.style.aspectRatio=w+'/'+h;im.classList.toggle('tall',r<2/3);c.classList.add('fit');c.style.setProperty('--bw',r<2/3?(r*150).toFixed(2)+'%':'100%')}
 /* reading bar, stuck to the bottom of the cover: read part solid, the rest hatched, in the cover's
    main colour; the percentage sits where the read part ends */
-function rbHTML(b){if(b.status==='want')return'';const p=b.status==='done'?100:Math.max(0,Math.min(100,Math.round(b.progress||0))),c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title));
-  return `<div class="rb" style="--p:${p}%;--rc:${c}"><i></i><span${p===100?' class="fin"':''}>${p}%${p===100?' · '+esc(t('done')):''}</span></div>`}
+function rbHTML(b){const p=b.status==='want'?0:b.status==='done'?100:Math.max(0,Math.min(100,Math.round(b.progress||0))),c=(b.pal&&b.pal[0])||(okCol(b.color)?b.color:hue(b.title));
+  return `<div class="rb" style="--p:${p}%;--rc:${c}"><i></i><span${p===100?' class="fin"':p===0?' class="rdy"':''}>${p===0?esc(t('ready')):p+'%'+(p===100?' · '+esc(t('done')):'')}</span></div>`}
 function paintBars(){[...track.children].forEach((el,i)=>{const b=vis[i];if(!b)return;const o=el.querySelector('.rb'),h=rbHTML(b);
   if(!h){if(o)o.remove();return}const t=document.createElement('div');t.innerHTML=h;const n=t.firstChild;if(o){if(o.outerHTML!==n.outerHTML)o.replaceWith(n)}else el.prepend(n)})}
 function coverHTML(b){
