@@ -793,7 +793,7 @@ body.on-dash:not(.srch) #wadd{flex:0 0 66px;width:66px;margin-right:0;transform:
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.25.0';
+const VERSION='1.25.1';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -2015,7 +2015,7 @@ $('#menu').addEventListener('click',e=>{if(e.target===$('#menu'))$('#menu').hidd
    SUPA holds the project URL and its publishable (anon) key: both are public by design, and Row Level
    Security on the table lets each signed-in user read and write only their own row. Never put the
    service_role / secret key here. Left empty, accounts are off and the app works as before. */
-const SUPA={url:'',key:''};
+const SUPA={url:'https://vofpfqdzucoqvweauiri.supabase.co',key:'sb_publishable_Ajxfav0cDY47w_mh4b8nSA_dwJ1pf_R'};
 const SUPA_ON=!!(SUPA.url&&SUPA.key),SBLIB='lib/supabase-2.120.0.js',RURL=location.origin+location.pathname;
 const SYK=[KEY,NKEY,'shelf-ui','shelf-name','bookorbis-prof',HKEY,'bookorbis-bg'],SYM='bookorbis-sync',AUK='bookorbis-auth';
 let sb=null,sbP=null,SES=null,syT=0,syBusy=false,syAgain=false,syApplying=false,syGen=0,syErr='';
