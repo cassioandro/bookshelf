@@ -79,6 +79,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .card img{position:absolute;inset:0}
 .swap{position:absolute;right:8px;bottom:8px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
 .card.on .swap{opacity:1;pointer-events:auto}
+.card.fit{overflow:visible;box-shadow:none;border-radius:0}
+.card.fit .gen{visibility:hidden}
+.card.fit img{inset:auto;left:50%;bottom:0;transform:translateX(-50%);width:100%;height:auto;object-fit:fill;border-radius:3px;box-shadow:0 28px 46px -20px rgba(0,0,0,.55)}
+.card.fit img.tall{width:auto;height:100%}
 .swap svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cvx{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:rgba(6,6,6,.62);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);padding:calc(var(--st) + 14px) 0 max(22px,env(safe-area-inset-bottom));animation:lin .25s ease-out;--pw:min(58vw,260px,34vh)}
 .cvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:0 16px 0 24px}
@@ -348,7 +352,7 @@ body.srch .stage{visibility:hidden}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.9.5';
+const VERSION='1.9.7';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -410,10 +414,13 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(books));return tr
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 const SWAP=()=>'<button class="swap" type="button" aria-label="'+t('otherCovers')+'"><svg viewBox="0 0 24 24"><path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/></svg></button>';
+/* a cover keeps its own shape (square, wide, narrow): it fits inside the 2:3 slot and stands on the slot's bottom edge */
+function fitCv(im){const w=im.naturalWidth,h=im.naturalHeight,c=im.closest('.card');if(!w||!h||!c)return;
+  const r=w/h;im.style.aspectRatio=w+'/'+h;im.classList.toggle('tall',r<2/3);c.classList.toggle('fit',Math.abs(r-2/3)>.02)}
 function coverHTML(b){
   const c=okCol(b.color)?b.color:hue(b.title);
   const gen=`<div class="gen" style="background:${c};color:${isLight(c)?'#1b1b1b':'#fff'}"><i></i><b>${esc(b.title)}</b><span>${esc(b.author)}</span></div>`;
-  return gen+(okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onerror="this.remove()">`:'')+SWAP();
+  return gen+(okCover(b.cover)?`<img src="${esc(b.cover)}" alt="" loading="lazy" onload="fitCv(this)" onerror="this.remove()">`:'')+SWAP();
 }
 
 /* ---------- shelf ---------- */
