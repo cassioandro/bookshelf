@@ -2451,7 +2451,7 @@ async function cmLoad(){const N=++CM.T,pid=CM.pid;const{data,error}=await sb.fro
 function cmPaint(){const p=soFind(CM.pid),own=p&&p.user_id===SOC.uid;
   $('#cmL').innerHTML=CM.L.length?CM.L.map(c=>`<div class="soc"><button class="soa" type="button" data-u="${esc(c.user_id)}">${soAv(c.author,32)}</button><div><p><b>${esc(soName(c.author))}</b><small>${esc(soAgo(c.created_at))}</small></p><p>${esc(c.text)}</p></div>${c.user_id===SOC.uid||own?`<button class="somr" type="button" data-cdel="${c.id}" aria-label="${esc(t('sDel'))}">${BI.x}</button>`:''}</div>`).join('')
     :`<p class="sold">${esc(t('sNoCm'))}</p>`}
-function cmGrow(){const I=$('#cmI');I.style.height='36px';I.style.height=Math.min(120,I.scrollHeight)+'px';$('#cmGo').disabled=!I.value.trim()}
+function cmGrow(){const I=$('#cmI');I.style.height='36px';if(I.scrollHeight>36)I.style.height=Math.min(120,I.scrollHeight)+'px';$('#cmGo').disabled=!I.value.trim()}
 async function cmSend(){const I=$('#cmI'),tx=I.value.trim().slice(0,1000);if(!tx||!CM.pid||!soOn())return;$('#cmGo').disabled=true;
   const{data,error}=await sb.from('comments').insert({post_id:CM.pid,user_id:SOC.uid,text:tx}).select(CSEL).single();
   if(error){cmGrow();toast(t('sErr'));return}I.value='';cmGrow();CM.L.push(data);soUpd(CM.pid,p=>p.nc=CM.L.length);cmPaint();const L=$('#cmL');L.scrollTop=L.scrollHeight}
