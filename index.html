@@ -81,6 +81,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 @keyframes d{0%{content:'.'}50%{content:'..'}}
 .track{flex:none;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px calc(50% - var(--cw)/2) 66px;margin-bottom:-46px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
+/* single view: the side covers shrink/fade by their distance from the centre. Where the browser can, this is a scroll-driven
+   animation, so it moves in lockstep with the finger on the compositor (iOS scrolls off the main thread; doing it from JS
+   in scroll events lagged a frame or two behind and made the covers shake). Same numbers as the JS fallback in onScroll. */
+.track.sda .card{animation:cvz linear both;animation-timeline:view(inline);animation-range:cover calc(50% - 1.2 * (var(--cw) + 16px)) cover calc(50% + 1.2 * (var(--cw) + 16px))}
+.track.sda .card.lift{animation:none;opacity:.3}
+@keyframes cvz{0%,100%{transform:scale(.832);opacity:.58}50%{transform:none;opacity:1}}
 .card{flex:none;width:var(--cw);aspect-ratio:2/3;scroll-snap-align:center;border-radius:3px;overflow:visible;box-shadow:0 28px 46px -20px rgba(0,0,0,.55);transform-origin:50% 60%;cursor:pointer;position:relative}
 .card img,.gen{width:100%;height:100%;object-fit:cover;display:block}
 .card img{position:absolute;inset:0}
@@ -939,7 +945,7 @@ html body[data-bm] .pnav button:nth-child(1){transform:none;opacity:0}
 <script>
 {
 const $=s=>document.querySelector(s);
-const VERSION='1.29.2';
+const VERSION='1.29.3';
 const L10N={
  en:{search:'Search',searchShelf:'Search shelf',addBook:'Add a book',addPh:'Title, author or ISBN',scan:'Scan barcode',noShelfMatch:'No book on your shelf matches.',searchOnline:q=>`Search online for “${q}”`,camErr:'Could not open the camera.',isbnLooking:'Looking up the barcode…',isbnNone:i=>`No book found for ${i}.`,want:'Want to read',reading:'Reading',done:'Finished',ready:'Ready to start',lastPage:'Last page',of:'of',totalPages:'Total pages',progress:'Progress',started:d=>'Started '+d,finishedOn:d=>'Finished '+d,
   usePhoto:'Use a photo as cover',removeCover:'Remove cover',refind:'Find details again',looking:'Looking…',del:'Delete book',delConfirm:'Tap again to delete',doneBtn:'Done',
@@ -1016,7 +1022,8 @@ const okCover=c=>typeof c==='string'&&(/^data:image\/(jpeg|png|webp);base64,/.te
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu,'');
 const fmt=d=>d?new Date(d).toLocaleDateString(LANG==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
 const newId=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const track=$('#track'),info=$('#info'),res=$('#res'),q=$('#q'),sheet=$('#sheet');
+const track=$('#track'),SDA=!!(window.CSS&&CSS.supports('animation-timeline:view(inline)')&&CSS.supports('animation-range:cover 0% cover 100%'));let trkMv=0;if(SDA)track.classList.add('sda');
+const info=$('#info'),res=$('#res'),q=$('#q'),sheet=$('#sheet');
 const KEY='kitaplik-books-v1';
 let books=[],vis=[],active=-1,activeId=null,shape='',raf=0,eid=null,delArm=false;
 try{activeId=localStorage.getItem('shelf-last')}catch(e){}
@@ -1069,11 +1076,11 @@ function center(i,smooth){const el=track.children[i];if(!el)return;track.scrollT
 function onScroll(){
   raf=0;const mid=track.scrollLeft+track.clientWidth/2;let best=0,bd=1e9;
   [...track.children].forEach((el,i)=>{const c=el.offsetLeft+el.offsetWidth/2,d=Math.abs(c-mid),t=Math.min(d/(el.offsetWidth+16),1.2);
-    el.style.transform=`scale(${1-t*.14})`;el.style.opacity=String(1-t*.35);if(d<bd){bd=d;best=i}});
+    if(!SDA){el.style.transform=`scale(${1-t*.14})`;el.style.opacity=String(1-t*.35)}if(d<bd){bd=d;best=i}});
   [...track.children].forEach((el,i)=>el.classList.toggle('on',i===best));
   if(best!==active){active=best;showInfo()}
 }
-track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
+track.addEventListener('scroll',()=>{trkMv=performance.now();if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
 track.addEventListener('click',e=>{if(Date.now()-justDragged<500)return;const c=e.target.closest('.card');if(!c)return;if(e.target.closest('.swap')){if(+c.dataset.i===active)openSheet();return}+c.dataset.i===active?openNotes(vis[active]&&vis[active].id):center(+c.dataset.i,true)});
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){center(Math.min(active+1,vis.length-1),true);e.preventDefault()}if(e.key==='ArrowLeft'){center(Math.max(active-1,0),true);e.preventDefault()}if(e.key==='Enter')openNotes(vis[active]&&vis[active].id)});
 let lastW=0;new ResizeObserver(()=>{const w=track.clientWidth;if(w!==lastW){lastW=w;if(active>=0)center(active,false)}}).observe(track);
@@ -1154,6 +1161,8 @@ function startFX(){const gen=++fxGen,old=$('#fx'),cv=old.cloneNode(false);old.re
     if(ivs.length<60){if(ivs.last)ivs.push(now-ivs.last);ivs.last=now;if(ivs.length===60){const m=ivs.slice().sort((a,b)=>a-b)[30];fxLow=m>26}}
     if(BGS.solid||document.hidden||!ok||cv.style.opacity==='0')return;if(gl.isContextLost()){ok=false;bg.classList.remove('webgl');return}
     if(still&&settled&&cur)return;
+    /* older browsers move the covers from JS: keep the main thread free for that while the single view is being swiped */
+    if(!SDA&&now-trkMv<160)return;
     const iv=(fxLow||now-fxAct>6000)?66:33;if(now-lastDraw<iv-6)return;
     const dt=Math.min(.25,(now-lastDraw)/1000);lastDraw=now;
     if(!still)fxT+=dt*1.6;
