@@ -45,7 +45,7 @@
     + '#bs-splash b{font:300 30px/1 "Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:.02em;color:#fff}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var root = document.createElement('div'); root.id = 'bs-splash'; root.setAttribute('aria-hidden', 'true');
-  root.innerHTML = '<img src="splash/logo.webp" alt=""><b>BookOrbis</b>';
+  root.innerHTML = '<img src="splash/logo.svg" alt=""><b>BookOrbis</b>';
   document.body.insertBefore(root, document.body.firstChild);
   var done = false;
   function finish(){ if (done) return; done = true; root.classList.add('bs-out');
